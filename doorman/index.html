@@ -23,83 +23,119 @@
 <link rel="stylesheet" href="/assets/sl.css?v=20261127"><link rel="stylesheet" href="/assets/nav.css?v=2">
 <script src="/assets/sl.js?v=20261127"></script>
 <style>
-/* Doorman: velvet rope purple, with gold for Pro. */
-.dm{--v1:#1E0A3D;--v2:#3A0F70;--v3:#6D1ED4;--gold:#F1D98F;--gold2:#D9A93A}
-.dm-hero{background:radial-gradient(900px 560px at 85% 10%,#5A17A8 0%,transparent 60%),linear-gradient(165deg,var(--v2),var(--v1) 70%);color:#fff;padding:150px 0 80px;overflow:hidden}
-.dm-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
-.dm-brand{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-weight:800;font-size:20px;color:#E5D6FF}
-.dm-brand img{width:52px;height:52px}
-.dm-hero h1{font-size:clamp(46px,6.4vw,92px);line-height:.93;letter-spacing:-.05em;font-weight:900;margin:0 0 20px}
-.dm-hero h1 span{color:var(--gold)}
-.dm-hero p.lead{font-size:clamp(18px,1.8vw,21px);line-height:1.55;color:#DCCBFF;max-width:36ch;margin:0 0 26px}
+/* Doorman's own look: the street outside the club at night, velvet purple, brass for Pro. Same fonts as doorman.org.uk. */
+@font-face{font-family:"Big Shoulders Display";src:url(/doorman/fonts/big-shoulders-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(/doorman/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(/doorman/fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(/doorman/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(/doorman/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+body.dm{--night:#1A0B33;--velvet:#3E0670;--purple:#6D1ED4;--lilac:#D9C8FF;--brass:#D9A93A;--goldtx:#F1D98F;--paper:#FBF9FF;--dink:#1D1530;--dink2:#4A4060;--drule:#E6E0F2;--ddisplay:"Big Shoulders Display","Arial Narrow",system-ui,sans-serif;--dbody:"Atkinson Hyperlegible",system-ui,sans-serif;background:var(--paper)}
+.dm main{font-family:var(--dbody);color:var(--dink)}
+.dm main h1,.dm main h2,.dm main h3{font-family:var(--ddisplay);letter-spacing:.005em}
+.dm-hero{background:radial-gradient(900px 520px at 80% 20%,rgba(109,30,212,.55),transparent 62%),linear-gradient(170deg,#2A0B52,var(--night) 72%);color:#fff;padding:150px 0 90px;overflow:hidden}
+.dm-hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.dm-brand{display:inline-flex;align-items:center;gap:12px;margin:0 0 20px;font:800 24px var(--ddisplay);letter-spacing:.02em;color:#fff}
+.dm-brand img{width:46px;height:46px}
+.dm-brand small{font:700 14px var(--dbody);color:var(--lilac);letter-spacing:0}
+.dm-hero h1{font-weight:900;font-size:clamp(56px,7.4vw,112px);line-height:.9;margin:0 0 22px;text-wrap:balance}
+.dm-hero h1 span{color:var(--goldtx)}
+.dm-hero .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:var(--lilac);max-width:34em;margin:0 0 28px}
 .dm-ctas{display:flex;flex-wrap:wrap;gap:12px}
-.dm-btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none}
-.dm-btn.main{background:#fff;color:var(--v1)}
-.dm-btn.main:hover{background:#F3ECFF}
-.dm-btn.alt{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
-.dm-btn.alt:hover{background:rgba(255,255,255,.18)}
+.dm-btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px;border-radius:999px;font:700 17px var(--dbody);text-decoration:none;transition:transform .15s,background .15s}
+.dm-btn:hover{transform:translateY(-1px)}
+.dm-btn.go{background:#2BD4A0;color:#08261B}
+.dm-btn.go:hover{background:#3EE6B0}
+.dm-btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.dm-btn.ghost:hover{background:rgba(255,255,255,.16)}
 .dm-btn em{font-style:normal;font-size:12.5px;padding:3px 9px;border-radius:999px;background:#DCFAE6;color:#067647}
-.dm-small{margin:18px 0 0;font-size:15px;color:#BFA8EA}
-.dm-small a{color:#fff}
-.dm-hero .shot{width:100%;border-radius:18px;display:block}
-.dm-sec{padding:84px 0}
-.dm-sec h2{font-size:clamp(32px,3.6vw,52px);line-height:1;letter-spacing:-.045em;font-weight:900;margin:0 0 14px}
-.dm-sec .intro{font-size:19px;line-height:1.55;color:var(--ink2);max-width:58ch;margin:0 0 36px}
+.dm-btn.ink{background:var(--night);color:#fff}
+.dm-btn.ink:hover{background:var(--velvet)}
+.dm-btn.soft{background:#EFE7FF;color:var(--velvet)}
+.dm-note{margin:18px 0 0;font-size:15.5px;color:#BCA8E6}
+.dm-note a{color:#fff}
+/* the devices: real screenshots at full sharpness, never stretched */
+.dm-dev{position:relative;padding:0 0 56px 0}
+.dm-laptop{position:relative;width:100%}
+.dm-laptop .scr{background:#0C0618;border-radius:14px 14px 0 0;padding:10px 10px 0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 40px 80px -30px rgba(0,0,0,.8)}
+.dm-laptop .bar{display:flex;align-items:center;gap:6px;background:#ECE8F4;border-radius:8px 8px 0 0;padding:7px 10px}
+.dm-laptop .bar i{width:9px;height:9px;border-radius:50%;background:#C8C0D8}
+.dm-laptop .bar span{margin-left:8px;flex:1;background:#fff;border-radius:6px;padding:3px 10px;font:12px var(--dbody);color:#57506A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-laptop img{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.dm-laptop .base{height:14px;margin:0 -5%;background:linear-gradient(#D8D3E2,#8E87A1);border-radius:0 0 16px 16px}
+.dm-phone{position:absolute;right:-6px;bottom:0;width:31%;min-width:150px;border-radius:30px;background:#0B0518;padding:7px;box-shadow:0 40px 70px -20px rgba(0,0,0,.85),inset 0 0 0 2px rgba(255,255,255,.18)}
+.dm-phone img{display:block;width:100%;height:auto;aspect-ratio:1170/1992;border-radius:24px}
+.dm-sec{padding:96px 0}
+.dm-sec h2{font-weight:800;font-size:clamp(40px,4.7vw,62px);line-height:1;margin:0 0 16px;text-wrap:balance}
+.dm-sec .intro{font-size:19px;line-height:1.6;color:var(--dink2);max-width:40em;margin:0 0 40px}
 .dm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.dm-card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 0 0 1px rgba(14,21,37,.07),0 24px 48px -34px rgba(30,10,61,.45)}
-.dm-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#F1E9FF;color:var(--v3);margin-bottom:14px}
+.dm-card{background:#fff;border:1.5px solid var(--drule);border-radius:22px;padding:26px}
+.dm-card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#F1E9FF;color:var(--purple);margin-bottom:16px}
 .dm-card .ic svg{width:24px;height:24px}
-.dm-card h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}
-.dm-card p{margin:0;color:var(--ink2);font-size:16.5px;line-height:1.55}
-.dm-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
-.dm-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
-.dm-list li{position:relative;padding-left:32px;font-size:18px;line-height:1.5}
-.dm-list li:before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:#DCFAE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23067647' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
-.dm-phone{max-width:300px;margin:0 auto;border-radius:36px;background:#0B0518;padding:10px;box-shadow:0 40px 70px -30px rgba(30,10,61,.7)}
-.dm-phone img{display:block;width:100%;border-radius:27px}
-.dm-pro{background:linear-gradient(160deg,#241046,#140827);color:#EFE7FF;border-radius:28px;padding:44px;box-shadow:inset 0 0 0 1.5px rgba(212,168,69,.5)}
-.dm-pro h2{color:#fff}
-.dm-pro .intro{color:#CDB9F5}
-.dm-pro .price{font-size:clamp(40px,4vw,56px);font-weight:900;letter-spacing:-.04em;color:#fff;margin:0}
-.dm-pro .price small{font-size:18px;font-weight:600;color:#CDB9F5;letter-spacing:0}
-.dm-pro .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
-.dm-pro ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.dm-pro li{position:relative;padding-left:28px;font-size:17px;line-height:1.45}
-.dm-pro li:before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--gold)}
-.dm-pro .dm-btn.main{background:linear-gradient(180deg,#F6E3A6,var(--gold2));color:#2A1606;margin-top:22px}
-.dm-pro .fine{font-size:14.5px;color:#B6A2DE;margin:14px 0 0}
-.dm-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
-.dm-trust div{padding:22px;border-radius:18px;background:#F6F1FF}
-.dm-trust b{display:block;font-size:18px;margin-bottom:4px}
-.dm-trust span{color:var(--ink2);font-size:16px;line-height:1.5}
-.dm-end{text-align:center;padding:30px 0 100px}
-.dm-end h2{margin-bottom:18px}
+.dm-card h3{margin:0 0 8px;font-weight:800;font-size:27px;line-height:1.05}
+.dm-card p{margin:0;color:var(--dink2);font-size:17px;line-height:1.55}
+/* computer and phone */
+.dm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.dm-dvc{background:#fff;border:1.5px solid var(--drule);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.dm-dvc .pic{height:430px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;background:radial-gradient(420px 300px at 50% 100%,rgba(109,30,212,.35),transparent 70%),linear-gradient(170deg,#2A0B52,var(--night));padding:34px 30px 0}
+.dm-dvc .pic img{display:block;height:auto;border-radius:16px 16px 0 0;box-shadow:0 -10px 50px -10px rgba(0,0,0,.6)}
+.dm-dvc .pic img.menu{width:300px;aspect-ratio:736/1330}
+.dm-dvc .pic .ph{width:250px;border-radius:30px 30px 0 0;background:#0B0518;padding:8px 8px 0;box-shadow:0 -10px 50px -10px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.16)}
+.dm-dvc .pic .ph img{width:100%;aspect-ratio:1170/1992;border-radius:23px 23px 0 0;box-shadow:none}
+.dm-dvc .txt{padding:28px 30px 32px;display:flex;flex-direction:column;flex:1}
+.dm-dvc .tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font:700 14px var(--dbody);color:var(--velvet);background:#F1E9FF;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.dm-dvc .tag svg{width:17px;height:17px}
+.dm-dvc h3{margin:0 0 14px;font-weight:800;font-size:34px;line-height:1}
+.dm-dvc ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px;flex:1}
+.dm-dvc li{position:relative;padding-left:30px;font-size:17px;line-height:1.5;color:var(--dink)}
+.dm-dvc li:before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#DCFAE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23067647' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.dm-dvc li small{display:block;color:var(--dink2);font-size:15px}
+.dm-dvc .dm-btn{align-self:flex-start}
+/* Pro */
+.dm-pro{background:radial-gradient(500px 300px at 100% 0%,rgba(241,217,143,.14),transparent 60%),linear-gradient(160deg,#241046,#140827);color:#EFE7FF;border-radius:28px;padding:48px;box-shadow:inset 0 0 0 1.5px rgba(212,168,69,.55)}
+.dm-pro .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.dm-pro h2{color:#fff;margin-bottom:12px}
+.dm-pro .intro{color:#CDB9F5;margin-bottom:20px}
+.dm-pro .price{font:900 clamp(52px,5vw,70px)/1 var(--ddisplay);color:#fff;margin:0}
+.dm-pro .price small{font:700 18px var(--dbody);color:#CDB9F5}
+.dm-pro .dm-btn{margin-top:24px;background:linear-gradient(180deg,#F6E3A6,var(--brass));color:#2A1606}
+.dm-pro .fine{font-size:15px;color:#B6A2DE;margin:14px 0 0}
+.dm-pro ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.dm-pro li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:17px;line-height:1.45}
+.dm-pro li:before{content:"";width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--goldtx) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23241046' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.dm-pro li small{display:block;color:#B6A2DE;font-size:14.5px}
+.dm-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dm-trust div{padding:24px;border-radius:20px;background:#F3EDFC}
+.dm-trust b{display:block;font:800 26px/1.05 var(--ddisplay);margin-bottom:6px}
+.dm-trust span{color:var(--dink2);font-size:16.5px;line-height:1.55}
+.dm-end{padding:20px 0 110px;text-align:center}
+.dm-end h2{margin-bottom:22px}
 .dm-end .dm-ctas{justify-content:center}
-.dm-end .dm-btn.main{background:var(--v1);color:#fff}
-.dm-end .dm-btn.alt{background:#F1E9FF;color:var(--v1);box-shadow:none}
-@media (max-width:900px){.dm-hero .wrap,.dm-split,.dm-pro .cols{grid-template-columns:1fr}.dm-grid,.dm-trust{grid-template-columns:1fr}.dm-pro{padding:28px}.dm-hero{padding:120px 0 60px}}
+@media (max-width:960px){.dm-hero .wrap,.dm-two,.dm-pro .cols{grid-template-columns:1fr}.dm-grid,.dm-trust{grid-template-columns:1fr}.dm-pro{padding:30px}.dm-hero{padding:120px 0 64px}.dm-dvc .pic{height:380px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://survivelabs.co.uk/#org","name":"Survive Labs","url":"https://survivelabs.co.uk/","logo":"https://survivelabs.co.uk/sl-icon.png?v=2","email":"hello@survivelabs.co.uk","areaServed":"GB"},{"@type":"SoftwareApplication","name":"Doorman","url":"https://doorman.org.uk/","applicationCategory":"SecurityApplication","operatingSystem":"Chrome, Android, iOS","publisher":{"@id":"https://survivelabs.co.uk/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}]}</script>
 </head>
 <body class="dm">
 <header class="sl-nav">
   <a class="sl-logo" href="/"><img src="/sl-icon.png?v=2" alt=""><span>Survive Labs</span></a>
-  <nav aria-label="Main"><a class="pl p-ps" href="/privacy-sweep/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#0E1525"/><rect x="5" y="8" width="8" height="6.2" rx="1.4" fill="#FFD400"/><path d="M6.6 8V6.6a2.4 2.4 0 014.8 0V8" fill="none" stroke="#FFD400" stroke-width="1.6"/></svg><span>Privasweep</span></a><a class="pl p-dm" href="/doorman/" aria-current="page"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#3A0F70"/><path d="M9 3.6 4.9 5.1v3.2c0 2.5 1.7 4.4 4.1 5.1 2.4-.7 4.1-2.6 4.1-5.1V5.1L9 3.6z" fill="#B88CFF"/><path d="m7.1 8.6 1.4 1.4 2.5-2.6" fill="none" stroke="#1E0A3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Doorman</span></a><a class="pl p-rm" href="/remark/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="#FF6A1F"/></svg><span>Remark</span></a><a class="pl p-th" href="/themely/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><defs><linearGradient id="thg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FD2FF"/><stop offset="1" stop-color="#2BD4A0"/></linearGradient></defs><rect x="3.3" y="3.3" width="11.4" height="11.4" rx="2.4" transform="rotate(45 9 9)" fill="url(#thg)"/></svg><span>Themely</span></a><a class="pl p-ll" href="/landlords/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg><span>Landlord tools</span></a><a class="pl p-ft" href="/tools/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seller tools</span></a><span class="sl-div" aria-hidden="true"></span><a class="sl-contact" href="/contact/">Contact</a></nav>
+  <nav aria-label="Main"><a class="pl p-ps" href="/privacy-sweep/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#0E1525"/><rect x="5" y="8" width="8" height="6.2" rx="1.4" fill="#FFD400"/><path d="M6.6 8V6.6a2.4 2.4 0 014.8 0V8" fill="none" stroke="#FFD400" stroke-width="1.6"/></svg><span>Privasweep</span></a><a class="pl p-dm" href="/doorman/" aria-current="page"><img class="mk" src="/doorman/mark.png" alt="" width="18" height="18"><span>Doorman</span></a><a class="pl p-rm" href="/remark/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="#FF6A1F"/></svg><span>Remark</span></a><a class="pl p-th" href="/themely/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><defs><linearGradient id="thg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FD2FF"/><stop offset="1" stop-color="#2BD4A0"/></linearGradient></defs><rect x="3.3" y="3.3" width="11.4" height="11.4" rx="2.4" transform="rotate(45 9 9)" fill="url(#thg)"/></svg><span>Themely</span></a><a class="pl p-ll" href="/landlords/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg><span>Landlord tools</span></a><a class="pl p-ft" href="/tools/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seller tools</span></a><span class="sl-div" aria-hidden="true"></span><a class="sl-contact" href="/contact/">Contact</a></nav>
 </header>
 <main>
 <section class="dm-hero">
   <div class="wrap">
     <div>
-      <p class="dm-brand"><img src="/doorman/logo.png" alt="" width="52" height="52">Doorman, from Survive Labs</p>
+      <p class="dm-brand"><img src="/doorman/mark.png" alt="" width="46" height="46"><span>Doorman<br><small>from Survive Labs</small></span></p>
       <h1>A bouncer for your <span>money.</span></h1>
       <p class="lead">Doorman spots the warning signs of scam texts, fake websites and marketplace tricks before they cost you. It's free, and every check happens on your own device.</p>
       <div class="dm-ctas">
-        <a class="dm-btn main" href="https://doorman.org.uk/">Visit the Doorman website</a>
-        <a class="dm-btn alt" href="https://chromewebstore.google.com/detail/doorman-scam-and-privacy/pgmhlkkfhioffgncocplmdegcbmdifkm" target="_blank" rel="noopener">Add to Chrome<em>Free</em></a>
+        <a class="dm-btn go" href="https://doorman.org.uk/">Visit the Doorman website</a>
+        <a class="dm-btn ghost" href="https://chromewebstore.google.com/detail/doorman-scam-and-privacy/pgmhlkkfhioffgncocplmdegcbmdifkm" target="_blank" rel="noopener">Add to Chrome<em>Free</em></a>
       </div>
-      <p class="dm-small">Got something dodgy right now? <a href="https://doorman.org.uk/check.html">Check it on the Doorman website</a>. No download needed.</p>
+      <p class="dm-note">Got something dodgy right now? <a href="https://doorman.org.uk/check.html">Check it on the Doorman website</a>. Nothing to download.</p>
     </div>
-    <img class="shot" src="/doorman/devices.jpg" alt="Doorman warning about a fake Royal Mail page on a laptop, and about a scam text on a phone" width="720" height="700">
+    <div class="dm-dev" aria-hidden="true">
+      <div class="dm-laptop"><div class="scr"><div class="bar"><i></i><i></i><i></i><span>royalmail-redelivery.top/pay</span></div><img src="/doorman/laptop.jpg" alt="" width="1600" height="1000"></div><div class="base"></div></div>
+      <div class="dm-phone"><img src="/doorman/phone.jpg" alt="" width="1170" height="1992"></div>
+    </div>
   </div>
 </section>
 
@@ -107,24 +143,44 @@
   <div class="wrap">
     <h2>Not sure about it? Ask the Doorman.</h2>
     <p class="intro">Scammers are good at making things look real. Doorman looks for the tricks they rely on and tells you what it noticed, so you can decide before you tap, pay or share anything.</p>
-    <div class="dm-grid"><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Check a text or email</h3><p>Paste in a message that doesn't feel right and Doorman points out the tricks scammers use, in plain English.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><h3>Check a link</h3><p>See where a link really goes, and whether it's pretending to be a company you trust.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></span><h3>Scan a web page</h3><p>On a computer, one click marks anything suspicious on the page and explains each warning sign.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/></svg></span><h3>Check a screenshot</h3><p>On a phone, screenshot a page, text or advert and Doorman reads it, including the web address and any QR code.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h3>Check a photo</h3><p>See whether a photo gives away where it was taken, before you post it online.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Attachments, QR codes and passwords</h3><p>Check a file before you open it, a QR code before you pay, and how strong a password really is.</p></div></div>
+    <div class="dm-grid"><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Texts and emails</h3><p>Paste in a message that doesn't feel right and Doorman points out the tricks scammers use, in plain English.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><h3>Links</h3><p>See where a link really goes, and whether it's pretending to be a company you trust.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></span><h3>Web pages</h3><p>On a computer, one click marks anything suspicious on the page and explains each warning sign.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/></svg></span><h3>Screenshots</h3><p>On a phone, screenshot a page, text or advert and Doorman reads it, including the web address and any QR code.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h3>Photos</h3><p>See whether a photo gives away where it was taken, before you post it online.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Files, QR codes and passwords</h3><p>Check a file before you open it, a QR code before you pay, and how strong a password really is.</p></div></div>
   </div>
 </section>
 
 <section class="dm-sec" style="padding-top:0">
-  <div class="wrap dm-split">
-    <div>
-      <h2>On your computer and your phone</h2>
-      <p class="intro">Add Doorman to Chrome on your computer, and add it to your phone's home screen straight from the Doorman website. No app store and no account needed.</p>
-      <ul class="dm-list">
-        <li>Works in Chrome, Edge and Brave on a computer</li>
-        <li>Works on Android and iPhone from the Doorman website</li>
-        <li>On Android, share a dodgy text straight to Doorman</li>
-        <li>Works without signal once it's on your phone</li>
-      </ul>
-      <a class="dm-btn main" style="background:var(--v1);color:#fff" href="https://doorman.org.uk/#phone">See Doorman on your phone</a>
+  <div class="wrap">
+    <h2>On your computer and your phone</h2>
+    <p class="intro">Use Doorman wherever the dodgy message turns up. No account and no app store needed.</p>
+    <div class="dm-two">
+      <article class="dm-dvc">
+        <div class="pic"><img class="menu" src="/doorman/menu.jpg" alt="The Doorman menu in Chrome, showing 5 warning signs on a fake Royal Mail website" width="736" height="1330" loading="lazy"></div>
+        <div class="txt">
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>On your computer</span>
+          <h3>Sits in your Chrome toolbar</h3>
+          <ul>
+            <li>Scan any web page in one click<small>Warnings are marked on the page and explained</small></li>
+            <li>Check texts, links, QR codes, files and photos</li>
+            <li>With Pro, it checks every page for you as you browse</li>
+            <li>Works in Chrome, Edge and Brave</li>
+          </ul>
+          <a class="dm-btn ink" href="https://chromewebstore.google.com/detail/doorman-scam-and-privacy/pgmhlkkfhioffgncocplmdegcbmdifkm" target="_blank" rel="noopener">Add to Chrome, free</a>
+        </div>
+      </article>
+      <article class="dm-dvc">
+        <div class="pic"><div class="ph"><img src="/doorman/phone.jpg" alt="Doorman on a phone, finding 6 warning signs in a fake parcel text" width="1170" height="1992" loading="lazy"></div></div>
+        <div class="txt">
+          <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/></svg>On your phone</span>
+          <h3>Add it to your home screen</h3>
+          <ul>
+            <li>Paste or share a dodgy text, email or link<small>On Android, share it straight to Doorman</small></li>
+            <li>Screenshot a page or advert and Doorman reads it</li>
+            <li>Works on Android and iPhone, even without signal</li>
+            <li>Installs from the Doorman website in a few taps</li>
+          </ul>
+          <a class="dm-btn ink" href="https://doorman.org.uk/check.html">Add Doorman to your phone</a>
+        </div>
+      </article>
     </div>
-    <div class="dm-phone"><img src="/doorman/phone.jpg" alt="Doorman on a phone, showing 6 warning signs in a fake parcel text" width="585" height="800" loading="lazy"></div>
   </div>
 </section>
 
@@ -136,15 +192,15 @@
           <h2>Doorman Pro</h2>
           <p class="intro">Everything in the free version stays free. Pro is for when you want Doorman watching for you.</p>
           <p class="price">£2.99 <small>a month, or £24.99 a year</small></p>
-          <a class="dm-btn main" href="https://doorman.org.uk/#pricing">Get Doorman Pro</a>
+          <a class="dm-btn" href="https://doorman.org.uk/#pricing">Get Doorman Pro</a>
           <p class="fine">One plan covers your computer and your phone. Available to UK customers for now.</p>
         </div>
         <ul>
-          <li>Always-on: checks every page and steps in before you type card or bank details (computer)</li>
-          <li>Marketplace Guard for buying, selling and renting (computer)</li>
-          <li>The daily list of reported scam websites (computer and phone)</li>
-          <li>Clean copies of photos with the hidden location removed (computer and phone)</li>
-          <li>A history of your checks, kept on your phone</li>
+          <li><span>Always-on checking<small>Every page, and it steps in before you type card or bank details. Computer.</small></span></li>
+          <li><span>Marketplace Guard<small>For buying, selling and renting online. Computer.</small></span></li>
+          <li><span>The daily list of reported scam websites<small>Computer and phone.</small></span></li>
+          <li><span>Clean photo copies<small>The hidden location taken out before you post. Computer and phone.</small></span></li>
+          <li><span>A history of your checks<small>Kept only on your phone.</small></span></li>
         </ul>
       </div>
     </div>
@@ -166,8 +222,8 @@
   <div class="wrap">
     <h2>See it for yourself</h2>
     <div class="dm-ctas">
-      <a class="dm-btn main" href="https://doorman.org.uk/">Visit doorman.org.uk</a>
-      <a class="dm-btn alt" href="https://chromewebstore.google.com/detail/doorman-scam-and-privacy/pgmhlkkfhioffgncocplmdegcbmdifkm" target="_blank" rel="noopener">Add to Chrome, free</a>
+      <a class="dm-btn ink" href="https://doorman.org.uk/">Visit doorman.org.uk</a>
+      <a class="dm-btn soft" href="https://chromewebstore.google.com/detail/doorman-scam-and-privacy/pgmhlkkfhioffgncocplmdegcbmdifkm" target="_blank" rel="noopener">Add to Chrome, free</a>
     </div>
   </div>
 </section>
