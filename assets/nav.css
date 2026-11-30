@@ -24,3 +24,8 @@
 @media (max-width:900px){.sl-nav nav a.pl.p-ll,.sl-nav nav a.pl.p-ft{display:none}}
 @media (max-width:720px){.sl-nav nav a.pl,.sl-nav nav .sl-div{display:none}}
 .sl-nav.on-dark .pl.p-ps[aria-current="page"]{color:#FFD400}
+/* Doorman: purple shield */
+.pl.p-dm[aria-current="page"],.pl.p-dm:hover{background:rgba(124,31,216,.16)!important}
+.pl.p-dm[aria-current="page"]{color:#5B16C2}
+.sl-nav.on-dark .pl.p-dm[aria-current="page"],.sl-nav.on-dark .pl.p-dm:hover{background:rgba(184,140,255,.22)!important;color:#E5D6FF}
+@media (max-width:1180px){.sl-nav nav a.pl.p-ft{display:none}}

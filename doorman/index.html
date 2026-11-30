@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doorman: scam checker for your computer and phone | Survive Labs</title>
+<meta name="description" content="Doorman spots the warning signs of scam texts, fake websites and marketplace tricks. Free, checked on your own device, on your computer and your phone.">
+<link rel="canonical" href="https://survivelabs.co.uk/doorman/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Survive Labs">
+<meta property="og:title" content="Doorman: a bouncer for your money">
+<meta property="og:description" content="Doorman spots the warning signs of scam texts, fake websites and marketplace tricks. Free, checked on your own device, on your computer and your phone.">
+<meta property="og:url" content="https://survivelabs.co.uk/doorman/">
+<meta property="og:image" content="https://survivelabs.co.uk/doorman/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://survivelabs.co.uk/doorman/og.jpg">
+<link rel="icon" href="/favicon-48.png?v=2" sizes="48x48" type="image/png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" href="/favicon-192.png?v=2" sizes="192x192" type="image/png">
+<meta name="theme-color" content="#1E0A3D">
+<link rel="stylesheet" href="/assets/sl.css?v=20261127"><link rel="stylesheet" href="/assets/nav.css?v=2">
+<script src="/assets/sl.js?v=20261127"></script>
+<style>
+/* Doorman: velvet rope purple, with gold for Pro. */
+.dm{--v1:#1E0A3D;--v2:#3A0F70;--v3:#6D1ED4;--gold:#F1D98F;--gold2:#D9A93A}
+.dm-hero{background:radial-gradient(900px 560px at 85% 10%,#5A17A8 0%,transparent 60%),linear-gradient(165deg,var(--v2),var(--v1) 70%);color:#fff;padding:150px 0 80px;overflow:hidden}
+.dm-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.dm-brand{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-weight:800;font-size:20px;color:#E5D6FF}
+.dm-brand img{width:52px;height:52px}
+.dm-hero h1{font-size:clamp(46px,6.4vw,92px);line-height:.93;letter-spacing:-.05em;font-weight:900;margin:0 0 20px}
+.dm-hero h1 span{color:var(--gold)}
+.dm-hero p.lead{font-size:clamp(18px,1.8vw,21px);line-height:1.55;color:#DCCBFF;max-width:36ch;margin:0 0 26px}
+.dm-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.dm-btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none}
+.dm-btn.main{background:#fff;color:var(--v1)}
+.dm-btn.main:hover{background:#F3ECFF}
+.dm-btn.alt{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.dm-btn.alt:hover{background:rgba(255,255,255,.18)}
+.dm-btn em{font-style:normal;font-size:12.5px;padding:3px 9px;border-radius:999px;background:#DCFAE6;color:#067647}
+.dm-small{margin:18px 0 0;font-size:15px;color:#BFA8EA}
+.dm-small a{color:#fff}
+.dm-hero .shot{width:100%;border-radius:18px;display:block}
+.dm-sec{padding:84px 0}
+.dm-sec h2{font-size:clamp(32px,3.6vw,52px);line-height:1;letter-spacing:-.045em;font-weight:900;margin:0 0 14px}
+.dm-sec .intro{font-size:19px;line-height:1.55;color:var(--ink2);max-width:58ch;margin:0 0 36px}
+.dm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dm-card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 0 0 1px rgba(14,21,37,.07),0 24px 48px -34px rgba(30,10,61,.45)}
+.dm-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#F1E9FF;color:var(--v3);margin-bottom:14px}
+.dm-card .ic svg{width:24px;height:24px}
+.dm-card h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}
+.dm-card p{margin:0;color:var(--ink2);font-size:16.5px;line-height:1.55}
+.dm-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.dm-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+.dm-list li{position:relative;padding-left:32px;font-size:18px;line-height:1.5}
+.dm-list li:before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:#DCFAE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23067647' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.dm-phone{max-width:300px;margin:0 auto;border-radius:36px;background:#0B0518;padding:10px;box-shadow:0 40px 70px -30px rgba(30,10,61,.7)}
+.dm-phone img{display:block;width:100%;border-radius:27px}
+.dm-pro{background:linear-gradient(160deg,#241046,#140827);color:#EFE7FF;border-radius:28px;padding:44px;box-shadow:inset 0 0 0 1.5px rgba(212,168,69,.5)}
+.dm-pro h2{color:#fff}
+.dm-pro .intro{color:#CDB9F5}
+.dm-pro .price{font-size:clamp(40px,4vw,56px);font-weight:900;letter-spacing:-.04em;color:#fff;margin:0}
+.dm-pro .price small{font-size:18px;font-weight:600;color:#CDB9F5;letter-spacing:0}
+.dm-pro .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.dm-pro ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dm-pro li{position:relative;padding-left:28px;font-size:17px;line-height:1.45}
+.dm-pro li:before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--gold)}
+.dm-pro .dm-btn.main{background:linear-gradient(180deg,#F6E3A6,var(--gold2));color:#2A1606;margin-top:22px}
+.dm-pro .fine{font-size:14.5px;color:#B6A2DE;margin:14px 0 0}
+.dm-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.dm-trust div{padding:22px;border-radius:18px;background:#F6F1FF}
+.dm-trust b{display:block;font-size:18px;margin-bottom:4px}
+.dm-trust span{color:var(--ink2);font-size:16px;line-height:1.5}
+.dm-end{text-align:center;padding:30px 0 100px}
+.dm-end h2{margin-bottom:18px}
+.dm-end .dm-ctas{justify-content:center}
+.dm-end .dm-btn.main{background:var(--v1);color:#fff}
+.dm-end .dm-btn.alt{background:#F1E9FF;color:var(--v1);box-shadow:none}
+@media (max-width:900px){.dm-hero .wrap,.dm-split,.dm-pro .cols{grid-template-columns:1fr}.dm-grid,.dm-trust{grid-template-columns:1fr}.dm-pro{padding:28px}.dm-hero{padding:120px 0 60px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://survivelabs.co.uk/#org","name":"Survive Labs","url":"https://survivelabs.co.uk/","logo":"https://survivelabs.co.uk/sl-icon.png?v=2","email":"hello@survivelabs.co.uk","areaServed":"GB"},{"@type":"SoftwareApplication","name":"Doorman","url":"https://doorman.org.uk/","applicationCategory":"SecurityApplication","operatingSystem":"Chrome, Android, iOS","publisher":{"@id":"https://survivelabs.co.uk/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}]}</script>
+</head>
+<body class="dm">
+<header class="sl-nav">
+  <a class="sl-logo" href="/"><img src="/sl-icon.png?v=2" alt=""><span>Survive Labs</span></a>
+  <nav aria-label="Main"><a class="pl p-ps" href="/privacy-sweep/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#0E1525"/><rect x="5" y="8" width="8" height="6.2" rx="1.4" fill="#FFD400"/><path d="M6.6 8V6.6a2.4 2.4 0 014.8 0V8" fill="none" stroke="#FFD400" stroke-width="1.6"/></svg><span>Privasweep</span></a><a class="pl p-dm" href="/doorman/" aria-current="page"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#3A0F70"/><path d="M9 3.6 4.9 5.1v3.2c0 2.5 1.7 4.4 4.1 5.1 2.4-.7 4.1-2.6 4.1-5.1V5.1L9 3.6z" fill="#B88CFF"/><path d="m7.1 8.6 1.4 1.4 2.5-2.6" fill="none" stroke="#1E0A3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Doorman</span></a><a class="pl p-rm" href="/remark/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="#FF6A1F"/></svg><span>Remark</span></a><a class="pl p-th" href="/themely/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><defs><linearGradient id="thg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FD2FF"/><stop offset="1" stop-color="#2BD4A0"/></linearGradient></defs><rect x="3.3" y="3.3" width="11.4" height="11.4" rx="2.4" transform="rotate(45 9 9)" fill="url(#thg)"/></svg><span>Themely</span></a><a class="pl p-ll" href="/landlords/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg><span>Landlord tools</span></a><a class="pl p-ft" href="/tools/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seller tools</span></a><span class="sl-div" aria-hidden="true"></span><a class="sl-contact" href="/contact/">Contact</a></nav>
+</header>
+<main>
+<section class="dm-hero">
+  <div class="wrap">
+    <div>
+      <p class="dm-brand"><img src="/doorman/logo.png" alt="" width="52" height="52">Doorman, from Survive Labs</p>
+      <h1>A bouncer for your <span>money.</span></h1>
+      <p class="lead">Doorman spots the warning signs of scam texts, fake websites and marketplace tricks before they cost you. It's free, and every check happens on your own device.</p>
+      <div class="dm-ctas">
+        <a class="dm-btn main" href="https://doorman.org.uk/">Visit the Doorman website</a>
+        <a class="dm-btn alt" href="https://chromewebstore.google.com/detail/doorman-scam-and-privacy/pgmhlkkfhioffgncocplmdegcbmdifkm" target="_blank" rel="noopener">Add to Chrome<em>Free</em></a>
+      </div>
+      <p class="dm-small">Got something dodgy right now? <a href="https://doorman.org.uk/check.html">Check it on the Doorman website</a>. No download needed.</p>
+    </div>
+    <img class="shot" src="/doorman/devices.jpg" alt="Doorman warning about a fake Royal Mail page on a laptop, and about a scam text on a phone" width="720" height="700">
+  </div>
+</section>
+
+<section class="dm-sec">
+  <div class="wrap">
+    <h2>Not sure about it? Ask the Doorman.</h2>
+    <p class="intro">Scammers are good at making things look real. Doorman looks for the tricks they rely on and tells you what it noticed, so you can decide before you tap, pay or share anything.</p>
+    <div class="dm-grid"><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Check a text or email</h3><p>Paste in a message that doesn't feel right and Doorman points out the tricks scammers use, in plain English.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><h3>Check a link</h3><p>See where a link really goes, and whether it's pretending to be a company you trust.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></span><h3>Scan a web page</h3><p>On a computer, one click marks anything suspicious on the page and explains each warning sign.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/></svg></span><h3>Check a screenshot</h3><p>On a phone, screenshot a page, text or advert and Doorman reads it, including the web address and any QR code.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h3>Check a photo</h3><p>See whether a photo gives away where it was taken, before you post it online.</p></div><div class="dm-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Attachments, QR codes and passwords</h3><p>Check a file before you open it, a QR code before you pay, and how strong a password really is.</p></div></div>
+  </div>
+</section>
+
+<section class="dm-sec" style="padding-top:0">
+  <div class="wrap dm-split">
+    <div>
+      <h2>On your computer and your phone</h2>
+      <p class="intro">Add Doorman to Chrome on your computer, and add it to your phone's home screen straight from the Doorman website. No app store and no account needed.</p>
+      <ul class="dm-list">
+        <li>Works in Chrome, Edge and Brave on a computer</li>
+        <li>Works on Android and iPhone from the Doorman website</li>
+        <li>On Android, share a dodgy text straight to Doorman</li>
+        <li>Works without signal once it's on your phone</li>
+      </ul>
+      <a class="dm-btn main" style="background:var(--v1);color:#fff" href="https://doorman.org.uk/#phone">See Doorman on your phone</a>
+    </div>
+    <div class="dm-phone"><img src="/doorman/phone.jpg" alt="Doorman on a phone, showing 6 warning signs in a fake parcel text" width="585" height="800" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="dm-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="dm-pro">
+      <div class="cols">
+        <div>
+          <h2>Doorman Pro</h2>
+          <p class="intro">Everything in the free version stays free. Pro is for when you want Doorman watching for you.</p>
+          <p class="price">£2.99 <small>a month, or £24.99 a year</small></p>
+          <a class="dm-btn main" href="https://doorman.org.uk/#pricing">Get Doorman Pro</a>
+          <p class="fine">One plan covers your computer and your phone. Available to UK customers for now.</p>
+        </div>
+        <ul>
+          <li>Always-on: checks every page and steps in before you type card or bank details (computer)</li>
+          <li>Marketplace Guard for buying, selling and renting (computer)</li>
+          <li>The daily list of reported scam websites (computer and phone)</li>
+          <li>Clean copies of photos with the hidden location removed (computer and phone)</li>
+          <li>A history of your checks, kept on your phone</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dm-sec" style="padding-top:0">
+  <div class="wrap">
+    <h2>Private by design</h2>
+    <div class="dm-trust">
+      <div><b>Checked on your device</b><span>Every check runs on your own computer or phone, not on our servers.</span></div>
+      <div><b>Nothing sent anywhere</b><span>What you paste, type or choose isn't sent to us or anyone else.</span></div>
+      <div><b>No adverts, no tracking</b><span>We don't sell data, show adverts or track what you do.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dm-end">
+  <div class="wrap">
+    <h2>See it for yourself</h2>
+    <div class="dm-ctas">
+      <a class="dm-btn main" href="https://doorman.org.uk/">Visit doorman.org.uk</a>
+      <a class="dm-btn alt" href="https://chromewebstore.google.com/detail/doorman-scam-and-privacy/pgmhlkkfhioffgncocplmdegcbmdifkm" target="_blank" rel="noopener">Add to Chrome, free</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sl-foot">
+  <div class="wrap">
+    <div class="top">
+      <div><p class="big">Questions?<br>We actually reply.</p><a href="/contact/">Contact us</a></div>
+      <div><h4>Remark</h4><a href="/remark/">Overview</a><a href="/remark/#pricing">Pricing</a><a href="/remark/support.html">Support</a><a href="/remark/privacy.html">Privacy</a><a href="/remark/terms.html">Terms</a></div>
+      <div><h4>Themely</h4><a href="/themely/">Overview</a><a href="/themely/#pricing">Pricing</a><a href="/themely/#help">Help</a><a href="/themely/privacy.html">Privacy</a><a href="/themely/terms.html">Terms</a></div>
+      <div><h4>Survive Labs</h4><a href="/">Home</a><a href="/guides/">Guides</a><a href="/privacy-sweep/">Privasweep</a><a href="/doorman/">Doorman</a><a href="/tools/">Seller tools</a><a href="/contact/">Contact</a></div>
+    </div>
+    <div class="base"><span>© 2026 Survive Labs, Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset BH16 6FA, United Kingdom</span><span>Remark and Themely are independent add-ons and are not affiliated with Google.</span></div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics (cookie-free) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8f72d9749e9f4d19a9bc2ef5aa6f097c"}'></script>
+<script src="/assets/menu.js?v=2" defer></script>
+</body>
+</html>
