@@ -75,9 +75,22 @@
 .od-live{background:var(--od-chalk);padding:74px 0 60px}
 .od h2{font-family:var(--sign);font-weight:400;font-size:clamp(30px,4.6vw,52px);line-height:1.02;margin:0 0 14px;color:var(--od-green)}
 .od .sub{font-size:19px;line-height:1.5;max-width:52ch;margin:0 0 34px;color:#33463D}
-.strip{display:grid;grid-template-columns:1.25fr .7fr 1fr 1.3fr;gap:20px;align-items:end}
-.it{position:relative}
-.it small{display:block;font:700 14px/1.3 'Schibsted Grotesk',sans-serif;color:#4A5F55;margin-top:12px}
+.od-tick{background:var(--od-brass);overflow:hidden;border-top:4px solid var(--od-deep);border-bottom:4px solid var(--od-deep)}
+.od-tick .run{display:flex;align-items:center;width:max-content;animation:tick 38s linear infinite}
+.od-tick span{font-family:var(--sign);font-size:clamp(18px,2.4vw,28px);color:var(--od-green);padding:14px 0;white-space:nowrap}
+.od-tick i{width:12px;height:12px;background:var(--od-red);transform:rotate(45deg);margin:0 26px;flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+.od-live{overflow:hidden}
+.stage{position:relative;height:clamp(520px,50vw,640px);margin-top:10px}
+.bigword{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:var(--sign);font-size:clamp(90px,19.5vw,250px);line-height:.84;color:#E6DEC8;text-transform:uppercase;letter-spacing:-.01em;pointer-events:none;user-select:none}
+.bigword span:last-child{color:transparent;-webkit-text-stroke:3px #DCD2B6}
+.it{position:absolute;transform:translateY(calc(var(--p,0)*var(--s,0)*1px)) rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.it:hover{transform:translateY(-8px) rotate(0deg) scale(1.03);z-index:5}
+.it small{display:block;font:700 23px/1.1 'Caveat',cursive;color:var(--od-green);margin-top:10px;text-align:center}
+.c-web{left:0;top:6%;width:34%}
+.c-card{left:38%;top:50%;width:24%}
+.c-phone{left:65%;top:16%;width:14.5%}
+.c-inv{left:81%;top:2%;width:19%}
 .bcard{background:#fff;border-radius:12px;aspect-ratio:1.7;box-shadow:0 18px 34px -18px rgba(8,42,32,.45);padding:9%;display:flex;flex-direction:column;justify-content:space-between;border-left:10px solid var(--od-green)}
 .bcard b{font-family:var(--sign);font-weight:400;font-size:clamp(17px,2vw,24px);line-height:1.05;color:var(--od-green);overflow-wrap:anywhere}
 .bcard span{font:600 13px/1.4 'Schibsted Grotesk',sans-serif;color:#51655B;overflow-wrap:anywhere}
@@ -156,10 +169,15 @@
   .od-hero{padding-top:104px}
   .od-hero .grid{grid-template-columns:minmax(0,1fr);gap:26px}
   .od-hero .left{padding-bottom:0}
-  .strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 18px;align-items:start}
+  .stage{height:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 16px;align-items:start;padding-top:34vw}
+  .bigword{inset:0 0 auto 0;height:36vw;font-size:18.5vw}
+  .it{position:relative;left:auto!important;top:auto!important;width:auto!important;--s:0!important}
+  .c-web{grid-column:1/-1;order:1;width:88%!important;justify-self:start}
+  .c-card{order:2}
+  .c-phone{order:3;grid-row:span 2;justify-self:center;width:78%!important;max-width:170px;margin-top:10px}
+  .c-inv{order:4}
   .web{aspect-ratio:auto}.web .pg{padding-bottom:12%}
   .bcard{aspect-ratio:auto;gap:18px}
-  .strip .it.p{max-width:170px}
   .shelves,.why,.steps{grid-template-columns:1fr}
   .od-form .two{grid-template-columns:1fr}
   .od-cta{display:block;text-align:center}
@@ -168,13 +186,15 @@
   .shop .shutter{animation:none;transform:scaleY(0)}
   .hang .flip{animation:none;transform:rotateY(180deg)}
   .hang.swing .flip{animation:none}
+  .od-tick .run{animation:none}
+  .it{transform:rotate(var(--r,0deg))}
 }
 </style>
 </head>
 <body>
 <header class="sl-nav">
   <a class="sl-logo" href="/"><img src="/sl-icon.png?v=2" alt=""><span>Survive Labs</span></a>
-  <nav aria-label="Main" ><a class="pl p-ps" href="/privacy-sweep/"><img class="mk" src="/privacy-sweep/logo.svg" alt="" width="18" height="18"><span>Privasweep</span></a><a class="pl p-dm" href="/doorman/"><img class="mk" src="/doorman/mark.png" alt="" width="18" height="18"><span>Doorman</span></a><a class="pl p-rm" href="/remark/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".2"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg><span>Remark</span></a><a class="pl p-th" href="/themely/"><img class="mk" src="/themely/mark.svg" alt="" width="18" height="18"><span>Themely</span></a><a class="pl p-od" href="/grandope/" aria-current="page"><img class="mk" src="/grandope/mark.svg" alt="" width="18" height="18"><span>Grandope</span></a><a class="pl p-ll" href="/landlords/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg><span>Landlord tools</span></a><a class="pl p-ft" href="/tools/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seller tools</span></a><span class="sl-div" aria-hidden="true"></span><a class="sl-contact" href="/privacy-sweep/">Get my report</a></nav>
+  <nav aria-label="Main" ><a class="pl p-ps" href="/privacy-sweep/"><img class="mk" src="/privacy-sweep/logo.svg" alt="" width="18" height="18"><span>Privasweep</span></a><a class="pl p-dm" href="/doorman/"><img class="mk" src="/doorman/mark.png" alt="" width="18" height="18"><span>Doorman</span></a><a class="pl p-rm" href="/remark/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".2"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg><span>Remark</span></a><a class="pl p-th" href="/themely/"><img class="mk" src="/themely/mark.svg" alt="" width="18" height="18"><span>Themely</span></a><a class="pl p-od" href="/grandope/" aria-current="page"><img class="mk" src="/grandope/mark.svg" alt="" width="18" height="18"><span>Grandope</span></a><a class="pl p-ll" href="/landlords/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg><span>Landlord tools</span></a><a class="pl p-ft" href="/tools/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seller tools</span></a><span class="sl-div" aria-hidden="true"></span><a class="sl-contact" href="/grandope/#join">Join the early list</a></nav>
 </header>
 
 <main class="od">
@@ -229,15 +249,17 @@
   </div>
 </section>
 
+<div class="od-tick" aria-hidden="true"><div class="run"><span>Logo in every size</span><i></i><span>One-page website</span><i></i><span>Social media kit</span><i></i><span>Business cards</span><i></i><span>Invoices and quotes</span><i></i><span>30-day launch plan</span><i></i><span>Price list</span><i></i><span>UK set-up checklist</span><i></i><span>Logo in every size</span><i></i><span>One-page website</span><i></i><span>Social media kit</span><i></i><span>Business cards</span><i></i><span>Invoices and quotes</span><i></i><span>30-day launch plan</span><i></i><span>Price list</span><i></i><span>UK set-up checklist</span><i></i></div></div>
+
 <section class="od-live">
   <div class="wrap">
     <h2 class="rise" data-in>Nothing arrives blank.</h2>
     <p class="sub rise" data-in>Most starter kits hand you empty templates. Ours come back finished: your name, your prices, your town and your trade already in place. This is <b class="bn">Bella's Bakes</b> on a few of them.</p>
-    <div class="strip rise" data-in aria-hidden="true">
-      <div class="it"><div class="bcard"><b class="bn">Bella's Bakes</b><span><span class="tr">Baking</span><br>hello@yourbusiness.co.uk</span></div><small>Business card, ready to print</small></div>
-      <div class="it p"><div class="phone"><div class="av" id="od-init">B</div><b class="bn">Bella's Bakes</b><em class="tr">Baking</em><div class="gridp"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><small>Social profiles and first posts</small></div>
-      <div class="it"><div class="inv"><b class="bn">Bella's Bakes</b><h5>INVOICE 0001</h5><p><span class="tr">Baking</span><span>£60.00</span></p><p><span>Delivery</span><span>£5.00</span></p><p><span>Total</span><span>£65.00</span></p></div><small>Invoices and quotes</small></div>
-      <div class="it"><div class="web"><div class="bar"><i></i><i></i><i></i><span id="od-url">bellasbakes.co.uk</span></div><div class="pg"><b class="bn">Bella's Bakes</b><em><span class="tr">Baking</span> you can count on. Get in touch today.</em><u>Get a quote</u></div></div><small>A one-page website, written for you</small></div>
+    <div class="stage" aria-hidden="true"><p class="bigword"><span>Grand</span><span>opening</span></p>
+      <div class="it c-card" style="--r:5deg;--s:-.10"><div class="bcard"><b class="bn">Bella's Bakes</b><span><span class="tr">Baking</span><br>hello@yourbusiness.co.uk</span></div><small>Business card, ready to print</small></div>
+      <div class="it p c-phone" style="--r:-6deg;--s:.14"><div class="phone"><div class="av" id="od-init">B</div><b class="bn">Bella's Bakes</b><em class="tr">Baking</em><div class="gridp"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><small>Social profiles and first posts</small></div>
+      <div class="it c-inv" style="--r:7deg;--s:-.18"><div class="inv"><b class="bn">Bella's Bakes</b><h5>INVOICE 0001</h5><p><span class="tr">Baking</span><span>£60.00</span></p><p><span>Delivery</span><span>£5.00</span></p><p><span>Total</span><span>£65.00</span></p></div><small>Invoices and quotes</small></div>
+      <div class="it c-web" style="--r:-4deg;--s:.08"><div class="web"><div class="bar"><i></i><i></i><i></i><span id="od-url">bellasbakes.co.uk</span></div><div class="pg"><b class="bn">Bella's Bakes</b><em><span class="tr">Baking</span> you can count on. Get in touch today.</em><u>Get a quote</u></div></div><small>A one-page website, written for you</small></div>
     </div>
   </div>
 </section>
@@ -332,6 +354,9 @@
   name.addEventListener('input',paint);trade.addEventListener('change',paint);window.addEventListener('resize',fit);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   paint();
+  var stage=document.querySelector('.stage'),still=window.matchMedia('(prefers-reduced-motion:reduce)').matches,tk=false;
+  function drift(){tk=false;var r=stage.getBoundingClientRect();var mid=r.top+r.height/2-window.innerHeight/2;stage.style.setProperty('--p',Math.max(-320,Math.min(320,mid)).toFixed(0))}
+  if(!still){window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(drift)}},{passive:true});drift()}
 
   var ENDPOINT='https://script.google.com/macros/s/AKfycby6HcBeebwJ9IMc9Ea70DYoiElUAJTCcQphe2iOaMXMuw_PvRGBw-wg2E48V7_oGEDT/exec';
   var opened=Date.now(),f=document.getElementById('od-f'),err=document.getElementById('j-err'),go=document.getElementById('j-go');
