@@ -29,3 +29,14 @@
 .pl.p-dm[aria-current="page"]{color:#5B16C2}
 .sl-nav.on-dark .pl.p-dm[aria-current="page"],.sl-nav.on-dark .pl.p-dm:hover{background:rgba(184,140,255,.22)!important;color:#E5D6FF}
 @media (max-width:1180px){.sl-nav nav a.pl.p-ft{display:none}}
+/* Brand marks are the real logo files; keep their corners soft */
+.pl img.mk{border-radius:5px}
+/* Opening Day: shop green */
+.pl.p-od[aria-current="page"],.pl.p-od:hover{background:rgba(14,59,46,.14)!important}
+.pl.p-od[aria-current="page"]{color:#0E3B2E}
+.sl-nav.on-dark .pl.p-od[aria-current="page"],.sl-nav.on-dark .pl.p-od:hover{background:rgba(227,179,65,.2)!important;color:#F3D98A}
+/* Seven links don't fit the bar: Seller tools lives in the phone menu and on the homepage */
+@media (min-width:721px){.sl-nav nav a.pl.p-ft{display:none}}
+@media (max-width:1200px){.sl-nav nav a.pl.p-ll{display:none}}
+@media (max-width:1040px){.sl-nav nav a.pl.p-od{display:none}}
+.sl-nav nav a.pl{white-space:nowrap}

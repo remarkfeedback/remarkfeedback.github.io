@@ -12,7 +12,8 @@
 .sl-nav.on-dark .sl-menu-btn{background:rgba(255,255,255,.12)}
 .sl-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:230px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;color:#0E1525;border-radius:18px;padding:8px;box-shadow:0 0 0 1px rgba(14,21,37,.08),0 24px 48px -20px rgba(14,21,37,.45);display:none;flex-direction:column}
 .sl-menu-h{margin:6px 14px 2px;font:700 11.5px var(--sans,system-ui);letter-spacing:.02em;color:#7A8296}
-.sl-menu .mk{width:18px;height:18px;margin-right:10px;vertical-align:-3px;display:inline-block}
+.sl-menu .mk{width:26px;height:26px;margin-right:12px;vertical-align:-7px;display:inline-block}
+.sl-menu img.mk{border-radius:7px}
 .sl-menu a{display:block!important;opacity:1!important;color:#0E1525!important;background:none!important;font:600 16px var(--sans,system-ui)!important;padding:12px 14px!important;border-radius:12px!important;margin:0!important;text-decoration:none}
 .sl-menu a:hover,.sl-menu a:focus-visible{background:rgba(14,21,37,.06)!important}
 .sl-nav.menu-open .sl-menu{display:flex}
