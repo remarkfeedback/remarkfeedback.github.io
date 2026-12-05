@@ -32,9 +32,9 @@
 /* Brand marks are the real logo files; keep their corners soft */
 .pl img.mk{border-radius:5px}
 /* Grandope: shop green */
-.pl.p-od[aria-current="page"],.pl.p-od:hover{background:rgba(14,59,46,.14)!important}
-.pl.p-od[aria-current="page"]{color:#0E3B2E}
-.sl-nav.on-dark .pl.p-od[aria-current="page"],.sl-nav.on-dark .pl.p-od:hover{background:rgba(227,179,65,.2)!important;color:#F3D98A}
+.pl.p-od[aria-current="page"],.pl.p-od:hover{background:rgba(225,29,46,.12)!important}
+.pl.p-od[aria-current="page"]{color:#B4121F}
+.sl-nav.on-dark .pl.p-od[aria-current="page"],.sl-nav.on-dark .pl.p-od:hover{background:rgba(255,255,255,.14)!important;color:#fff}
 /* Seven links don't fit the bar: Seller tools lives in the phone menu and on the homepage */
 @media (min-width:721px){.sl-nav nav a.pl.p-ft{display:none}}
 @media (max-width:1200px){.sl-nav nav a.pl.p-ll{display:none}}
