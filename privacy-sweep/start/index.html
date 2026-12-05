@@ -113,7 +113,7 @@
   if(!/^cs_(live|test)_[A-Za-z0-9]+$/.test(session)){block();}
   else fetch(ENDPOINT+'?session='+encodeURIComponent(session)).then(function(r){return r.json()}).then(function(j){
     if(j.valid){plan=j.plan==='dfy'?'dfy':'report';
-      try{if(window.gtag)gtag('event','conversion',{send_to:'AW-18583381567/97uFCNnRycAdEL_Mn51F',value:plan==='dfy'?69.0:14.99,currency:'GBP',transaction_id:session})}catch(e){}$('wording').textContent='\u201C'+W[plan]+'\u201D';
+      try{if(window.gtag)gtag('event','conversion',{send_to:'AW-18583381567/97uFCNnRycAdEL_Mn51F',value:plan==='dfy'?69.0:9.99,currency:'GBP',transaction_id:session})}catch(e){}$('wording').textContent='\u201C'+W[plan]+'\u201D';
       $('checking').hidden=true;$('paid').hidden=false;$('f').hidden=false;return;}
     if(j.reason==='used')block('We already have your details for this order.','Thanks, there\u2019s nothing more to do. If you need to change anything, <a href="/contact/?topic=Privasweep">send us a message</a>.');
     else if(j.reason==='server')block('Sorry, we couldn\u2019t check your payment just now.','Please refresh this page in a minute. If it keeps happening, <a href="/contact/?topic=Privasweep">send us a message</a>.');
