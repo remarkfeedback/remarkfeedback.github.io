@@ -131,14 +131,16 @@
   .hx h1{font-size:44px}
   .hx-lede{font-size:17px;margin-top:20px}
   .deck-wrap{margin-top:40px}
-  .deck{--w:98px;--h:142px;--org:235%;--b:34px;height:calc(var(--h) + var(--b) + 30px)}
+  .deck{--w:108px;--h:156px;--org:228%;--b:34px;height:calc(var(--h) + var(--b) + 34px)}
   .card .face,.card .back{border-radius:12px}
   .card .back{background-size:34px}
   .card .back::before{inset:6px;border-radius:8px}
-  .au,.nm{display:none}
-  .pip{left:8px;top:10px;width:17px;height:17px}
+  .au{display:none}
+  .pip{left:8px;top:9px;width:18px;height:18px}
   .pip img{border-radius:4px}
-  .art{width:46%;top:58%}
+  .nm{display:block;left:7px;top:33px;bottom:10px;max-width:none;right:auto;writing-mode:vertical-rl;font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1;white-space:nowrap;color:#fff}
+  .art{width:44%;top:52%;left:58%}
+  .card:last-child .au{display:block;left:28px;right:6px;bottom:9px;font-size:9.5px;line-height:1.2;white-space:normal;text-align:left}
   .card .face::before{height:2px}
   .info{min-height:210px;padding:0 20px}
   .ii b{font-size:24px}
@@ -150,37 +152,6 @@
   .px-grid{grid-template-columns:minmax(0,1fr);gap:28px}
 }
 
-/* phone: a swipeable deck where every card carries its own details */
-@media (max-width:720px){
-  .deck{--w:auto;--h:auto;display:flex;gap:10px;height:auto;max-width:none;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;padding:22px 11vw 30px;margin:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .deck::-webkit-scrollbar{display:none}
-  .card{position:relative;left:auto;bottom:auto;margin:0;flex:0 0 78vw;height:min(122vw,460px);transform:scale(var(--s,.9)) rotate(var(--r,0deg));transform-origin:50% 50%;scroll-snap-align:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;opacity:var(--o,.72);perspective:none}
-  .card.cur{--s:1;--o:1;--r:0deg}
-  .card .flip{transform:none!important;transition:none}
-  .card .back{display:none}
-  .card .face,.card .back{border-radius:22px}
-  .card .face::before{height:3px}
-  .pip{display:block;left:20px;top:22px;width:30px;height:30px}
-  .pip img{border-radius:8px}
-  .nm{display:block;left:62px;top:22px;max-width:none;right:18px;font-size:24px;line-height:30px;white-space:nowrap}
-  .au{display:block;opacity:1;left:20px;right:18px;top:62px;bottom:auto;font-size:14px;color:rgba(255,255,255,.62)}
-  .art{width:34%;top:40%}
-  .art::before{opacity:.32}
-  .ds{display:block;position:absolute;left:20px;right:20px;bottom:86px;text-align:left;font-size:15.5px;line-height:1.5;color:#C4CBD8}
-  .ct{display:flex;position:absolute;left:20px;right:20px;bottom:20px;align-items:center;justify-content:space-between;gap:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
-  .ct span{font-size:13.5px;color:#9AA3B5;text-align:left;line-height:1.35}
-  .ct b{flex:none;background:#fff;color:#0B0F18;font-weight:700;font-size:14.5px;padding:10px 15px;border-radius:10px}
-  .card.on .face{border-color:rgba(255,255,255,.11);box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
-  .deck.pre .card{--s:.9!important;--o:0!important}
-  .deck.dealing .card{transition-duration:.7s;transition-delay:calc(var(--k,0) * 90ms)}
-  .info{display:none}
-  .dots{display:flex;justify-content:center;gap:7px;margin:0 0 6px}
-  .dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
-  .dots i.on{width:22px;background:#fff}
-  .deck-title{margin-bottom:0}
-  .swipe{display:block;margin:4px 0 0;font-size:13.5px;color:#7D879C}
-}
-@media (min-width:721px){.dots,.swipe{display:none}}
 @media (prefers-reduced-motion:reduce){
   .card,.card .flip,.info-in{transition:none!important}
 }
@@ -258,7 +229,6 @@
       </a>
     </div>
 
-    <div class="dots" id="dots" aria-hidden="true"></div><p class="swipe">Swipe to see everything we make. Tap a card to open it.</p>
     <div class="info" id="info" aria-live="polite">
       <div class="info-in" id="info-in">
         <p class="hint"><span class="hp-fine">Hover a card to see what it does. Click to open it.</span><span class="hp-touch">Tap a card to see what it does. Tap again to open it.</span></p>
@@ -364,27 +334,12 @@
     c.addEventListener('focus',function(){show(i)});
     c.addEventListener('click',function(e){e.preventDefault();
       var p=(pd&&pd.i===i&&Date.now()-pd.t<1500)?pd:null;pd=null;
-      if(small.matches){expand(c);return}
       if(!p||(fine.matches&&lastType==='mouse')){expand(c);return}
       if(p.was)expand(c);else show(i)});
   });
   deck.addEventListener('mouseleave',function(){if(fine.matches){active=-1;layout()}});
   small.addEventListener&&small.addEventListener('change',layout);
   layout();
-  var dots=document.getElementById('dots');
-  if(dots){dots.innerHTML=cards.map(function(){return '<i></i>'}).join('')}
-  var order=cards.slice().reverse();
-  function mobileOrder(){
-    if(small.matches){order.forEach(function(c,k){deck.appendChild(c);c.style.setProperty('--k',k)});deck.scrollLeft=0;cur()}
-    else{cards.forEach(function(c){deck.appendChild(c)})}
-  }
-  function cur(){if(!small.matches)return;var mid=deck.getBoundingClientRect().left+deck.clientWidth/2,best=0,bd=1e9;
-    order.forEach(function(c,k){var r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=k}});
-    order.forEach(function(c,k){c.classList.toggle('cur',k===best);c.style.setProperty('--r',k===best?'0deg':(k<best?'-4deg':'4deg'))});
-    if(dots)[].slice.call(dots.children).forEach(function(d,k){d.classList.toggle('on',k===best)})}
-  var st=0;deck.addEventListener('scroll',function(){if(st)return;st=requestAnimationFrame(function(){st=0;cur()})},{passive:true});
-  mobileOrder();
-  small.addEventListener&&small.addEventListener('change',mobileOrder);
   if(!still){requestAnimationFrame(function(){requestAnimationFrame(function(){deck.classList.add('dealing');deck.classList.remove('pre');setTimeout(function(){deck.classList.remove('dealing')},2000)})})}
   else deck.classList.remove('pre');
   var hx=document.querySelector('.hx'),bg=document.querySelector('.hx-bg');
