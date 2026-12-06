@@ -70,7 +70,7 @@
 .rate{display:inline-flex;flex-direction:row-reverse;gap:4px}
 .rate input{position:absolute;opacity:0;width:1px;height:1px}
 #rf .rate label{font-size:36px;line-height:1;color:#D3D9E3;cursor:pointer;margin:0;transition:color .15s,transform .15s}
-.rate label:hover,.rate label:hover ~ label,.rate input:checked ~ label{color:#FFB800}
+#rf .rate label:hover,#rf .rate label:hover ~ label,#rf .rate input:checked ~ label{color:#FFB800}
 .rate input:focus-visible + label{outline:3px solid #3D63FF;outline-offset:2px;border-radius:4px}
 .rate label:active{transform:scale(.9)}
 #rf .chk{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;line-height:1.5;color:#2B3345;margin:4px 0 20px;cursor:pointer}
@@ -203,6 +203,7 @@
   var MAP={'free-check':'Privasweep free check','privasweep':'Privasweep report','report':'Privasweep report','removals':'Privasweep removals','doorman':'Doorman','remark':'Remark','themely':'Themely','landlords':'Landlord tools','seller':'Seller tools'};
   var qs=new URLSearchParams(location.search),pre=MAP[(qs.get('s')||'').toLowerCase()]||(qs.get('code')?'Privasweep report':'');
   if(pre){$('svc').value=pre}
+  var qst=parseInt(qs.get('stars'),10);if(qst>=1&&qst<=5&&$('s'+qst)){$('s'+qst).checked=true;setTimeout(function(){var l=$('leave');if(l)l.scrollIntoView({block:'start'});try{$('txt').focus({preventScroll:true})}catch(e){}},300)}
   function render(f){var list=all.filter(function(r){return f==='all'||String(r.service).toLowerCase().indexOf(f)===0});
     if(!list.length){$('grid').innerHTML='<p class="rv-empty">'+(all.length?'No reviews for this one yet. ':'No reviews yet. ')+'<a href="#leave">Be the first to say how it went.</a></p>';return}
     $('grid').innerHTML=list.map(function(r){return '<article class="rv-card"><span class="stars" aria-label="'+r.stars+' out of 5 stars">'+stars(r.stars)+'</span><p class="t">'+esc(r.text)+'</p><p class="by"><span><b>'+esc(r.name)+'</b> · '+esc(r.service)+'</span><span>'+esc(r.when)+'</span></p></article>'}).join('')}
