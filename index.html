@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/assets/sl.css?v=20261202c"><link rel="stylesheet" href="/assets/nav.css?v=4">
 <script src="/assets/sl.js?v=20261127"></script>
 <style>
+.ds,.ct{display:none}
 .h2026{--ink:#0B0F18;--slate:#4A5366;--mute:#6B7385;--line:#E3E7EE;--mist:#F4F6F9}
 .h2026 h1,.h2026 h2,.h2026 h3{font-family:'Schibsted Grotesk',system-ui,sans-serif}
 /* hero */
@@ -148,6 +149,38 @@
   .px{padding:72px 0 80px}
   .px-grid{grid-template-columns:minmax(0,1fr);gap:28px}
 }
+
+/* phone: a swipeable deck where every card carries its own details */
+@media (max-width:720px){
+  .deck{--w:auto;--h:auto;display:flex;gap:10px;height:auto;max-width:none;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;padding:22px 11vw 30px;margin:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .deck::-webkit-scrollbar{display:none}
+  .card{position:relative;left:auto;bottom:auto;margin:0;flex:0 0 78vw;height:min(122vw,460px);transform:scale(var(--s,.9)) rotate(var(--r,0deg));transform-origin:50% 50%;scroll-snap-align:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;opacity:var(--o,.72);perspective:none}
+  .card.cur{--s:1;--o:1;--r:0deg}
+  .card .flip{transform:none!important;transition:none}
+  .card .back{display:none}
+  .card .face,.card .back{border-radius:22px}
+  .card .face::before{height:3px}
+  .pip{display:block;left:20px;top:22px;width:30px;height:30px}
+  .pip img{border-radius:8px}
+  .nm{display:block;left:62px;top:22px;max-width:none;right:18px;font-size:24px;line-height:30px;white-space:nowrap}
+  .au{display:block;opacity:1;left:20px;right:18px;top:62px;bottom:auto;font-size:14px;color:rgba(255,255,255,.62)}
+  .art{width:34%;top:40%}
+  .art::before{opacity:.32}
+  .ds{display:block;position:absolute;left:20px;right:20px;bottom:86px;text-align:left;font-size:15.5px;line-height:1.5;color:#C4CBD8}
+  .ct{display:flex;position:absolute;left:20px;right:20px;bottom:20px;align-items:center;justify-content:space-between;gap:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+  .ct span{font-size:13.5px;color:#9AA3B5;text-align:left;line-height:1.35}
+  .ct b{flex:none;background:#fff;color:#0B0F18;font-weight:700;font-size:14.5px;padding:10px 15px;border-radius:10px}
+  .card.on .face{border-color:rgba(255,255,255,.11);box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
+  .deck.pre .card{--s:.9!important;--o:0!important}
+  .deck.dealing .card{transition-duration:.7s;transition-delay:calc(var(--k,0) * 90ms)}
+  .info{display:none}
+  .dots{display:flex;justify-content:center;gap:7px;margin:0 0 6px}
+  .dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
+  .dots i.on{width:22px;background:#fff}
+  .deck-title{margin-bottom:0}
+  .swipe{display:block;margin:4px 0 0;font-size:13.5px;color:#7D879C}
+}
+@media (min-width:721px){.dots,.swipe{display:none}}
 @media (prefers-reduced-motion:reduce){
   .card,.card .flip,.info-in{transition:none!important}
 }
@@ -158,7 +191,7 @@
 
 <header class="sl-nav">
   <a class="sl-logo" href="/"><img src="/sl-icon.png?v=2" alt=""><span>Survive Labs</span></a>
-  <nav aria-label="Main"><a class="pl p-ps" href="/privacy-sweep/"><img class="mk" src="/privacy-sweep/logo.svg" alt="" width="18" height="18"><span>Privasweep</span></a><a class="pl p-dm" href="/doorman/"><img class="mk" src="/doorman/mark.png" alt="" width="18" height="18"><span>Doorman</span></a><a class="pl p-rm" href="/remark/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".2"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg><span>Remark</span></a><a class="pl p-th" href="/themely/"><img class="mk" src="/themely/mark.svg" alt="" width="18" height="18"><span>Themely</span></a><a class="pl p-od" href="/grandope/"><img class="mk" src="/grandope/mark.svg?v=2" alt="" width="18" height="18"><span>Grandope</span></a><a class="pl p-ll" href="/landlords/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg><span>Landlord tools</span></a><a class="pl p-ft" href="/tools/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seller tools</span></a><span class="sl-div" aria-hidden="true"></span><a class="sl-contact" href="/contact/">Contact</a></nav>
+  <nav aria-label="Main"><a class="pl p-ps" href="/privacy-sweep/"><img class="mk" src="/privacy-sweep/logo.svg" alt="" width="18" height="18"><span>Privasweep</span></a><a class="pl p-dm" href="/doorman/"><img class="mk" src="/doorman/mark.png" alt="" width="18" height="18"><span>Doorman</span></a><a class="pl p-rm" href="/remark/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".2"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg><span>Remark</span></a><a class="pl p-th" href="/themely/"><img class="mk" src="/themely/mark.svg" alt="" width="18" height="18"><span>Themely</span></a><a class="pl p-od" href="/grandope/"><img class="mk" src="/grandope/mark.svg?v=3" alt="" width="18" height="18"><span>Grandope</span></a><a class="pl p-ll" href="/landlords/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg><span>Landlord tools</span></a><a class="pl p-ft" href="/tools/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seller tools</span></a><span class="sl-div" aria-hidden="true"></span><a class="sl-contact" href="/contact/">Contact</a></nav>
 </header>
 
 <main class="h2026">
@@ -176,55 +209,56 @@
     <div class="deck pre" id="deck" role="list">
       <a class="card" role="listitem" href="/grandope/" style="--c:#FF3B4E;--i:0" data-name="Grandope" data-for="For new businesses" data-what="Starting a business? Fill in one form and we make your logo, website, social kit, paperwork and a launch plan." data-cost="Coming soon. Join the early list." data-bg="#2A0D12">
         <span class="flip"><span class="face">
-          <span class="pip"><img src="/grandope/mark.svg?v=2" alt=""></span>
-          <span class="art"><img src="/grandope/mark.svg?v=2" alt=""></span>
-          <span class="nm">Grandope</span><span class="au">For new businesses</span>
+          <span class="pip"><img src="/grandope/mark.svg?v=3" alt=""></span>
+          <span class="art"><img src="/grandope/mark.svg?v=3" alt=""></span>
+          <span class="nm">Grandope</span><span class="au">For new businesses</span><span class="ds">Starting a business? Fill in one form and we make your logo, website, social kit, paperwork and a launch plan.</span><span class="ct"><span>Coming soon. Join the early list.</span><b>Open Grandope</b></span>
         </span><span class="back"></span></span>
       </a>
       <a class="card" role="listitem" href="/tools/" style="--c:#FFD84D;--i:1" data-name="Seller tools" data-for="For online resellers" data-what="A price and profit calculator for Vinted, eBay, Depop and Etsy, plus a tracker for purchases and expenses." data-cost="Free tools. Tracker £12." data-bg="#2A220A">
         <span class="flip"><span class="face">
           <span class="pip"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="art"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="nm">Seller tools</span><span class="au">For online resellers</span>
+          <span class="nm">Seller tools</span><span class="au">For online resellers</span><span class="ds">A price and profit calculator for Vinted, eBay, Depop and Etsy, plus a tracker for purchases and expenses.</span><span class="ct"><span>Free tools. Tracker £12.</span><b>Open Seller tools</b></span>
         </span><span class="back"></span></span>
       </a>
       <a class="card" role="listitem" href="/landlords/" style="--c:#5FD3A2;--i:2" data-name="Landlord tools" data-for="For landlords in England" data-what="A written statement builder, a safety-check date tracker and every key date, from the Renters' Rights Act on." data-cost="Free, no sign-up." data-bg="#0C2A20">
         <span class="flip"><span class="face">
           <span class="pip"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></span>
           <span class="art"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></span>
-          <span class="nm">Landlord tools</span><span class="au">For landlords in England</span>
+          <span class="nm">Landlord tools</span><span class="au">For landlords in England</span><span class="ds">A written statement builder, a safety-check date tracker and every key date, from the Renters' Rights Act on.</span><span class="ct"><span>Free, no sign-up.</span><b>Open Landlord tools</b></span>
         </span><span class="back"></span></span>
       </a>
       <a class="card" role="listitem" href="/themely/" style="--c:#2BD4A0;--i:3" data-name="Themely" data-for="For students and researchers" data-what="Code your interviews, group codes into themes and get your findings ready to write up, inside Google Docs." data-cost="Free to try. £9 for a dissertation." data-bg="#0A2620">
         <span class="flip"><span class="face">
           <span class="pip"><img src="/themely/mark.svg" alt=""></span>
           <span class="art"><img src="/themely/mark.svg" alt=""></span>
-          <span class="nm">Themely</span><span class="au">For students and researchers</span>
+          <span class="nm">Themely</span><span class="au">For students and researchers</span><span class="ds">Code your interviews, group codes into themes and get your findings ready to write up, inside Google Docs.</span><span class="ct"><span>Free to try. £9 for a dissertation.</span><b>Open Themely</b></span>
         </span><span class="back"></span></span>
       </a>
       <a class="card" role="listitem" href="/remark/" style="--c:#FF6A1F;--i:4" data-name="Remark" data-for="For teachers" data-what="A comment bank for Google Docs. Click a comment and it goes into the student's work, highlighted, with their name." data-cost="Free. Pro £19 for 12 months." data-bg="#2A1408">
         <span class="flip"><span class="face">
           <span class="pip"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></span>
           <span class="art"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></span>
-          <span class="nm">Remark</span><span class="au">For teachers</span>
+          <span class="nm">Remark</span><span class="au">For teachers</span><span class="ds">A comment bank for Google Docs. Click a comment and it goes into the student's work, highlighted, with their name.</span><span class="ct"><span>Free. Pro £19 for 12 months.</span><b>Open Remark</b></span>
         </span><span class="back"></span></span>
       </a>
       <a class="card" role="listitem" href="/doorman/" style="--c:#9B6BFF;--i:5" data-name="Doorman" data-for="For anyone online" data-what="Spots the warning signs of scam texts, fake websites and marketplace tricks, checked on your own device." data-cost="Free. Pro £24.99 a year." data-bg="#1E1236">
         <span class="flip"><span class="face">
           <span class="pip"><img src="/doorman/mark.png" alt=""></span>
           <span class="art"><img src="/doorman/mark.png" alt=""></span>
-          <span class="nm">Doorman</span><span class="au">For anyone online</span>
+          <span class="nm">Doorman</span><span class="au">For anyone online</span><span class="ds">Spots the warning signs of scam texts, fake websites and marketplace tricks, checked on your own device.</span><span class="ct"><span>Free. Pro £24.99 a year.</span><b>Open Doorman</b></span>
         </span><span class="back"></span></span>
       </a>
       <a class="card" role="listitem" href="/privacy-sweep/" style="--c:#FFE600;--i:6" data-name="Privasweep" data-for="For anyone online" data-what="Finds where your home address and personal details appear online, and helps you get them taken down." data-cost="Free check. Full report £9.99." data-bg="#121A3A">
         <span class="flip"><span class="face">
           <span class="pip"><img src="/privacy-sweep/logo.svg" alt=""></span>
           <span class="art"><img src="/privacy-sweep/logo.svg" alt=""></span>
-          <span class="nm">Privasweep</span><span class="au">For anyone online</span>
+          <span class="nm">Privasweep</span><span class="au">For anyone online</span><span class="ds">Finds where your home address and personal details appear online, and helps you get them taken down.</span><span class="ct"><span>Free check. Full report £9.99.</span><b>Open Privasweep</b></span>
         </span><span class="back"></span></span>
       </a>
     </div>
 
+    <div class="dots" id="dots" aria-hidden="true"></div><p class="swipe">Swipe to see everything we make. Tap a card to open it.</p>
     <div class="info" id="info" aria-live="polite">
       <div class="info-in" id="info-in">
         <p class="hint"><span class="hp-fine">Hover a card to see what it does. Click to open it.</span><span class="hp-touch">Tap a card to see what it does. Tap again to open it.</span></p>
@@ -330,12 +364,27 @@
     c.addEventListener('focus',function(){show(i)});
     c.addEventListener('click',function(e){e.preventDefault();
       var p=(pd&&pd.i===i&&Date.now()-pd.t<1500)?pd:null;pd=null;
+      if(small.matches){expand(c);return}
       if(!p||(fine.matches&&lastType==='mouse')){expand(c);return}
       if(p.was)expand(c);else show(i)});
   });
   deck.addEventListener('mouseleave',function(){if(fine.matches){active=-1;layout()}});
   small.addEventListener&&small.addEventListener('change',layout);
   layout();
+  var dots=document.getElementById('dots');
+  if(dots){dots.innerHTML=cards.map(function(){return '<i></i>'}).join('')}
+  var order=cards.slice().reverse();
+  function mobileOrder(){
+    if(small.matches){order.forEach(function(c,k){deck.appendChild(c);c.style.setProperty('--k',k)});deck.scrollLeft=0;cur()}
+    else{cards.forEach(function(c){deck.appendChild(c)})}
+  }
+  function cur(){if(!small.matches)return;var mid=deck.getBoundingClientRect().left+deck.clientWidth/2,best=0,bd=1e9;
+    order.forEach(function(c,k){var r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=k}});
+    order.forEach(function(c,k){c.classList.toggle('cur',k===best);c.style.setProperty('--r',k===best?'0deg':(k<best?'-4deg':'4deg'))});
+    if(dots)[].slice.call(dots.children).forEach(function(d,k){d.classList.toggle('on',k===best)})}
+  var st=0;deck.addEventListener('scroll',function(){if(st)return;st=requestAnimationFrame(function(){st=0;cur()})},{passive:true});
+  mobileOrder();
+  small.addEventListener&&small.addEventListener('change',mobileOrder);
   if(!still){requestAnimationFrame(function(){requestAnimationFrame(function(){deck.classList.add('dealing');deck.classList.remove('pre');setTimeout(function(){deck.classList.remove('dealing')},2000)})})}
   else deck.classList.remove('pre');
   var hx=document.querySelector('.hx'),bg=document.querySelector('.hx-bg');
