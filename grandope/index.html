@@ -1,365 +1,65 @@
 <!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grandope: everything your new business needs, made for you | Survive Labs</title>
-<meta name="description" content="Starting a business? Fill in one form and we make your logo, website, social media kit, paperwork and a step-by-step UK launch plan, all with your name already on it. Coming soon.">
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandope: everything your new business needs to open | Survive Labs</title>
+<meta name="description" content="Fill in one form and we make your brand, website, price sheet, UK set-up checklist and a plan for your first month in business.">
 <link rel="canonical" href="https://survivelabs.co.uk/grandope/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Survive Labs">
-<meta property="og:title" content="Grandope: your business, ready to open">
-<meta property="og:description" content="One form. One pack. Logo, website, social kit, paperwork and a day-by-day launch plan, made for your business.">
-<meta property="og:url" content="https://survivelabs.co.uk/grandope/">
-<link rel="icon" href="/grandope/favicon.png?v=4" type="image/png">
-<meta name="theme-color" content="#14161B">
-<link rel="preload" href="/grandope/fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/sl.css?v=20261202c"><link rel="stylesheet" href="/assets/nav.css?v=4">
-<script src="/assets/sl.js?v=20261127"></script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Survive Labs"><meta property="og:title" content="Grandope: everything your new business needs to open"><meta property="og:description" content="Your brand, website, prices, set-up checklist and first-month plan, made for your business from one form."><meta property="og:url" content="https://survivelabs.co.uk/grandope/"><meta property="og:image" content="https://survivelabs.co.uk/grandope/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/grandope/favicon.png?v=7" type="image/png"><meta name="theme-color" content="#080B12">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/sl.css?v=20261202c"><link rel="stylesheet" href="/assets/nav.css?v=4"><script src="/assets/sl.js?v=20261127"></script>
 <style>
-@font-face{font-family:'Schibsted Grotesk';src:url(/grandope/fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Schibsted Grotesk';src:url(/grandope/fonts/schibsted-grotesk-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Schibsted Grotesk';src:url(/grandope/fonts/schibsted-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Schibsted Grotesk';src:url(/grandope/fonts/schibsted-grotesk-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
-:root{--ink:#14161B;--ink2:#3A3F4A;--mute:#666C78;--line:#E3E5EA;--wash:#F5F6F8;--red:#E11D2E;--ok:#16A34A}
-.gd{font-family:'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-.gd *{box-sizing:border-box}
-.gd .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.gd h1,.gd h2,.gd h3{margin:0;font-weight:800;letter-spacing:-.02em}
-.gd h2{font-size:clamp(30px,4.2vw,46px);line-height:1.05}
-.gd p{margin:0}
-.gd section{padding:96px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font:700 16px/1 inherit;font-family:inherit;padding:16px 24px;border-radius:12px;border:0;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
-.btn:hover{background:#000;transform:translateY(-1px)}
-.btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:#F0F1F4}
-.gd a:focus-visible,.gd button:focus-visible,.gd input:focus-visible,.gd select:focus-visible,.gd summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@font-face{font-family:Archivo;src:url(/assets/home/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+body{background:#080B12}
+.g,.g h1,.g h2,.g h3,.g button,.g input{font-family:Archivo,system-ui,sans-serif}.g *{min-width:0}.g p,.g ul{margin:0;padding:0;list-style:none}
+.g h2{font-size:clamp(33px,4.4vw,66px);font-weight:600;font-stretch:120%;letter-spacing:-.045em;line-height:1.02;margin:0;text-wrap:balance}
+.w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+/* film */
+.ff{position:relative;min-height:100vh;min-height:100svh;background:#05070B;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.ff video{position:absolute;left:0;top:-13%;width:100%;height:100%;object-fit:cover}
+.ff::after{content:"";position:absolute;inset:0;background:linear-gradient(#05070B99,#05070B00 18%),linear-gradient(#080B1200 40%,#080B12A6 64%,#080B12F2 82%,#080B12 87%)}
+.ff-in{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(30px,5vh,56px);display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px 70px;align-items:end}
+.ff h1{font-size:clamp(40px,4.7vw,78px);line-height:1;letter-spacing:-.045em;font-weight:600;font-stretch:122%;margin:0;max-width:12em;color:#fff;text-wrap:balance}
+.ff-l{font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:#C6CDDA;max-width:58ch;margin:20px 0 0}
+.ff-now a{display:block;color:#fff;text-decoration:none;min-height:84px;transition:opacity .25s}.ff-now a.sw{opacity:0}.ff-now b{display:block;font-size:22px;font-weight:800;letter-spacing:-.025em}.ff-now a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.ff-now span{display:block;font-size:16px;line-height:1.4;color:#C6CDDA;margin-top:4px}
+.ff-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 8px}.ff-bar i{height:2px;background:#ffffff3d;position:relative;overflow:hidden}.ff-bar i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--p,0));transform-origin:0 0}
+.ff button{background:none;border:0;padding:8px 0;color:#C6CDDA;font-size:15px;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.ff button:hover{color:#fff}
+.ff :focus-visible{outline:3px solid #7FA0FF;outline-offset:4px}
+@media (max-width:820px){.ff video{top:0;height:66%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.ff::after{background:linear-gradient(#05070B99,#05070B00 18%),linear-gradient(#080B1200 26%,#080B12 62%)}.ff-in{grid-template-columns:minmax(0,1fr);gap:24px}.ff h1{font-size:clamp(33px,9.6vw,54px);font-stretch:114%}.ff-now{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px}.ff-now a{height:86px}.ff-bar{grid-column:1/-1;grid-row:1;margin:0 0 14px}}
 
-/* hero */
-.hero{padding:132px 0 96px!important;border-bottom:1px solid var(--line);background:radial-gradient(900px 500px at 85% 20%,#F3F4F7,transparent 70%)}
-.hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
-.brandrow{display:flex;align-items:center;gap:12px;margin-bottom:28px!important}
-.brandrow img{border-radius:10px}
-.brandrow span{display:flex;flex-direction:column;line-height:1.1}.brandrow b{font-size:19px;font-weight:800}.brandrow small{font-size:13px;color:var(--mute)}
-.soon{font-style:normal;font-size:13px;font-weight:700;color:var(--red);border:1px solid #F6C6CB;background:#FFF5F6;padding:5px 11px;border-radius:30px;margin-left:6px}
-.hero h1{font-size:clamp(44px,5.6vw,76px);line-height:.98;letter-spacing:-.035em}
-.lede{font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:var(--ink2);margin:24px 0 32px!important;max-width:34ch}
-.ctas{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
-.lnk{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-.facts{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:10px;font-size:15px;color:var(--ink2)}
-.facts li{display:flex;gap:10px;align-items:center}
-.facts li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:#EAF7EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.5L13 6.6' fill='none' stroke='%2316A34A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
-
-/* app window */
-.app{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 80px -40px rgba(20,22,27,.35),0 2px 6px rgba(20,22,27,.05);overflow:hidden}
-.app-bar{display:flex;align-items:center;gap:9px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;background:#FBFBFC}
-.app-bar img{border-radius:5px}
-.app-st{margin-left:auto;font-weight:700;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:7px}
-.app-st::before{content:"";width:7px;height:7px;border-radius:50%;background:#F59E0B;animation:pulse 1.2s infinite}
-.app-st.ready{color:var(--ok)}.app-st.ready::before{background:var(--ok);animation:none}
-@keyframes pulse{50%{opacity:.3}}
-.app-body{display:grid;grid-template-columns:.8fr 1.2fr}
-.app-form{padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column}
-.app-form label{font-size:12px;font-weight:700;color:var(--mute);margin:0 0 6px}
-.app-form input,.app-form select{font:600 15px/1.2 inherit;font-family:inherit;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px 12px;margin-bottom:14px;background:#fff;width:100%}
-.app-form input:focus,.app-form select:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(20,22,27,.08)}
-.app-prev{display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;background:var(--wash);margin-top:auto}
-.app-prev b{display:block;font-size:16px;font-weight:800;line-height:1.15;word-break:break-word}.app-prev small{display:block;font-size:12px;line-height:1.35;color:var(--mute);margin-top:2px}
-.ini{width:46px;height:46px;flex:none;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;position:relative;overflow:hidden}
-.ini::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:3px;background:var(--red)}
-.ini.sm{width:30px;height:30px;font-size:15px;border-radius:8px}.ini.sm::after{bottom:6px;height:2px}
-.hint{font-size:12px;color:var(--mute);margin-top:10px!important}
-.app-log{list-style:none;margin:0;padding:14px 16px;display:grid;gap:2px;align-content:start}
-.app-log li{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#A3A8B2;padding:7px 6px;border-radius:8px;transition:color .25s,background .25s}
-.app-log li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:1.5px solid #D5D8DE;box-sizing:border-box}
-.app-log li::after{content:attr(data-n);margin-left:auto;white-space:nowrap;padding-left:8px;font-size:12px;font-weight:600;color:var(--mute);opacity:0;transition:opacity .25s}
-.app-log li.run{color:var(--ink);background:var(--wash)}
-.app-log li.run::before{border-color:var(--ink);border-right-color:transparent;animation:spin .7s linear infinite}
-.app-log li.ok{color:var(--ink)}
-.app-log li.ok::before{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.4 8.3l2.3 2.2L11.6 5.6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.app-log li.ok::after{opacity:1}
-@keyframes spin{to{transform:rotate(360deg)}}
-.app-foot{display:flex;align-items:center;gap:14px;padding:13px 16px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mute)}
-.bar{flex:1;height:6px;border-radius:6px;background:#EEF0F3;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:6px;transition:width .4s ease}
-.app.ready .bar i{background:var(--ok)}
-
-/* outputs */
-.made{background:var(--wash)}
-.head{max-width:640px;margin-bottom:48px}
-.head p,.pack-side>p{font-size:18px;line-height:1.6;color:var(--ink2);margin-top:16px!important}
-.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.out{margin:0}
-.out figcaption{font-size:14px;font-weight:600;color:var(--ink2);margin-top:14px}
-.mock{height:230px;border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden;position:relative}
-.card-m{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff}
-.card-m .cm-f{aspect-ratio:1.75;border-radius:10px;background:var(--ink);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;box-shadow:0 18px 30px -16px rgba(0,0,0,.45);transform:rotate(-4deg) translate(-14%,-16px);width:66%}
-.card-m .cm-f .ini{background:#fff;color:var(--ink);margin-bottom:auto}
-.card-m .cm-f b{font-size:17px;font-weight:800}.card-m .cm-f small{font-size:11px;color:#B8BCC6}
-.card-m .cm-b{position:absolute;right:8%;bottom:10%;width:46%;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:10px;color:var(--ink2);display:flex;flex-direction:column;gap:3px;box-shadow:0 10px 20px -12px rgba(0,0,0,.3);transform:rotate(3deg)}
-.sm-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:#FBFBFC}
-.sm-bar i{width:9px;height:9px;border-radius:50%;background:#D5D8DE;box-shadow:13px 0 #D5D8DE,26px 0 #D5D8DE;margin-right:28px}
-.sm-bar .url{font-size:11px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 10px}
-.sm-body{padding:20px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.sm-body b{font-size:21px;font-weight:800}.sm-body .tl{font-size:13px;color:var(--ink2)}
-.sm-btn{margin-top:6px;font-size:11px;font-weight:700;color:#fff;background:var(--red);padding:7px 12px;border-radius:7px}
-.sm-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:12px}.sm-rows i{height:34px;border-radius:7px;background:var(--wash)}
-.inv-m{padding:22px;display:flex;flex-direction:column;gap:2px;font-size:13px}
-.iv-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;margin-bottom:8px;border-bottom:2px solid var(--ink)}
-.iv-h b{font-size:17px;font-weight:800}.iv-h span{font-size:11px;font-weight:700;color:var(--mute)}
-.iv-r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
-.iv-r.tot{border:0;font-weight:800;color:var(--ink);font-size:15px}
-
-/* pack */
-.pack-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
-.pack-side{position:sticky;top:96px}
-.tree{margin-top:32px;border:1px solid var(--line);border-radius:14px;padding:14px 10px;font-size:14px;font-weight:600}
-.tree>div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--ink2);transition:background .25s,color .25s}
-.t-root{color:var(--ink)!important;font-weight:800}
-.t-row{margin-left:18px;position:relative}
-.t-row::before{content:"";position:absolute;left:-8px;top:-8px;bottom:50%;width:8px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
-.t-row.on{background:var(--ink);color:#fff}
-.fd{width:16px;height:12px;flex:none;border-radius:2px 3px 3px 3px;background:#C9CDD5;position:relative}
-.fd::before{content:"";position:absolute;left:0;top:-3px;width:7px;height:4px;border-radius:2px 2px 0 0;background:inherit}
-.t-root .fd{background:var(--ink)}
-.t-row.on .fd{background:#fff}
-.fl{width:12px;height:15px;flex:none;border-radius:2px;border:1.5px solid #C9CDD5}
-.groups{display:grid;gap:16px}
-.grp{border:1px solid var(--line);border-radius:16px;padding:28px 28px 24px;transition:border-color .3s,box-shadow .3s}
-.grp.on{border-color:var(--ink);box-shadow:0 18px 40px -28px rgba(20,22,27,.45)}
-.grp h3{font-size:22px}
-.grp .why{color:var(--mute);font-size:15px;margin:4px 0 14px!important}
-.grp ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.grp li{position:relative;padding-left:22px;font-size:16px;line-height:1.5;color:var(--ink2)}
-.grp li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--red)}
-
-/* how */
-.how{background:var(--wash)}
-.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
-.steps::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:2px;background:var(--line)}
-.steps li{position:relative}
-.num{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:20px;position:relative;box-shadow:0 0 0 8px var(--wash)}
-.steps h3{font-size:21px;margin-bottom:8px}
-.steps p{color:var(--ink2);line-height:1.6;font-size:16px;max-width:32ch}
-
-/* trust */
-.trust-in{display:grid;grid-template-columns:1.3fr .9fr;gap:64px;align-items:start}
-.diff{margin:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
-.diff dt{font-weight:800;font-size:19px;margin-bottom:6px}
-.diff dd{margin:0;color:var(--ink2);line-height:1.6}
-.diff>div{}
-.who{border:1px solid var(--line);border-radius:18px;padding:28px;background:#fff}
-.who h3{font-size:19px;margin-bottom:12px}
-.who p{color:var(--ink2);line-height:1.6;font-size:15px;margin-bottom:12px!important}
-.who .note{font-size:14px;color:var(--mute);padding-top:12px;border-top:1px solid var(--line)}
-.who a{font-weight:700;color:var(--ink)}
-
-/* faq */
-.faq{border-top:1px solid var(--line)}
-.faq-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-size:18px;font-weight:700;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
-.faq details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
-.faq details p{padding:0 0 22px;color:var(--ink2);line-height:1.6;max-width:60ch}
-
-/* join */
-.join{background:var(--ink);color:#fff;border-bottom:1px solid #2A2E37}
-.join-in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.join p{color:#C3C7D0;font-size:18px;line-height:1.6;margin-top:16px!important;max-width:40ch}
-.join form{display:flex;flex-direction:column}
-.join label{font-size:14px;font-weight:700;margin-bottom:6px}.join label span{font-weight:500;color:#9CA1AC}
-.join input{font:500 16px/1.2 inherit;font-family:inherit;padding:14px;border-radius:10px;border:1px solid #333844;background:#1D2027;color:#fff;margin-bottom:16px}
-.join input:focus{border-color:#fff;outline:none}
-.join .hp{position:absolute;left:-9999px}
-.join .err{color:#FF8A94;font-size:14px;min-height:20px;margin-top:10px!important}
-.join .small{font-size:13px;color:#9CA1AC;margin-top:4px!important}.join .small a{color:#fff}
-.join .done h3{font-size:24px}
-
-@media (max-width:980px){
-  .hero-in,.pack-in,.trust-in,.faq-in,.join-in{grid-template-columns:1fr;gap:40px}
-  .pack-side{position:static}.tree{display:none}
-  .outs{grid-template-columns:1fr 1fr}
-}
-@media (max-width:640px){
-  .gd section{padding:64px 0}
-  .hero{padding:104px 0 56px!important}
-  .app-body{grid-template-columns:1fr}.app-form{border-right:0;border-bottom:1px solid var(--line)}
-  .outs,.steps,.diff{grid-template-columns:1fr}
-  .steps::before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto}
-  .steps li{padding-left:72px}.num{position:absolute;left:0;top:0}
-  .grp{padding:22px}
-}
-@media (prefers-reduced-motion:reduce){.gd *{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
+.g .ff-l{margin-top:20px}.g .ff h1{max-width:14.5em;font-size:clamp(40px,4.5vw,74px)}.gm{display:flex;align-items:center;gap:11px;font-weight:650;font-size:22px;letter-spacing:-.03em;margin:0 0 18px}.gm svg{width:27px;height:27px}
+.cta{display:inline-block;background:#fff;color:#0B0F18;font-weight:650;font-size:17px;line-height:1;padding:18px 24px;border-radius:10px;border:0;text-decoration:none;margin-top:26px;cursor:pointer;transition:background .2s}.cta:hover{background:#D9DEE8}
+.dk{background:#080B12;color:#fff}.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px 70px;align-items:end;padding-top:clamp(70px,9vw,140px);padding-bottom:clamp(20px,3vw,40px)}.lead p{font-size:clamp(18px,1.4vw,20px);line-height:1.5;color:#C6CDDA;max-width:36em}
+.steps{position:relative}.st{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px 70px;align-items:center}
+.st h3{font-size:clamp(31px,3.7vw,56px);font-weight:600;font-stretch:118%;letter-spacing:-.045em;line-height:1.02;margin:0;text-wrap:balance}.st p{font-size:clamp(18px,1.4vw,20px);line-height:1.5;color:#C6CDDA;margin-top:20px;max-width:32em}.st ul{margin-top:26px;font-size:17px;line-height:1.4;max-width:30em}.st li{border-top:1px solid #ffffff2b;padding:13px 0}.ob img{display:block;width:100%;height:auto}
+.note{font-size:15px!important;color:#8F99AC!important;line-height:1.45}
+@media(min-width:821px){.js .steps{height:calc(5 * 88vh + 12vh)}.js .pin{position:sticky;top:0;height:100vh;overflow:hidden}.js .st{position:absolute;inset:0;max-width:1360px;margin:0 auto;padding:84px clamp(20px,4vw,56px) 24px;pointer-events:none}.js .st .tx{opacity:0;transform:translateY(26px);transition:opacity .28s,transform .5s cubic-bezier(.2,.8,.2,1)}.js .st .ob{height:100%;display:grid;place-items:center;opacity:0;transform:translateY(62vh) rotate(9deg);transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .4s}.js .st .ob img{width:auto;max-width:100%;max-height:calc(100vh - 118px)}.js .st.past .ob{transform:translateY(-58vh) rotate(-7deg)}.js .st.past .tx{transform:translateY(-26px)}.js .st.on{pointer-events:auto}.js .st.on .tx{opacity:1;transform:none;transition-delay:.16s}.js .st.on .ob{opacity:1;transform:none}
+.dots{position:absolute;left:0;right:0;bottom:30px;z-index:3}.dots .w{display:flex;gap:8px}.dots button{width:46px;height:20px;padding:9px 0;border:0;background:none;cursor:pointer}.dots button::after{content:"";display:block;height:2px;background:#ffffff3d;transition:background .3s}.dots button.on::after{background:#fff}}
+.wh{background:#fff;color:#0B0F18;padding:clamp(76px,8vw,124px) 0}.wh .hd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 70px;align-items:end;margin-bottom:clamp(34px,4vw,60px)}.wh .hd p{font-size:clamp(18px,1.4vw,20px);line-height:1.5;color:#4A5366}
+.sz{display:flex;gap:clamp(12px,1.5vw,22px)}.sz figure{margin:0;flex:var(--r) 1 0}.sz img{display:block;width:100%;height:auto;border-radius:6px}.sz .rd img{border-radius:50%}.sz figcaption{font-size:15px;color:#5B6478;margin-top:11px}
+.jn{padding:clamp(76px,9vw,140px) 0}.jn .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px 70px;align-items:center}.jn .q p{font-size:clamp(18px,1.4vw,20px);line-height:1.5;color:#C6CDDA;margin-top:22px;max-width:34em}
+.jn form,#od-done{background:#fff;color:#0B0F18;border-radius:16px;padding:clamp(24px,2.6vw,38px)}.jn label{display:block;font-weight:600;font-size:16px;margin-bottom:7px}.jn input{font-size:18px;line-height:1.2;border:1px solid #8992A3;border-radius:9px;padding:15px;margin:0 0 17px;width:100%;color:inherit;background:#fff}.jn form .cta{background:#0B0F18;color:#fff;width:100%;margin-top:4px}.jn form .cta:hover{background:#2A3245}.jn form p{font-size:15px;line-height:1.45;margin-top:12px;color:#5B6478}.jn form .err{color:#B3261E;margin:0}.jn form .err:not(:empty){margin-top:12px}.jn form a{color:inherit}.hp{position:absolute;left:-9999px}#od-done h3{font-size:30px;letter-spacing:-.04em;margin:0 0 8px}#od-done p{font-size:18px}
+.g :focus-visible{outline:3px solid #7FA0FF;outline-offset:3px}
+@media(max-width:820px){.lead,.st,.wh .hd,.jn .w{grid-template-columns:minmax(0,1fr)}.st{padding:34px 20px 44px;gap:8px}.st .ob{order:-1;margin:0 -8px}.dots{display:none}.st ul{font-size:16.5px}.sz{flex-wrap:wrap}.sz .fl{flex:0 0 100%}.cta{margin-top:22px}.ff-in .cta{padding:16px 22px}.g .ff-l{margin-top:14px}.gm{margin-bottom:12px;font-size:19px}.g .ff h1{font-size:clamp(32px,9.2vw,52px)}.st{scroll-margin-top:70px}}
+@media(prefers-reduced-motion:reduce){.st .ob,.st .tx{transition:none!important}}
+</style></head><body>
 <header class="sl-nav">
   <a class="sl-logo" href="/"><img src="/sl-icon.png?v=2" alt=""><span>Survive Labs</span></a>
-  <nav aria-label="Main" ><a class="pl p-ps" href="/privacy-sweep/"><img class="mk" src="/privacy-sweep/logo.svg" alt="" width="18" height="18"><span>Privasweep</span></a><a class="pl p-dm" href="/doorman/"><img class="mk" src="/doorman/mark.png" alt="" width="18" height="18"><span>Doorman</span></a><a class="pl p-rm" href="/remark/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".2"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg><span>Remark</span></a><a class="pl p-th" href="/themely/"><img class="mk" src="/themely/mark.svg?v=2" alt="" width="18" height="18"><span>Themely</span></a><a class="pl p-od" href="/grandope/" aria-current="page"><img class="mk" src="/grandope/mark.png?v=4" alt="" width="18" height="18"><span>Grandope</span></a><a class="pl p-ll" href="/landlords/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg><span>Landlord tools</span></a><a class="pl p-ft" href="/tools/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seller tools</span></a><span class="sl-div" aria-hidden="true"></span><a class="sl-contact" href="/grandope/#join">Early list</a></nav>
+  <nav aria-label="Main" ><a class="pl p-ps" href="/privacy-sweep/"><img class="mk" src="/privacy-sweep/logo.svg" alt="" width="18" height="18"><span>Privasweep</span></a><a class="pl p-dm" href="/doorman/"><img class="mk" src="/doorman/mark.png" alt="" width="18" height="18"><span>Doorman</span></a><a class="pl p-rm" href="/remark/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".2"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg><span>Remark</span></a><a class="pl p-th" href="/themely/"><img class="mk" src="/themely/mark.svg?v=2" alt="" width="18" height="18"><span>Themely</span></a><a class="pl p-od" href="/grandope/" aria-current="page"><img class="mk" src="/grandope/mark.png?v=7" alt="" width="18" height="18"><span>Grandope</span></a><a class="pl p-ll" href="/landlords/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg><span>Landlord tools</span></a><a class="pl p-ft" href="/tools/"><svg class="mk" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seller tools</span></a><span class="sl-div" aria-hidden="true"></span><a class="sl-contact" href="/grandope/#join">Early list</a></nav>
 </header>
-
-<main class="gd">
-
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="brandrow"><img src="/grandope/mark.png?v=4" alt="" width="40" height="40"><span><b>Grandope</b><small>by Survive Labs</small></span><em class="soon">Coming soon</em></p>
-      <h1>Your business, ready to open.</h1>
-      <p class="lede">Tell us about your idea on one form. We make everything a new business needs, with your name already on it, and a plan for what to do each day.</p>
-      <div class="ctas"><a class="btn" href="#join">Join the early list</a><a class="lnk" href="#pack">See what's in the pack</a></div>
-      <ul class="facts">
-        <li>Made for your business, not blank templates</li>
-        <li>Checked by a person before it reaches you</li>
-        <li>Changes included if something isn't right</li>
-      </ul>
-    </div>
-
-    <div class="app" aria-label="Example: a Grandope pack being made">
-      <div class="app-bar"><img src="/grandope/mark.png?v=4" alt="" width="18" height="18"><span>New pack</span><span class="app-st" id="g-st">Building</span></div>
-      <div class="app-body">
-        <div class="app-form">
-          <label for="g-name">Business name</label>
-          <input id="g-name" value="Bella's Bakes" maxlength="32" autocomplete="off" spellcheck="false">
-          <label for="g-trade">Trade</label>
-          <select id="g-trade"><option>Baking</option><option>Dog grooming</option><option>Cleaning</option><option>Plumbing</option><option>Hair and beauty</option><option>Gardening</option><option>Photography</option><option>Tutoring</option></select>
-          <div class="app-prev">
-            <span class="ini" id="g-ini">B</span>
-            <span><b class="bn">Bella's Bakes</b><small id="g-line">Baking, made fresh daily</small></span>
-          </div>
-          <p class="hint">Try your own business name.</p>
-        </div>
-        <ol class="app-log" id="g-log">
-          <li data-n="14 files">Logo in every size</li>
-          <li data-n="1 page">Brand guide</li>
-          <li data-n="3 files">Card, flyer, price list</li>
-          <li data-n="1 site">One-page website</li>
-          <li data-n="36 files">Social kit and 30 posts</li>
-          <li data-n="4 files">Invoices, quotes, receipts</li>
-          <li data-n="30 days">Launch plan</li>
-          <li data-n="1 list">UK set-up checklist</li>
-        </ol>
-      </div>
-      <div class="app-foot"><div class="bar"><i id="g-bar"></i></div><span id="g-done">0 of 8</span></div>
-    </div>
-  </div>
+<main class="g">
+<section class="ff" data-dark id="top">
+  <video id="ff-v" muted loop playsinline preload="auto" poster="/grandope/film/poster.webp" aria-hidden="true"></video>
+  <div class="ff-in"><div><div class="gm"><svg viewBox="10 10 42 44" aria-hidden="true"><path d="M48 21V14H14v36h34V31H32" fill="none" stroke="#fff" stroke-width="7"/></svg>Grandope</div><h1>Everything your new business needs to open.</h1>
+    <p class="ff-l">Fill in one form. We make your brand, website, prices, set-up checklist and a plan for your first month.</p><a class="cta" href="#join">Join the early list</a></div>
+    <div class="ff-now"><a id="ff-a" href="#part-1"><b id="ff-n">The whole pack</b><span id="ff-w">See what’s in it</span></a><div class="ff-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button id="ff-p" type="button">Pause film</button></div></div>
 </section>
-
-<section class="made">
-  <div class="wrap">
-    <div class="head">
-      <h2>Nothing arrives blank.</h2>
-      <p>Most starter kits hand you empty templates. Ours come back finished, with your name, your prices, your town and your trade already in place. Here's <b class="bn">Bella's Bakes</b> on a few of them.</p>
-    </div>
-    <div class="outs">
-      <figure class="out">
-        <div class="mock card-m"><div class="cm-f"><span class="ini sm">B</span><b class="bn">Bella's Bakes</b><small class="tr">Baking</small></div><div class="cm-b"><span>hello@yourbusiness.co.uk</span><span>07700 900000</span></div></div>
-        <figcaption>Business card, ready to print</figcaption>
-      </figure>
-      <figure class="out">
-        <div class="mock site-m"><div class="sm-bar"><i></i><span class="url" id="g-url">bellasbakes.co.uk</span></div><div class="sm-body"><b class="bn">Bella's Bakes</b><span class="tl" id="g-line2">Baking, made fresh daily</span><span class="sm-btn">Get a quote</span><div class="sm-rows"><i></i><i></i><i></i></div></div></div>
-        <figcaption>A one-page website, written for you</figcaption>
-      </figure>
-      <figure class="out">
-        <div class="mock inv-m"><div class="iv-h"><b class="bn">Bella's Bakes</b><span>Invoice 0001</span></div><div class="iv-r"><span class="tr">Baking</span><span>£60.00</span></div><div class="iv-r"><span>Delivery</span><span>£5.00</span></div><div class="iv-r tot"><span>Total</span><span>£65.00</span></div></div>
-        <figcaption>Invoices and quotes in your branding</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="pack" id="pack">
-  <div class="wrap pack-in">
-    <div class="pack-side">
-      <h2>What's in the pack</h2>
-      <p>One form. Then all of this, made for your business and delivered as one tidy download.</p>
-      <div class="tree" aria-hidden="true">
-        <div class="t-root"><span class="fd"></span><span><b class="bn">Bella's Bakes</b> pack</span></div>
-        <div class="t-row" data-k="look"><span class="fd"></span>Your look</div>
-        <div class="t-row" data-k="online"><span class="fd"></span>Your place online</div>
-        <div class="t-row" data-k="cust"><span class="fd"></span>Your first customers</div>
-        <div class="t-row" data-k="paper"><span class="fd"></span>Your paperwork</div>
-        <div class="t-row" data-k="setup"><span class="fd"></span>Setting up properly</div>
-        <div class="t-row file"><span class="fl"></span>Start here.pdf</div>
-      </div>
-    </div>
-    <div class="groups">
-      <article class="grp" data-k="look"><h3>Your look</h3><p class="why">So you look established from day one.</p><ul><li>Three logo designs to choose from, in every size you'll need</li><li>Your colours and fonts on a one-page brand guide</li><li>Business card, flyer and price list, ready to print</li><li>Shop window or van sign design</li></ul></article>
-      <article class="grp" data-k="online"><h3>Your place online</h3><p class="why">So customers can find you.</p><ul><li>A one-page website with your services, prices and a contact form</li><li>The wording for your Google Maps listing</li><li>Profile pictures, banners and bios for each social platform</li><li>Your first 30 social posts, written and designed for your trade</li></ul></article>
-      <article class="grp" data-k="cust"><h3>Your first customers</h3><p class="why">So the phone starts ringing.</p><ul><li>A launch plan for your first 30 days, one small job a day</li><li>Messages to copy: asking for reviews, following up quotes, chasing late payers</li><li>A list of free places to advertise in your town</li></ul></article>
-      <article class="grp" data-k="paper"><h3>Your paperwork</h3><p class="why">So you get paid properly.</p><ul><li>Invoice, quote and receipt templates in your branding</li><li>A simple tracker for money in and money out</li><li>A pricing calculator, so you don't undercharge</li></ul></article>
-      <article class="grp" data-k="setup"><h3>Setting up properly</h3><p class="why">The part everyone finds daunting.</p><ul><li>A step-by-step UK checklist for your situation: registering with HMRC, a business bank account, insurance, and any licences your trade needs</li><li>A plain-English guide to the tax dates that matter, with links to the official guidance</li></ul></article>
-    </div>
-  </div>
-</section>
-
-<section class="how">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><span class="num">1</span><h3>Fill in one form</h3><p>Your business name, what you sell, where you are, your prices and the style you like. About ten minutes.</p></li>
-      <li><span class="num">2</span><h3>We make your pack</h3><p>Our software builds everything for your business, and a person checks it before it reaches you.</p></li>
-      <li><span class="num">3</span><h3>Open your doors</h3><p>Ask for changes if anything isn't right, then follow your launch plan one day at a time.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="trust">
-  <div class="wrap trust-in">
-    <div>
-      <h2>Why it's different</h2>
-      <dl class="diff">
-        <div><dt>Made for your business</dt><dd>Not a folder of blank templates. Everything arrives finished, with your details already in.</dd></div>
-        <div><dt>It covers the admin too</dt><dd>Logo makers stop at the logo. Most people get stuck on what they have to register and when.</dd></div>
-        <div><dt>It tells you what to do next</dt><dd>A day-by-day plan is easier to follow than a pile of files.</dd></div>
-        <div><dt>You can ask for changes</dt><dd>If a logo or a line of wording isn't right, tell us and we'll change it. It's your business.</dd></div>
-      </dl>
-    </div>
-    <aside class="who">
-      <h3>Who's behind Grandope</h3>
-      <p>Grandope is made by Survive Labs, a UK software company. We also make Doorman, Remark and Themely.</p>
-      <p>Survive Labs, Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset BH16 6FA.</p>
-      <p class="note">Grandope gives you checklists and points you to official guidance. It isn't legal, tax or accounting advice.</p>
-      <a href="/contact/">Contact us</a>
-    </aside>
-  </div>
-</section>
-
-<section class="faq">
-  <div class="wrap faq-in">
-    <h2>Questions</h2>
-    <div>
-      <details><summary>When does Grandope open?</summary><p>We're finishing it now. Join the early list and we'll email you once, when it opens.</p></details>
-      <details><summary>How much will it cost?</summary><p>Early-list members get a founding price. You'll see the full price before you pay anything.</p></details>
-      <details><summary>Who makes my pack?</summary><p>Our software builds it from your answers, and a person checks every pack before it's sent.</p></details>
-      <details><summary>What if I don't like something?</summary><p>Tell us what to change. Logos, wording and colours can all be adjusted.</p></details>
-      <details><summary>Is this legal or tax advice?</summary><p>No. The set-up checklist tells you what most new UK businesses need to do and links to the official guidance for each step.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="join" id="join">
-  <div class="wrap join-in">
-    <div>
-      <h2>Be first through the door</h2>
-      <p>Grandope isn't on sale yet. Join the early list and we'll email you once, when it opens, with a founding price for early members.</p>
-    </div>
-    <div>
-      <form id="od-f" novalidate>
-        <label for="j-name">Your name</label><input id="j-name" autocomplete="name">
-        <label for="j-email">Email address</label><input id="j-email" type="email" autocomplete="email">
-        <label for="j-biz">What business are you starting? <span>(optional)</span></label><input id="j-biz">
-        <div class="hp" aria-hidden="true"><label for="j-web">Leave this empty</label><input id="j-web" tabindex="-1" autocomplete="off"></div>
-        <button class="btn light" id="j-go" type="submit">Join the early list</button>
-        <p class="err" id="j-err" role="alert"></p>
-        <p class="small">We'll only use your details to tell you when Grandope opens. See our <a href="/privacy-sweep/privacy.html">privacy policy</a>.</p>
-      </form>
-      <div id="od-done" class="done" style="display:none"><h3>You're on the list.</h3><p>Thanks. We've emailed you a copy, and we'll be in touch when Grandope opens.</p></div>
-    </div>
-  </div>
-</section>
-
+<section class="dk" data-dark id="pack"><div class="w lead"><h2>A logo is the easy part.</h2><div><p>You can get one in a minute. It won’t tell you what to charge, what to register or how to find a customer. That’s the work we do.</p><p class="note" style="margin-top:14px">Shown here for Saltway, a surf school we made up. Yours would have its own name, colours and prices.</p></div></div>
+<div class="steps" id="steps"><div class="pin"><article class="st on" id="part-1"><div class="tx"><h3>Looking like you mean it</h3><p>Customers decide fast. Yours will see one name, one look and one set of colours, on everything.</p><ul><li>Three logo designs to choose from</li><li>Business card, flyer and price list, ready to print</li><li>Every size and file type, named so you can find it</li></ul></div><div class="ob"><img src="/grandope/img/s1.webp" width="1140" height="1220" alt="A Saltway flyer with two matching business cards"></div></article><article class="st" id="part-2"><div class="tx"><h3>Getting found</h3><p>People look you up before they ring you. We write what they’ll find.</p><ul><li>A website with your services and prices on it</li><li>Wording for your Google listing</li><li>Your first 30 social posts</li></ul></div><div class="ob"><img src="/grandope/img/s2.webp" width="1140" height="1220" alt="The Saltway website on a computer screen and a phone"></div></article><article class="st" id="part-3"><div class="tx"><h3>Charging enough</h3><p>Pricing is where most people guess. This shows what’s left after your costs and your time.</p><ul><li>A price calculator set up for your trade</li><li>Quotes, invoices and receipts</li><li>Messages for late payers</li></ul></div><div class="ob"><img src="/grandope/img/s3.webp" width="1140" height="1220" alt="A price sheet showing £69 kept from a £140 lesson, with an invoice behind it" loading=lazy></div></article><article class="st" id="part-4"><div class="tx"><h3>Setting up properly</h3><p>What to register, what to check and by when, for your trade and where you live.</p><ul><li>HMRC, bank account, insurance and licences</li><li>The tax dates that matter to you</li><li>Links to the official guidance</li></ul></div><div class="ob"><img src="/grandope/img/s4.webp" width="1140" height="1220" alt="A set-up checklist with most of the boxes ticked" loading=lazy></div></article><article class="st" id="part-5"><div class="tx"><h3>Finding your first customers</h3><p>A new logo won’t make the phone ring. This gives you one small job a day that might.</p><ul><li>A 30-day plan</li><li>Free places to advertise in your town</li><li>Messages to copy for quotes, follow-ups and reviews</li></ul></div><div class="ob"><img src="/grandope/img/s5.webp" width="1140" height="1220" alt="A first 30 days plan with the first five jobs crossed off" loading=lazy></div></article><div class="dots"><div class="w"><button type="button" aria-label="Show looking like you mean it" class=on></button><button type="button" aria-label="Show getting found"></button><button type="button" aria-label="Show charging enough"></button><button type="button" aria-label="Show setting up properly"></button><button type="button" aria-label="Show finding your first customers"></button></div></div></div></div></section>
+<section class="wh"><div class="w"><div class="hd"><h2>It all matches, wherever people see you.</h2><p>Facebook, Instagram and Google all want different sizes. We make each one, so you just upload it.</p></div>
+<div class="sz"><figure class="fl" style="--r:2.628"><img src="/grandope/img/cover.webp" width="1230" height="468" alt="" loading="lazy"><figcaption>Facebook cover</figcaption></figure><figure class="rd" style="--r:1"><img src="/grandope/img/prof.webp" width="600" height="600" alt="" loading="lazy"><figcaption>Profile picture</figcaption></figure><figure style="--r:.8"><img src="/grandope/img/post.webp" width="600" height="750" alt="" loading="lazy"><figcaption>Instagram post</figcaption></figure><figure style="--r:.5625"><img src="/grandope/img/story.webp" width="540" height="960" alt="" loading="lazy"><figcaption>Story</figcaption></figure></div></div></section>
+<section class="dk jn" id="join" data-dark><div class="w"><div class="q"><h2>You fill in one form. We handle the rest.</h2><p>The form takes about ten minutes. Then you get on with opening.</p><p>We’re not open yet. Join the early list and we’ll email you once, when Grandope opens, with the price.</p><p class="note">Grandope is made by Survive Labs, a UK software company. The checklist points you to official guidance. It isn’t legal or tax advice.</p></div>
+<div><form id="od-f" novalidate><label for="j-name">Your name</label><input id="j-name" autocomplete="name"><label for="j-email">Email address</label><input id="j-email" type="email" autocomplete="email"><label for="j-biz">What are you starting? (optional)</label><input id="j-biz"><div class="hp" aria-hidden="true"><label for="j-web">Leave this empty</label><input id="j-web" tabindex="-1" autocomplete="off"></div><button class="cta" id="j-go" type="submit">Join the early list</button><p class="err" id="j-err" role="alert"></p><p>We only use this to tell you when Grandope opens. <a href="/privacy-sweep/privacy.html">Privacy policy</a></p></form><div id="od-done" style="display:none"><h3>You’re on the list.</h3><p>We’ll be in touch when Grandope opens.</p></div></div></div></section>
 </main>
-
 <footer class="sl-foot">
   <div class="wrap">
     <div class="top">
@@ -371,49 +71,27 @@
   </div>
 </footer>
 <script>
+(function(){var $=function(i){return document.getElementById(i)},still=matchMedia('(prefers-reduced-motion:reduce)').matches,big=matchMedia('(min-width:821px)');
+// the pack: one part at a time as you scroll
+var box=$('steps'),st=[].slice.call(box.querySelectorAll('.st')),dots=[].slice.call(box.querySelectorAll('.dots button')),at=0;document.documentElement.classList.add('js');
+function put(i){if(i===at)return;at=i;st.forEach(function(e,j){e.classList.toggle('on',j===i);e.classList.toggle('past',j<i)});dots.forEach(function(d,j){d.classList.toggle('on',j===i)})}
+function read(){if(!big.matches)return;var r=box.getBoundingClientRect(),q=-r.top/(r.height-innerHeight);put(Math.max(0,Math.min(4,Math.floor(q*5))))}
+function to(i){if(big.matches){var r=box.getBoundingClientRect();scrollTo({top:r.top+scrollY+(r.height-innerHeight)*(i+.5)/5,behavior:still?'auto':'smooth'})}else st[i].scrollIntoView({behavior:still?'auto':'smooth'})}
+var w0=0;addEventListener('scroll',function(){if(!w0){w0=1;requestAnimationFrame(function(){w0=0;read()})}},{passive:true});addEventListener('resize',read);read();
+dots.forEach(function(d,i){d.addEventListener('click',function(){to(i)})});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#part-"]');if(a){e.preventDefault();to(+a.getAttribute('href').slice(6)-1)}});
+// the film
+var v=$('ff-v'),a=$('ff-a'),n=$('ff-n'),w=$('ff-w'),p=$('ff-p'),bars=[].slice.call(document.querySelectorAll('.ff-bar i')),cur=-1;
+var S=[[0,3.05,'Your brand','A logo, flyer and cards that all match','#part-1'],[3.05,5.85,'Your website','Already written, with your prices in it','#part-2'],[5.85,8.6,'Your prices','What to charge, and what you keep','#part-3'],[8.6,11.1,'Your set-up','What to register and what to check','#part-4'],[11.1,13.2,'Your first month','One small job a day to find customers','#part-5']];
+function show(i){if(i===cur)return;cur=i;a.classList.add('sw');setTimeout(function(){var s=S[i];n.textContent=s?s[2]:'The whole pack';w.textContent=s?s[3]:'See what’s in it';a.setAttribute('href',s?s[4]:'#part-1');a.classList.remove('sw')},220)}
+function tick(){var t=v.currentTime,k=-1;S.forEach(function(s,i){if(t>=s[0]&&t<s[1])k=i;bars[i].style.setProperty('--p',Math.max(0,Math.min(1,(t-s[0])/(s[1]-s[0]))))});show(k);if(!v.paused)requestAnimationFrame(tick)}
+function lab(){p.textContent=v.paused?'Play film':'Pause film'}
+v.muted=true;v.src='/grandope/film/pack'+(innerWidth<821?'-m':'')+'.mp4';v.addEventListener('play',function(){lab();requestAnimationFrame(tick)});v.addEventListener('pause',lab);v.addEventListener('seeked',tick);p.addEventListener('click',function(){v.paused?go1():v.pause()});lab();
+function go1(){var q=v.play();if(q)q.catch(lab)}
+if(!still)go1();
+if('IntersectionObserver'in window&&!still){var mine=false;new IntersectionObserver(function(e){if(!e[0].isIntersecting&&!v.paused){mine=true;v.pause()}else if(e[0].isIntersecting&&mine){mine=false;go1()}}).observe(v)}
 (function(){
-  var lines={'Baking':'Baking, made fresh daily','Dog grooming':'Dog grooming with a gentle touch','Cleaning':'Cleaning you can rely on','Plumbing':'Plumbing, done properly','Hair and beauty':'Hair and beauty by appointment','Gardening':'Gardens kept tidy all year','Photography':'Photography for every occasion','Tutoring':'Tutoring that builds confidence'};
-  var $=function(id){return document.getElementById(id)};
-  var name=$('g-name'),trade=$('g-trade'),app=document.querySelector('.app'),items=[].slice.call(document.querySelectorAll('#g-log li'));
-  var still=window.matchMedia('(prefers-reduced-motion:reduce)').matches,timers=[];
-  function paint(){
-    var v=name.value.replace(/\s+/g,' ').trim()||'Your business',t=trade.value;
-    [].forEach.call(document.querySelectorAll('.bn'),function(e){e.textContent=v});
-    [].forEach.call(document.querySelectorAll('.tr'),function(e){e.textContent=t});
-    var ini=v.charAt(0).toUpperCase();[].forEach.call(document.querySelectorAll('.ini'),function(e){e.textContent=ini});
-    $('g-line').textContent=$('g-line2').textContent=lines[t]||t;
-    $('g-url').textContent=(v.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'')||'yourbusiness')+'.co.uk';
-  }
-  function build(){
-    timers.forEach(clearTimeout);timers=[];
-    app.classList.remove('ready');$('g-st').classList.remove('ready');$('g-st').textContent='Building';
-    var n=items.length;
-    function set(k){
-      items.forEach(function(li,i){li.className=i<k?'ok':(i===k?'run':'')});
-      $('g-bar').style.width=(k/n*100)+'%';$('g-done').textContent=Math.min(k,n)+' of '+n;
-      if(k>=n){app.classList.add('ready');$('g-st').classList.add('ready');$('g-st').textContent='Pack ready';$('g-done').textContent='Ready to download'}
-    }
-    if(still){set(n);return}
-    set(0);
-    for(var k=1;k<=n;k++)(function(k){timers.push(setTimeout(function(){set(k)},420+k*430))})(k);
-  }
-  var deb;
-  name.addEventListener('input',function(){paint();clearTimeout(deb);deb=setTimeout(build,350)});
-  trade.addEventListener('change',function(){paint();build()});
-  paint();
-  // start when the window is on screen
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){build();io.disconnect()}},{threshold:.35});io.observe(app)}else build();
-
-  // pack: highlight the folder for the group in view
-  var rows=document.querySelectorAll('.t-row[data-k]'),grps=document.querySelectorAll('.grp');
-  if('IntersectionObserver' in window){
-    var gi=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var k=e.target.getAttribute('data-k');
-      [].forEach.call(grps,function(g){g.classList.toggle('on',g===e.target)});
-      [].forEach.call(rows,function(r){r.classList.toggle('on',r.getAttribute('data-k')===k)})}})},{rootMargin:'-45% 0px -45% 0px'});
-    [].forEach.call(grps,function(g){gi.observe(g)});
-  }
-
-  var ENDPOINT='https://script.google.com/macros/s/AKfycby6HcBeebwJ9IMc9Ea70DYoiElUAJTCcQphe2iOaMXMuw_PvRGBw-wg2E48V7_oGEDT/exec';
+var ENDPOINT='https://script.google.com/macros/s/AKfycby6HcBeebwJ9IMc9Ea70DYoiElUAJTCcQphe2iOaMXMuw_PvRGBw-wg2E48V7_oGEDT/exec';
   var opened=Date.now(),f=$('od-f'),err=$('j-err'),go=$('j-go');
   var v=function(id){return $(id).value.trim()};
   f.addEventListener('submit',function(e){
@@ -427,10 +105,11 @@
       if(!j.ok)throw 0;f.style.display='none';$('od-done').style.display='block';
     }).catch(function(){go.disabled=false;go.textContent='Join the early list';err.textContent='Sorry, that didn’t send. Please try again in a minute.'});
   });
+
+
+})();
 })();
 </script>
-
 <script src="/assets/menu.js?v=3" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8f72d9749e9f4d19a9bc2ef5aa6f097c"}'></script>
-</body>
-</html>
+</body></html>
