@@ -27,20 +27,34 @@
 <style>
 .ds,.ct{display:none}
 .h2026{--ink:#0B0F18;--slate:#4A5366;--mute:#6B7385;--line:#E3E7EE;--mist:#F4F6F9}
-.h2026 h1,.h2026 h2,.h2026 h3{font-family:'Schibsted Grotesk',system-ui,sans-serif}
+.h2026 h1,.h2026 h2,.h2026 h3{font-family:Archivo,system-ui,sans-serif}
+@font-face{font-family:Archivo;src:url(/assets/home/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+.h2026{font-family:Archivo,system-ui,sans-serif}.h2026 .fx h2,.h2026 .px h2{font-weight:600;font-stretch:116%;letter-spacing:-.04em;line-height:1.04}.h2026 .fx h2{font-size:clamp(33px,3.9vw,54px)}.h2026 .px h2{font-size:clamp(28px,3vw,40px)}.h2026 .px-i h3,.ff-now b{font-weight:650!important}
+/* film */
+.ff{position:relative;min-height:100vh;min-height:100svh;background:#05070B;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.ff video{position:absolute;left:0;top:-13%;width:100%;height:100%;object-fit:cover}
+.ff::after{content:"";position:absolute;inset:0;background:linear-gradient(#05070B99,#05070B00 18%),linear-gradient(#080B1200 40%,#080B12A6 64%,#080B12F2 82%,#080B12 87%)}
+.ff-in{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(30px,5vh,56px);display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px 70px;align-items:end}
+.ff h1{font-size:clamp(40px,4.7vw,78px);line-height:1;letter-spacing:-.045em;font-weight:600;font-stretch:122%;margin:0;max-width:12em;color:#fff;text-wrap:balance}
+.ff-l{font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:#C6CDDA;max-width:58ch;margin:20px 0 0}
+.ff-now a{display:block;color:#fff;text-decoration:none;min-height:84px;transition:opacity .25s}.ff-now a.sw{opacity:0}.ff-now b{display:block;font-size:22px;font-weight:800;letter-spacing:-.025em}.ff-now a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.ff-now span{display:block;font-size:16px;line-height:1.4;color:#C6CDDA;margin-top:4px}
+.ff-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 8px}.ff-bar i{height:2px;background:#ffffff3d;position:relative;overflow:hidden}.ff-bar i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--p,0));transform-origin:0 0}
+.ff button{background:none;border:0;padding:8px 0;color:#C6CDDA;font-size:15px;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.ff button:hover{color:#fff}
+.ff :focus-visible{outline:3px solid #7FA0FF;outline-offset:4px}
+@media (max-width:820px){.ff video{top:0;height:66%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.ff::after{background:linear-gradient(#05070B99,#05070B00 18%),linear-gradient(#080B1200 26%,#080B12 62%)}.ff-in{grid-template-columns:minmax(0,1fr);gap:24px}.ff h1{font-size:clamp(33px,9.6vw,54px);font-stretch:114%}.ff-now{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px}.ff-now a{height:86px}.ff-bar{grid-column:1/-1;grid-row:1;margin:0 0 14px}}
 /* hero */
-.hx{background:#080B12;color:#fff;position:relative;overflow:hidden;padding:132px 0 56px;isolation:isolate}
+.hx{background:#080B12;color:#fff;position:relative;overflow:hidden;padding:74px 0 56px;isolation:isolate}
 .hx-bg{position:absolute;inset:0;z-index:-1;background:
   radial-gradient(520px 420px at var(--mx,50%) var(--my,30%),rgba(120,150,255,.10),transparent 70%),
   radial-gradient(900px 520px at 50% 82%,rgba(61,99,255,.20),transparent 70%),
   linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/64px 64px,
   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/64px 64px;
-  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  -webkit-mask-image:linear-gradient(transparent,#000 45%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 45%,#000 70%,transparent)}
 .hx-copy{text-align:center}
 .hx h1{font-size:clamp(42px,6vw,84px);line-height:.98;letter-spacing:-.048em;font-weight:800;margin:0 auto;max-width:12.5em;color:#fff;text-wrap:balance}
 .hx h1 .nb{white-space:nowrap}
 .hx-lede{max-width:56ch;margin:22px auto 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#A9B1C2}
-.deck-wrap{margin-top:34px;text-align:center}
+.deck-wrap{margin-top:0;text-align:center}
 .deck-title{font-size:15px;font-weight:600;letter-spacing:0;color:#7D879C;margin:0 0 6px}
 /* deck */
 .deck{--w:190px;--h:272px;--org:265%;--b:92px;position:relative;height:calc(var(--h) + var(--b) + 54px);max-width:920px;margin:0 auto}
@@ -127,10 +141,9 @@
 .px-i h3{font-size:21px;font-weight:800;letter-spacing:-.02em;color:#0B0F18;margin:18px 0 8px}
 .px-i p{font-size:17px;line-height:1.55;color:#4A5366;margin:0}
 @media (max-width:720px){
-  .hx{padding:118px 0 40px}
+  .hx{padding:56px 0 40px}
   .hx h1{font-size:44px}
   .hx-lede{font-size:17px;margin-top:20px}
-  .deck-wrap{margin-top:40px}
   .deck{--w:108px;--h:156px;--org:228%;--b:34px;height:calc(var(--h) + var(--b) + 34px)}
   .card .face,.card .back{border-radius:12px}
   .card .back{background-size:34px}
@@ -167,13 +180,16 @@
 
 <main class="h2026">
 
-<section class="hx" data-dark id="top">
-  <div class="hx-bg" aria-hidden="true"></div>
-  <div class="wrap hx-copy">
-    <h1>Software for surviving <span class="nb">modern life.</span></h1>
-    <p class="hx-lede">Survive Labs is a UK software company. We build tools that protect your privacy, catch scams, and take the busywork out of teaching, research and running a business.</p>
+<section class="ff" data-dark id="top">
+  <video id="ff-v" muted loop playsinline preload="auto" poster="/assets/home/poster.webp" aria-hidden="true"></video>
+  <div class="ff-in">
+    <div><h1>Software for the jobs nobody has time for.</h1>
+    <p class="ff-l">Survive Labs is a UK software company. Use our tools to check a dodgy text, mark a class set of essays or turn hours of interviews into findings.</p></div>
+    <div class="ff-now"><a id="ff-a" href="#products"><b id="ff-n">Everything we make</b><span id="ff-w">See all our products</span></a><div class="ff-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button id="ff-p" type="button">Pause film</button></div>
   </div>
-
+</section>
+<section class="hx" data-dark>
+  <div class="hx-bg" aria-hidden="true"></div>
   <div class="deck-wrap" id="products">
     <h2 class="deck-title">Everything we make</h2>
     <noscript><style>.deck.pre .flip{transform:none!important}.deck.pre .card{transform:none!important}</style></noscript>
@@ -266,22 +282,22 @@
 
 <section class="px">
   <div class="wrap">
-    <h2>How we build</h2>
+    <h2>What you can hold us to</h2>
     <div class="px-grid">
       <div class="px-i">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-        <h3>Private by design</h3>
-        <p>Remark and Themely keep your work inside your own Google account. Doorman checks things on your own device. We collect as little as we can.</p>
+        <h3>Your work stays yours</h3>
+        <p>Remark and Themely work inside your own Google account. Doorman checks things on your own device, so what you paste never reaches us.</p>
       </div>
       <div class="px-i">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-        <h3>Real people behind it</h3>
-        <p>Every Privasweep result is checked by a person before it reaches you. When you email us, a person reads it and replies.</p>
+        <h3>You’ll get a reply</h3>
+        <p>Stuck, or not sure which tool you need? Email us and a person will write back.</p>
       </div>
       <div class="px-i">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l8-8h8v8l-8 8z"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
-        <h3>Clear prices</h3>
-        <p>Free to start wherever we can. When something costs money, the price is shown up front, before you pay.</p>
+        <h3>You see the price first</h3>
+        <p>Most of our tools are free to start with. If something costs money, we tell you how much before you pay.</p>
       </div>
     </div>
   </div>
@@ -346,5 +362,18 @@
 </script>
 <!-- Cloudflare Web Analytics (cookie-free) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8f72d9749e9f4d19a9bc2ef5aa6f097c"}'></script>
 <script src="/assets/menu.js?v=3" defer></script>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},v=$('ff-v'),a=$('ff-a'),n=$('ff-n'),w=$('ff-w'),p=$('ff-p'),bars=[].slice.call(document.querySelectorAll('.ff-bar i')),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=-1;
+// what the camera is looking at, in seconds
+var S=[[2.1,5.3,'Doorman','Spots the warning signs of scam texts and fake websites','/doorman/'],[5.3,8.7,'Remark','Marks essays in Google Docs, one click at a time','/remark/'],[8.7,12.2,'Themely','Sorts interviews into themes for your write-up','/themely/'],[12.2,14.5,'Grandope','Coming soon: everything a new business needs to open','/grandope/']];
+function show(i){if(i===cur)return;cur=i;a.classList.add('sw');setTimeout(function(){var s=S[i];n.textContent=s?s[2]:'Everything we make';w.textContent=s?s[3]:'See all our products';a.href=s?s[4]:'#products';a.classList.remove('sw')},cur<0?0:220)}
+function tick(){var t=v.currentTime,k=-1;S.forEach(function(s,i){if(t>=s[0]&&t<s[1])k=i;bars[i].style.setProperty('--p',Math.max(0,Math.min(1,(t-s[0])/(s[1]-s[0]))))});show(k);if(!v.paused)requestAnimationFrame(tick)}
+function lab(){p.textContent=v.paused?'Play film':'Pause film'}
+v.muted=true;v.src='/assets/home/front'+(innerWidth<821?'-m':'')+'.mp4';v.addEventListener('play',function(){lab();requestAnimationFrame(tick)});v.addEventListener('pause',lab);v.addEventListener('seeked',tick);p.addEventListener('click',function(){v.paused?v.play():v.pause()});lab();
+function go(){var q=v.play();if(q)q.catch(lab)}
+if(!still){if(window.SL&&SL.introDone)SL.introDone.then(go);else go()}
+if('IntersectionObserver'in window&&!still){var mine=false;new IntersectionObserver(function(e){if(!e[0].isIntersecting&&!v.paused){mine=true;v.pause()}else if(e[0].isIntersecting&&mine){mine=false;go()}}).observe(v)}
+})();
+</script>
 </body>
 </html>
