@@ -2,7 +2,7 @@
    - [data-in]        adds .is-in when the element scrolls into view (highlighter, pen strokes, notes, rises)
    - [data-scene]     pinned scroll scenes: sets --p (0..1) and calls SL.on(el, fn(p)) handlers
    - [data-count]     counts a number up when it comes into view
-   - links            same-site links get a blue sweep, shaped like the S in the logo, between pages
+   - links            same-site links melt through the logo's deep blue into the next page
 */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,12 +72,9 @@
     if (document.fonts) document.fonts.ready.then(() => { measure(document); update(); });
   });
 
-  // ---------- page transition: the S line from the logo sweeps a blue sheet across ----------
+  // ---------- page transition: the page melts into the logo's deep blue and the next one comes up out of it; the bar stays put ----------
   const wipe = document.createElement('div');
   wipe.className = 'sl-wipe'; wipe.setAttribute('aria-hidden', 'true');
-  const S = x => `M${x} -2 C${x - 16} 22 ${x + 20} 38 ${x + 4} 54 S${x - 14} 84 ${x + 6} 102`;
-  const band = (l, r, f) => `<path fill="${f}" d="${S(l)} L${r + 6} 102 C${r - 14} 84 ${r + 20} 70 ${r + 4} 54 S${r - 16} 22 ${r} -2 Z"/>`;
-  wipe.innerHTML = `<svg viewBox="0 0 200 100" preserveAspectRatio="none"><defs><linearGradient id="slB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset=".35" stop-color="#0046FF"/><stop offset=".7" stop-color="#0030C4"/><stop offset="1" stop-color="#00126B"/></linearGradient></defs>${band(24, 176, 'url(#slB)')}<path class="ln" d="${S(30)}"/><path class="ln" d="${S(170)}"/></svg><img src="/assets/logo/mouse.webp" alt="" width="504" height="753">`;
   const arriving = !reduce && sessionStorage.getItem('sl-wipe') === '1';
   sessionStorage.removeItem('sl-wipe');
   if (arriving) wipe.classList.add('cover');
@@ -111,6 +108,16 @@
     addEventListener('keydown', finish, { once: true });
   }
 
+  // fetch the next page as soon as someone points at or touches its link, so the change has nothing to wait for
+  const got = new Set();
+  const early = e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.pathname === location.pathname || got.has(u.pathname) || /\.(pdf|xlsx|zip|png|jpg)$/i.test(u.pathname) || (navigator.connection && navigator.connection.saveData)) return;
+    got.add(u.pathname); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u.pathname + u.search; document.head.appendChild(l);
+  };
+  document.addEventListener('mouseover', early, { passive: true }); document.addEventListener('touchstart', early, { passive: true });
+
   document.addEventListener('click', e => {
     const a = e.target.closest('a');
     if (!a || reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -121,6 +128,6 @@
     e.preventDefault();
     sessionStorage.setItem('sl-wipe', '1');
     wipe.className = 'sl-wipe in';
-    setTimeout(() => { location.href = url.href; }, 620);
+    setTimeout(() => { location.href = url.href; }, 345);
   });
 })();

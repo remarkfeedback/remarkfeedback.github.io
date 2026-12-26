@@ -1,42 +1,23 @@
-/* Shared top bar: each product link carries its own brand mark and colour. */
-.sl-nav nav{gap:2px}
-.sl-nav nav a.pl{display:inline-flex;align-items:center;gap:7px;opacity:.86;font-weight:700;letter-spacing:-.01em}
-.sl-nav nav a.pl:hover,.sl-nav nav a.pl[aria-current="page"]{opacity:1}
-.pl .mk{width:18px;height:18px;flex:none;display:inline-block}
-/* Privasweep: black badge, yellow padlock */
-.pl.p-ps[aria-current="page"],.pl.p-ps:hover{background:rgba(255,212,0,.22)!important}
-/* Remark: orange dot */
-.pl.p-rm[aria-current="page"],.pl.p-rm:hover{background:rgba(255,106,31,.16)!important}
-.pl.p-rm[aria-current="page"]{color:#E2530D}
-.sl-nav.on-dark .pl.p-rm[aria-current="page"]{color:#FF8A4C}
-/* Themely: lowercase wordmark, blue-green diamond */
-.pl.p-th{text-transform:lowercase;font-weight:800!important}
-.pl.p-th[aria-current="page"],.pl.p-th:hover{background:rgba(159,210,255,.3)!important}
-/* Landlords hub: green */
-.pl.p-ll[aria-current="page"],.pl.p-ll:hover{background:rgba(43,212,160,.2)!important}
-.pl.p-ll[aria-current="page"]{color:#0B6B4D}
-.sl-nav.on-dark .pl.p-ll[aria-current="page"]{color:#8FE0BB}
-/* Free tools: butter */
-.pl.p-ft[aria-current="page"],.pl.p-ft:hover{background:rgba(255,225,77,.45)!important}
-.sl-nav.on-dark .pl.p-ft[aria-current="page"],.sl-nav.on-dark .pl.p-ft:hover{background:rgba(255,225,77,.2)!important}
-.sl-nav nav .sl-div{width:1px;height:20px;background:currentColor;opacity:.15;margin:0 6px}
-@media (max-width:1040px){.sl-nav nav a.pl .lbl-long{display:none}.sl-nav nav a.pl{padding:8px 10px}}
-@media (max-width:900px){.sl-nav nav a.pl.p-ll,.sl-nav nav a.pl.p-ft{display:none}}
-@media (max-width:720px){.sl-nav nav a.pl,.sl-nav nav .sl-div{display:none}}
-.sl-nav.on-dark .pl.p-ps[aria-current="page"]{color:#FFD400}
-/* Doorman: purple shield */
-.pl.p-dm[aria-current="page"],.pl.p-dm:hover{background:rgba(124,31,216,.16)!important}
-.pl.p-dm[aria-current="page"]{color:#5B16C2}
-.sl-nav.on-dark .pl.p-dm[aria-current="page"],.sl-nav.on-dark .pl.p-dm:hover{background:rgba(184,140,255,.22)!important;color:#E5D6FF}
-@media (max-width:1180px){.sl-nav nav a.pl.p-ft{display:none}}
-/* Brand marks are the real logo files; keep their corners soft */
-.pl img.mk{border-radius:5px}
-/* Grandope: shop green */
-.pl.p-od[aria-current="page"],.pl.p-od:hover{background:rgba(225,29,46,.12)!important}
-.pl.p-od[aria-current="page"]{color:#B4121F}
-.sl-nav.on-dark .pl.p-od[aria-current="page"],.sl-nav.on-dark .pl.p-od:hover{background:rgba(255,255,255,.14)!important;color:#fff}
-/* Seven links don't fit the bar: Seller tools lives in the phone menu and on the homepage */
-@media (min-width:721px){.sl-nav nav a.pl.p-ft{display:none}}
-@media (max-width:1200px){.sl-nav nav a.pl.p-ll{display:none}}
-@media (max-width:1040px){.sl-nav nav a.pl.p-od{display:none}}
-.sl-nav nav a.pl{white-space:nowrap}
+/* Top bar, every page: one flat dark strip, a hairline between each product. */
+@font-face{font-family:Archivo;src:url(/assets/home/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+.sl-nav,header.sl-nav{--ln:rgba(255,255,255,.13);position:fixed;top:0;left:0;right:0;z-index:80;height:60px;display:flex;align-items:stretch;justify-content:space-between;padding:0 max(20px,calc((100vw - 1360px)/2 + 56px));background:rgba(11,12,15,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 -1px 0 var(--ln);color:#fff;font-family:Archivo,system-ui,sans-serif}
+.sl-nav .sl-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;padding-right:20px}
+.sl-logo img{width:32px;height:32px;margin-left:-5px}
+.sl-logo span{font-size:0;display:block;width:122px;height:18px;background:url(/assets/logo/word-white.webp) 0 50%/100% auto no-repeat}
+.sl-nav nav{display:flex;align-items:stretch}
+.sl-nav nav a{position:relative;display:flex;align-items:center;gap:9px;margin:0;padding:0 17px;border-left:1px solid var(--ln);color:#C9CDD6;font-size:14.5px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;transition:color .15s,background .15s}
+.sl-nav nav a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.sl-nav nav a[aria-current="page"]{color:#fff!important;background:rgba(255,255,255,.05)!important;border-radius:0!important}
+.sl-nav nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#2F7BFF}
+.pl .mk{width:17px;height:17px;flex:none;display:block}
+.pl img.mk{border-radius:3px}
+.sl-nav nav .sl-div{display:none}
+.sl-nav nav a.sl-contact{border-right:1px solid var(--ln);color:#fff;font-weight:600;padding:0 22px}
+.sl-nav nav a.sl-contact:hover{background:#0046FF}
+/* Seller tools lives in the menu on smaller screens and on the homepage */
+.sl-nav nav a.pl.p-ft{display:none}
+.sl-nav :focus-visible{outline:2px solid #7FA0FF;outline-offset:-4px;border-radius:0}
+@media (max-width:1240px){.sl-nav nav a{padding:0 13px}}
+@media (max-width:1100px){.sl-nav nav a:not(.sl-contact){display:none}.sl-nav nav a.sl-contact{border-right:0;padding:0 18px}}
+@media (max-width:480px){.sl-nav,header.sl-nav{height:56px;padding:0 0 0 16px}.sl-nav .sl-logo{padding-right:8px;gap:7px}.sl-logo img{width:28px;height:28px}.sl-logo span{width:102px;height:15px}.sl-nav nav a.sl-contact{padding:0 13px;font-size:14px}}
+@media print{.sl-nav{display:none}}

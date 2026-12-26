@@ -21,20 +21,6 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* ---------- header (every page) ---------- */
-.sl-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;width:min(1120px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 10px 9px 16px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:saturate(170%) blur(18px);-webkit-backdrop-filter:saturate(170%) blur(18px);box-shadow:0 0 0 1px rgba(14,21,37,.07),0 10px 30px -18px rgba(14,21,37,.35);transition:background .4s var(--ease),box-shadow .4s var(--ease)}
-.sl-nav.on-dark{background:rgba(30,32,38,.72);color:var(--chalk);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 30px -18px rgba(0,0,0,.6)}
-.sl-logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
-.sl-logo img{width:32px;height:32px;margin:0 -3px 0 -4px}
-.sl-logo span{font-size:0;display:block;width:118px;height:17.4px;background:url(/assets/logo/word-white.webp) 0 50%/100% auto no-repeat}
-.sl-nav nav{display:flex;align-items:center;gap:4px}
-.sl-nav nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;color:inherit;opacity:.78;transition:opacity .2s,background .2s}
-.sl-nav nav a:hover,.sl-nav nav a[aria-current="page"]{opacity:1;background:rgba(14,21,37,.06)}
-.sl-nav.on-dark nav a:hover,.sl-nav.on-dark nav a[aria-current="page"]{background:rgba(255,255,255,.1)}
-.sl-nav nav a.sl-contact{opacity:1;background:var(--ink);color:#fff;margin-left:6px}
-.sl-nav.on-dark nav a.sl-contact{background:var(--chalk);color:var(--charcoal)}
-@media (max-width:720px){.sl-nav{padding:6px 6px 6px 10px;gap:8px}.sl-nav nav{gap:0}.sl-nav nav a.opt{display:none}.sl-nav nav a{padding:7px 9px;font-size:13.5px}.sl-nav nav a.sl-contact{margin-left:4px;padding:7px 12px}.sl-logo span{display:none}}
-
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:10px;font:700 17px var(--sans);text-decoration:none;padding:15px 26px;border-radius:999px;background:var(--ink);color:#fff;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease)}
 .btn::after{content:"";position:absolute;inset:0;background:var(--hl);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);z-index:-1}
@@ -64,15 +50,11 @@ a{color:inherit}
 .lines .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.05s var(--ease) var(--d,0s)}
 .lines.is-in .ln>span{transform:none}
 
-/* ---------- page transition: a blue sheet with the logo's S line on its edges ---------- */
-.sl-wipe{position:fixed;top:0;bottom:0;left:-50vw;width:200vw;z-index:999;pointer-events:none;transform:translateX(-101%);visibility:hidden}
-.sl-wipe svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sl-wipe .ln{fill:none;stroke:#fff;stroke-width:22px;vector-effect:non-scaling-stroke}
-.sl-wipe img{position:absolute;left:50%;top:50%;width:auto;height:min(150px,22vh);transform:translate(-50%,-50%);filter:drop-shadow(0 14px 30px #000a)}
-.sl-wipe.in{visibility:visible;transform:none;transition:transform .6s cubic-bezier(.6,0,.2,1)}
-.sl-wipe.cover{visibility:visible;transform:none}
-.sl-wipe.out{visibility:hidden;transform:translateX(101%);transition:transform .65s cubic-bezier(.6,0,.3,1),visibility 0s .65s}
-@media (max-width:720px){.sl-wipe .ln{stroke-width:13px}}
+/* ---------- page transition: melts through the logo's deep blue, under the bar ---------- */
+.sl-wipe{position:fixed;inset:0;z-index:79;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(120% 90% at 50% 112%,#0036C4 0%,#001E80 26%,#040C2E 60%,#080A14 100%)}
+.sl-wipe.in{visibility:visible;opacity:1;transition:opacity .34s cubic-bezier(.4,0,.4,1)}
+.sl-wipe.cover{visibility:visible;opacity:1}
+.sl-wipe.out{opacity:0;visibility:hidden;transition:opacity .75s cubic-bezier(.35,0,.25,1) .04s,visibility 0s .8s}
 
 /* ---------- footer (every page) ---------- */
 .sl-foot{background:var(--ink);color:#C9CEDA;padding:80px 0 40px;font-size:15px}
@@ -112,8 +94,7 @@ a{color:inherit}
 .sl-ring.open{transform:scale(10);transition:transform .95s cubic-bezier(.6,0,.3,1)}
 @media (prefers-reduced-motion:reduce){.sl-intro,.sl-ring{display:none}}
 html,body{overflow-x:clip}
-/* phone tap targets */
-@media (max-width:720px){.sl-logo{min-height:44px;min-width:44px;justify-content:center}.sl-logo img{width:34px;height:34px}.sl-nav nav a,.sl-nav .sl-menu-btn{min-height:42px;display:inline-flex;align-items:center}}
+
 
 /* ---------- mobile polish (Dec 2026 audit) ---------- */
 @media (max-width:820px){

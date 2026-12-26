@@ -8,16 +8,19 @@
   const links = [];
   const extra = [['Guides', '/guides/'], ['Home', '/']];
   const css = document.createElement('style');
-  css.textContent = `.sl-menu-btn{display:none;border:0;background:rgba(14,21,37,.07);color:inherit;font:700 13.5px var(--sans,system-ui);padding:7px 12px;border-radius:999px;cursor:pointer;margin-left:4px}
-.sl-nav.on-dark .sl-menu-btn{background:rgba(255,255,255,.12)}
-.sl-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:230px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;color:#0E1525;border-radius:18px;padding:8px;box-shadow:0 0 0 1px rgba(14,21,37,.08),0 24px 48px -20px rgba(14,21,37,.45);display:none;flex-direction:column}
-.sl-menu-h{margin:6px 14px 2px;font:700 11.5px var(--sans,system-ui);letter-spacing:.02em;color:#7A8296}
-.sl-menu .mk{width:26px;height:26px;margin-right:12px;vertical-align:-7px;display:inline-block}
-.sl-menu img.mk{border-radius:7px}
-.sl-menu a{display:block!important;opacity:1!important;color:#0E1525!important;background:none!important;font:600 16px var(--sans,system-ui)!important;padding:12px 14px!important;border-radius:12px!important;margin:0!important;text-decoration:none}
-.sl-menu a:hover,.sl-menu a:focus-visible{background:rgba(14,21,37,.06)!important}
+  css.textContent = `.sl-menu-btn{display:none;align-items:center;gap:9px;border:0;border-left:1px solid var(--ln);background:none;color:#fff;font:600 14.5px Archivo,system-ui,sans-serif;padding:0 18px;cursor:pointer}
+.sl-menu-btn::before{content:"";width:16px;height:9px;border-top:1.5px solid;border-bottom:1.5px solid;transition:height .15s}
+.sl-nav.menu-open .sl-menu-btn::before{height:0;border-bottom:0}
+.sl-menu{position:absolute;top:100%;right:0;width:min(380px,100%);max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow:auto;overscroll-behavior:contain;background:#0B0C0F;color:#fff;box-shadow:inset 1px 0 0 var(--ln),inset 0 -1px 0 var(--ln),0 30px 50px -20px #000c;display:none;flex-direction:column}
+.sl-menu-h{margin:0;padding:18px 20px 9px;font:500 13px Archivo,system-ui,sans-serif;color:#8B909C}
+.sl-menu .mk{width:20px;height:20px;margin:0;flex:none;display:block}
+.sl-menu img.mk{border-radius:4px}
+.sl-menu a{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 20px;border-top:1px solid var(--ln);color:#fff;font:500 16.5px Archivo,system-ui,sans-serif;text-decoration:none}
+.sl-menu a:hover,.sl-menu a:focus-visible{background:rgba(255,255,255,.06)}
+.sl-nav.menu-open{background:#0B0C0F}
 .sl-nav.menu-open .sl-menu{display:flex}
-@media (max-width:720px){.sl-menu-btn{display:inline-block}}`;
+@media (max-width:1100px){.sl-menu-btn{display:flex}}
+@media (max-width:480px){.sl-menu{width:100%}.sl-menu-btn{padding:0 16px;font-size:14px}}`;
   document.head.appendChild(css);
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'sl-menu-btn'; btn.textContent = 'Menu';
