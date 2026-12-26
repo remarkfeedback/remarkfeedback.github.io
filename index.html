@@ -51,28 +51,25 @@
 .hx h1 .nb{white-space:nowrap}
 .hx-lede{max-width:56ch;margin:22px auto 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#A9B1C2}
 .hx .deck-title{font-size:clamp(32px,4vw,58px);font-weight:600;font-stretch:120%;letter-spacing:-.045em;line-height:1.04;color:#fff;margin:0 0 clamp(20px,3vw,44px);padding:0 20px}
-/* portfolio tiles */
-.hx .tl-h .deck-title{margin:0;padding:0}
+/* products as windows: a title bar and the page itself; click and the window opens */
+.hx .tl-w .deck-title{margin:0 0 clamp(26px,3.4vw,48px);padding:0}
 .tl-w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
-.tl-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px 70px;align-items:end;margin-bottom:clamp(26px,3.4vw,48px)}.tl-h p{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#B4BCCB}
-.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
-.tile{position:relative;display:block;overflow:hidden;border-radius:12px;background:#0F1114;color:#fff;text-decoration:none;min-height:400px;isolation:isolate;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.tile.t-a{grid-column:span 7;min-height:470px}.tile.t-b{grid-column:span 5;min-height:470px}.tile.t-c{grid-column:span 4}
-.tile:nth-child(n+6){min-height:330px}
-.tl-i{position:absolute;inset:0 0 auto 0;width:100%;height:66%;object-fit:cover;object-position:50% 0;z-index:-2;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:.86}
-.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(15,17,20,0) 34%,rgba(15,17,20,.9) 58%,#0F1114 66%)}
-.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:box-shadow .3s}
-.tl-t{position:absolute;left:0;right:0;bottom:0;padding:26px 28px 24px;display:block}
-.tl-n{display:flex;align-items:center;gap:12px;font-size:clamp(24px,2.1vw,32px);font-weight:600;font-stretch:118%;letter-spacing:-.04em;line-height:1.05}.tl-n i{flex:none;width:26px;height:26px;display:block}.tl-n i img,.tl-n i svg{width:100%;height:100%;display:block;border-radius:6px;object-fit:contain}
-.tl-d{display:block;margin-top:10px;font-size:16px;line-height:1.45;color:#C6CDDA;max-width:44ch}
-.tl-m{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:14.5px;color:#9AA3B5}.tl-m span:last-child{color:#fff}
-.tl-go{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:10px;background:rgba(8,9,11,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);display:grid;place-items:center;transition:background .25s,transform .35s cubic-bezier(.2,.7,.2,1)}.tl-go svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
-.tile.t-off{background:#0B0C0F}.tile.t-off .tl-n,.tile.t-off .tl-d{opacity:.62}
-@media (hover:hover){.tile:hover .tl-i{transform:scale(1.035);opacity:1}.tile:hover::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),inset 0 2px 0 var(--c)}.tile:hover .tl-go{background:#fff;transform:translate(2px,-2px)}.tile:hover .tl-go svg{stroke:#08090B}}
-.tile:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media (max-width:1000px){.tile.t-a,.tile.t-b,.tile.t-c{grid-column:span 6}.tile:first-child{grid-column:span 12}}
-@media (max-width:720px){.tl-h{grid-template-columns:minmax(0,1fr)}.tiles{gap:12px}.tile,.tile.t-a,.tile.t-b,.tile.t-c{grid-column:span 12;min-height:360px}.tile.t-off{min-height:0}.tile.t-off .tl-t{position:relative}.tl-t{padding:20px 20px 18px}.tl-go{right:14px;top:14px}}
-@media (prefers-reduced-motion:reduce){.tl-i,.tl-go{transition:none}}
+.wins{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.win-t{display:block;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;background:#0F1114;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px -18px rgba(0,0,0,.9);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.win-t.w6{grid-column:span 6}.win-t.w4{grid-column:span 4}
+.wb{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:#15171B;border-bottom:1px solid rgba(255,255,255,.1)}
+.wb i{flex:none;width:18px;height:18px;display:block}.wb i img,.wb i svg{width:100%;height:100%;display:block;border-radius:4px;object-fit:contain}
+.wb b{font-size:15.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.wb em{margin-left:auto;font-style:normal;font-size:13.5px;color:#8C96AB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wv{display:block;aspect-ratio:16/10;overflow:hidden;background:#08090B}.wv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.win-t.off .wv img{opacity:.5}
+@media (hover:hover){.win-t:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,255,255,.42),0 28px 50px -20px #000}.win-t:hover .wv img{transform:scale(1.025)}}
+.win-t:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.win-x{position:fixed;z-index:9998;margin:0;border-radius:10px;overflow:hidden;background:#08090B 50% 0/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.3);transition:left .5s cubic-bezier(.7,0,.2,1),top .5s cubic-bezier(.7,0,.2,1),width .5s cubic-bezier(.7,0,.2,1),height .5s cubic-bezier(.7,0,.2,1),border-radius .5s}
+.win-x::after{content:"";position:absolute;inset:0;background:#050506;opacity:0;transition:opacity .3s .25s}.win-x.go{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0}.win-x.go::after{opacity:1}
+@media (max-width:900px){.win-t.w4{grid-column:span 6}.win-t.w4:nth-child(5){grid-column:span 12}}
+@media (max-width:620px){.win-t.w6,.win-t.w4,.win-t.w4:nth-child(5){grid-column:span 12}.wb em{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.win-t,.wv img{transition:none}}
 /* flagship */
 .fx{position:relative;overflow:hidden;background:#0B0C0F;color:#fff;min-height:min(100vh,900px);display:grid;align-items:center}
 .fx-s{position:absolute;inset:0;width:100%;height:100%}.fx-sm{display:none}
@@ -180,15 +177,15 @@
 </section>
 <section class="hx" data-dark>
   <div class="tl-w" id="products">
-    <div class="tl-h"><h2 class="deck-title">Everything we make</h2><p>Seven products, each built for one job. Pick one to see it.</p></div>
-    <div class="tiles" role="list">
-      <a class="tile t-a" role="listitem" href="/grandope/" style="--c:#FF3B4E"><img class="tl-i" src="/assets/home/tiles/grandope.webp" width="1300" height="726" alt="" loading="lazy"><span class="tl-t"><span class="tl-n"><i><img src="/grandope/mark.png?v=8" alt=""></i>Grandope</span><span class="tl-d">Starting a business? Fill in one form and we make your logo, website, social kit, paperwork and a launch plan.</span><span class="tl-m"><span>For new businesses</span><span>Coming soon. Join the early list.</span></span></span><span class="tl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a>
-      <a class="tile t-b" role="listitem" href="/doorman/" style="--c:#9B6BFF"><img class="tl-i" src="/assets/home/tiles/doorman.webp" width="740" height="844" alt="" loading="lazy"><span class="tl-t"><span class="tl-n"><i><img src="/doorman/mark.png?v=2" alt=""></i>Doorman</span><span class="tl-d">Spots the warning signs of scam texts, fake websites and marketplace tricks, checked on your own device.</span><span class="tl-m"><span>For anyone online</span><span>Free. Pro £24.99 a year.</span></span></span><span class="tl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a>
-      <a class="tile t-c" role="listitem" href="/remark/" style="--c:#FF6A1F"><img class="tl-i" src="/assets/home/tiles/remark.webp" width="710" height="690" alt="" loading="lazy"><span class="tl-t"><span class="tl-n"><i><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></i>Remark</span><span class="tl-d">A comment bank for Google Docs. Click a comment and it goes into the student's work, highlighted, with their name.</span><span class="tl-m"><span>For teachers</span><span>Free. Pro £19 for 12 months.</span></span></span><span class="tl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a>
-      <a class="tile t-c" role="listitem" href="/themely/" style="--c:#2BD4A0"><img class="tl-i" src="/assets/home/tiles/themely.webp" width="730" height="460" alt="" loading="lazy"><span class="tl-t"><span class="tl-n"><i><img src="/themely/mark.svg" alt=""></i>Themely</span><span class="tl-d">Code your interviews, group codes into themes and get your findings ready to write up, inside Google Docs.</span><span class="tl-m"><span>For students and researchers</span><span>Free to try. £9 for a dissertation.</span></span></span><span class="tl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a>
-      <a class="tile t-c" role="listitem" href="/landlords/" style="--c:#5FD3A2"><img class="tl-i" src="/assets/home/tiles/landlords.webp" width="700" height="280" alt="" loading="lazy"><span class="tl-t"><span class="tl-n"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></i>Landlord tools</span><span class="tl-d">A written statement builder, a safety-check date tracker and every key date, from the Renters' Rights Act on.</span><span class="tl-m"><span>For landlords in England</span><span>Free, no sign-up.</span></span></span><span class="tl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a>
-      <a class="tile t-a" role="listitem" href="/tools/" style="--c:#FFD84D"><img class="tl-i" src="/assets/home/tiles/tools.webp" width="560" height="330" alt="" loading="lazy"><span class="tl-t"><span class="tl-n"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Seller tools</span><span class="tl-d">A price and profit calculator for Vinted, eBay, Depop and Etsy, plus a tracker for purchases and expenses.</span><span class="tl-m"><span>For online resellers</span><span>Free tools. Tracker £12.</span></span></span><span class="tl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a>
-      <a class="tile t-b t-off" role="listitem" href="/privacy-sweep/" style="--c:#FFE600"><span class="tl-t"><span class="tl-n"><i><img src="/privacy-sweep/logo.svg" alt=""></i>Privasweep</span><span class="tl-d">Finds where your home address and personal details appear online, and helps you get them taken down.</span><span class="tl-m"><span>For anyone online</span><span>Paused for a short while. Back soon.</span></span></span><span class="tl-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a>
+    <h2 class="deck-title">Everything we make</h2>
+    <div class="wins" role="list">
+      <a class="win-t w6" role="listitem" href="/grandope/" style="--c:#FF3B4E" aria-label="Grandope: Your business, ready to open"><span class="wb"><i><img src="/grandope/mark.png?v=8" alt=""></i><b>Grandope</b><em>Your business, ready to open</em></span><span class="wv"><img src="/assets/home/tiles/grandope.webp?v=2" width="1040" height="650" alt="" loading="lazy"></span></a>
+      <a class="win-t w6" role="listitem" href="/doorman/" style="--c:#9B6BFF" aria-label="Doorman: Scam checker"><span class="wb"><i><img src="/doorman/mark.png?v=2" alt=""></i><b>Doorman</b><em>Scam checker</em></span><span class="wv"><img src="/assets/home/tiles/doorman.webp?v=2" width="1040" height="650" alt="" loading="lazy"></span></a>
+      <a class="win-t w4" role="listitem" href="/remark/" style="--c:#FF6A1F" aria-label="Remark: Marking in Google Docs"><span class="wb"><i><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></i><b>Remark</b><em>Marking in Google Docs</em></span><span class="wv"><img src="/assets/home/tiles/remark.webp?v=2" width="1040" height="650" alt="" loading="lazy"></span></a>
+      <a class="win-t w4" role="listitem" href="/themely/" style="--c:#2BD4A0" aria-label="Themely: Interviews into themes"><span class="wb"><i><img src="/themely/mark.svg" alt=""></i><b>Themely</b><em>Interviews into themes</em></span><span class="wv"><img src="/assets/home/tiles/themely.webp?v=2" width="1040" height="650" alt="" loading="lazy"></span></a>
+      <a class="win-t w4" role="listitem" href="/landlords/" style="--c:#5FD3A2" aria-label="Landlord tools: For landlords in England"><span class="wb"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></i><b>Landlord tools</b><em>For landlords in England</em></span><span class="wv"><img src="/assets/home/tiles/landlords.webp?v=2" width="1040" height="650" alt="" loading="lazy"></span></a>
+      <a class="win-t w6" role="listitem" href="/tools/" style="--c:#FFD84D" aria-label="Seller tools: For online resellers"><span class="wb"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Seller tools</b><em>For online resellers</em></span><span class="wv"><img src="/assets/home/tiles/tools.webp?v=2" width="1040" height="650" alt="" loading="lazy"></span></a>
+      <a class="win-t w6 off" role="listitem" href="/privacy-sweep/" style="--c:#FFE600" aria-label="Privasweep: Paused for a short while"><span class="wb"><i><img src="/privacy-sweep/logo.svg" alt=""></i><b>Privasweep</b><em>Paused for a short while</em></span><span class="wv"><img src="/assets/home/tiles/privasweep.webp?v=2" width="1040" height="650" alt="" loading="lazy"></span></a>
     </div>
   </div>
 </section>
@@ -306,69 +303,14 @@
   reset.addEventListener('click',function(){paper.innerHTML=orig;used=[];bs.forEach(function(b){b.disabled=false});reset.hidden=true;st.textContent=first});
 })();
 (function(){var f=document.getElementById('doorman');if(!('IntersectionObserver'in window)){f.classList.add('seen');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('seen');o.disconnect()}},{threshold:.35});o.observe(f)})();
-(function(){
-  var deck=document.getElementById('deck');if(!deck)return;
-  var cards=[].slice.call(deck.querySelectorAll('.card')),N=cards.length,active=-1,lastType='mouse',pd=null;
-  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var small=window.matchMedia('(max-width:720px)');
-  var fine=window.matchMedia('(hover:hover) and (pointer:fine)');
-  var info=document.getElementById('info-in');
-  cards.forEach(function(c){c.style.setProperty('--bgc',c.dataset.bg)});
-  var home=N-1;
-  function layout(){var sm=small.matches,m=(N-1)/2;cards.forEach(function(c,i){var a,y=0,k=1,z=i+1,o=1;
-    if(sm){var act=active<0?home:active,d=((i-act)%N+N)%N;if(d>3)d-=N;a=d*11;z=20-Math.abs(d)*2+(d<0?1:0);o=Math.abs(d)>2?0:1;k=d?.94:1}
-    else{a=(i-m)*9.4;if(active>=0){if(i===active){y=26;k=1.09;z=40;a*=.8}else a+=(i<active?-1:1)*3.2/Math.abs(i-active)}}
-    var st=c.style;st.setProperty('--a',a.toFixed(2)+'deg');st.setProperty('--y',y+'px');st.setProperty('--s',k);st.setProperty('--z',z);st.setProperty('--o',o);c.classList.toggle('on',sm?i===(active<0?home:active):i===active)})}
-  function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
-  var shown=-1;
-  function fill(i){var c=cards[i],d=c.dataset;
-    info.innerHTML='<div class="ii"><span class="il">'+c.querySelector('.pip').innerHTML+'</span><b>'+esc(d.name)+'</b></div><p class="iw">'+esc(d.what)+'</p><div class="im"><span>'+esc(d.cost)+'</span><a class="ibtn" href="'+c.getAttribute('href')+'">Open '+esc(d.name)+'</a></div>';
-    info.querySelector('.ibtn').addEventListener('click',function(e){e.preventDefault();expand(cards[i])})}
-  function show(i){active=i;layout();cards.forEach(function(c,j){if(j!==i){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
-    if(i>=0&&small.matches&&!still){var sc=cards[i];sc.classList.remove('sheen');void sc.offsetWidth;sc.classList.add('sheen')}
-    if(i===shown||i<0)return;shown=i;
-    if(still){fill(i);return}info.classList.add('swap');setTimeout(function(){fill(i);info.classList.remove('swap')},140)}
-  function expand(c){var href=c.getAttribute('href');if(still){location.href=href;return}
-    if(c.classList.contains('lift'))return;c.classList.add('lift');deck.classList.add('lifting');setTimeout(function(){open(c,href)},330)}
-  function open(c,href){
-    var r=c.querySelector('.face').getBoundingClientRect(),ex=document.createElement('div');ex.className='expander';
-    ex.style.left=r.left+'px';ex.style.top=r.top+'px';ex.style.width=r.width+'px';ex.style.height=r.height+'px';
-    ex.innerHTML='<span class="xl">'+c.querySelector('.pip').innerHTML+'</span>';document.body.appendChild(ex);
-    ex.getBoundingClientRect();ex.classList.add('go');try{sessionStorage.setItem('sl-wipe','1')}catch(e){}setTimeout(function(){location.href=href},500)}
-  window.addEventListener('pageshow',function(){[].slice.call(document.querySelectorAll('.expander')).forEach(function(x){x.remove()});deck.classList.remove('lifting');cards.forEach(function(c){c.classList.remove('lift')})});
-  cards.forEach(function(c,i){
-    c.addEventListener('pointerdown',function(e){lastType=e.pointerType;pd={i:i,was:active===i,t:Date.now()}});
-    c.addEventListener('mouseenter',function(){if(fine.matches&&!small.matches)show(i)});
-    c.addEventListener('mousemove',function(e){if(!fine.matches||still)return;var r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)),t=c.style;t.setProperty('--ry',((x-.5)*16).toFixed(1)+'deg');t.setProperty('--rx',((.5-y)*12).toFixed(1)+'deg');t.setProperty('--lx',(x*100).toFixed(0)+'%');t.setProperty('--ly',(y*100).toFixed(0)+'%')});
-    c.addEventListener('mouseleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
-    c.addEventListener('focus',function(){show(i)});
-    c.addEventListener('dragstart',function(e){e.preventDefault()});
-    c.addEventListener('click',function(e){e.preventDefault();if(swiped){swiped=false;return}
-      if(small.matches){if(i===active)expand(c);else show(i);return}
-      var p=(pd&&pd.i===i&&Date.now()-pd.t<1500)?pd:null;pd=null;
-      if(!p||(fine.matches&&lastType==='mouse')){expand(c);return}
-      if(p.was)expand(c);else show(i)});
-  });
-  deck.addEventListener('mouseleave',function(){if(fine.matches&&!small.matches){active=-1;layout()}});
-  // phones: swipe the hand of cards
-  var sx=null,sy=0,swiped=false;
-  deck.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false},{passive:true});
-  deck.addEventListener('touchend',function(e){if(sx===null||!small.matches)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.2){swiped=true;setTimeout(function(){swiped=false},400);show((active+(dx<0?1:-1)+N)%N)}},{passive:true});
-  small.addEventListener&&small.addEventListener('change',layout);
-  layout();
-  function start(){if(small.matches&&active<0)show(home)}
-  small.addEventListener&&small.addEventListener('change',function(){if(!small.matches){active=-1;layout()}else start()});start();
-  function deal(){deck.classList.add('dealing');deck.classList.remove('pre');setTimeout(function(){deck.classList.remove('dealing')},1700)}
-  if(!still&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();deal()}},{threshold:.25});io.observe(deck)}
-  else deck.classList.remove('pre');
-  // phones that report their tilt without asking: the front card leans and the light moves as the phone does
-  if(!still&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function'){var b0=null,g0=null,tq=0;
-    window.addEventListener('deviceorientation',function(e){if(e.beta==null||e.gamma==null||!small.matches)return;if(b0===null){b0=e.beta;g0=e.gamma}if(tq)return;
-      tq=requestAnimationFrame(function(){tq=0;var c=cards[active<0?home:active];if(!c||c.classList.contains('lift'))return;
-        var dx=Math.max(-1,Math.min(1,(e.gamma-g0)/20)),dy=Math.max(-1,Math.min(1,(e.beta-b0)/20));b0+=(e.beta-b0)*.03;g0+=(e.gamma-g0)*.03;
-        var t=c.style;t.setProperty('--ry',(dx*13).toFixed(1)+'deg');t.setProperty('--rx',(-dy*10).toFixed(1)+'deg');t.setProperty('--lx',(50+dx*48).toFixed(0)+'%');t.setProperty('--ly',(40+dy*40).toFixed(0)+'%')})})}
-  var hx=document.querySelector('.hx'),bg=document.querySelector('.hx-bg');
-  if(hx&&bg&&fine.matches&&!still){var tk=0;hx.addEventListener('mousemove',function(e){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var r=hx.getBoundingClientRect();bg.style.setProperty('--mx',(e.clientX-r.left)+'px');bg.style.setProperty('--my',(e.clientY-r.top)+'px')})})}
+(function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(document.querySelectorAll('.win-t'),function(a){a.addEventListener('click',function(e){
+    if(still||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
+    var v=a.querySelector('.wv'),r=v.getBoundingClientRect(),x=document.createElement('div');x.className='win-x';
+    x.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;background-image:url('+v.querySelector('img').currentSrc+')';
+    document.body.appendChild(x);void x.offsetWidth;x.classList.add('go');try{sessionStorage.setItem('sl-wipe','1')}catch(_){}
+    setTimeout(function(){location.href=a.href},560)})});
+  addEventListener('pageshow',function(e){if(e.persisted){var x=document.querySelector('.win-x');if(x)x.remove()}});
 })();
 </script>
 <!-- Cloudflare Web Analytics (cookie-free) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8f72d9749e9f4d19a9bc2ef5aa6f097c"}'></script>
