@@ -326,7 +326,7 @@
 <script>
 (function(){var $=function(i){return document.getElementById(i)},v=$('ff-v'),p=$('ff-p'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function lab(){p.textContent=v.paused?'Play film':'Pause film'}
-v.muted=true;v.src='/assets/home/front'+(innerWidth<821?'-m':'')+'.mp4?v=4';v.addEventListener('play',lab);v.addEventListener('pause',lab);p.addEventListener('click',function(){v.paused?v.play():v.pause()});lab();
+v.muted=true;v.src='/assets/home/front'+(innerWidth<821?'-m':'')+'.mp4?v=5';v.addEventListener('play',lab);v.addEventListener('pause',lab);p.addEventListener('click',function(){v.paused?v.play():v.pause()});lab();
 function go(){var q=v.play();if(q)q.catch(lab)}
 if(!still){if(window.SL&&SL.introDone)SL.introDone.then(go);else go()}
 if('IntersectionObserver'in window&&!still){var mine=false;new IntersectionObserver(function(e){if(!e[0].isIntersecting&&!v.paused){mine=true;v.pause()}else if(e[0].isIntersecting&&mine){mine=false;go()}}).observe(v)}
