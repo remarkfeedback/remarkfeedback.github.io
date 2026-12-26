@@ -2,7 +2,7 @@
    - [data-in]        adds .is-in when the element scrolls into view (highlighter, pen strokes, notes, rises)
    - [data-scene]     pinned scroll scenes: sets --p (0..1) and calls SL.on(el, fn(p)) handlers
    - [data-count]     counts a number up when it comes into view
-   - links            same-site links melt through the logo's deep blue into the next page
+   - links            same-site links fade softly into the next page
 */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,7 +72,7 @@
     if (document.fonts) document.fonts.ready.then(() => { measure(document); update(); });
   });
 
-  // ---------- page transition: the page melts into the logo's deep blue and the next one comes up out of it; the bar stays put ----------
+  // ---------- page transition: the page fades to black and the next one comes up out of it; the bar stays put ----------
   const wipe = document.createElement('div');
   wipe.className = 'sl-wipe'; wipe.setAttribute('aria-hidden', 'true');
   const arriving = !reduce && sessionStorage.getItem('sl-wipe') === '1';
@@ -89,7 +89,7 @@
   if (!reduce && !arriving && !seen && /^\/(remark\/|themely\/|tools\/|grandope\/|doorman\/)?(index\.html)?$/.test(location.pathname)) {
     const intro = document.createElement('div'), ring = document.createElement('div');
     intro.className = 'sl-intro'; intro.setAttribute('aria-hidden', 'true'); ring.className = 'sl-ring'; ring.setAttribute('aria-hidden', 'true');
-    intro.innerHTML = '<div class="ms"><img src="/assets/logo/mouse-base.webp" alt="" width="504" height="753"><img class="bt" src="/assets/logo/mouse-btn.webp" alt="" width="504" height="753"></div><b>Survive Labs</b>';
+    intro.innerHTML = '<div class="ms"><img src="/assets/logo/mouse-base.webp?v=2" alt="" width="535" height="775"><img class="bt" src="/assets/logo/mouse-btn.webp?v=2" alt="" width="535" height="775"></div><b>Survive Labs</b>';
     document.documentElement.append(intro, ring);
     let done; SL.introDone = new Promise(r => done = r);
     const ms = intro.firstElementChild, pics = [...ms.children]; let ended = false, t;

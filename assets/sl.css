@@ -50,8 +50,8 @@ a{color:inherit}
 .lines .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.05s var(--ease) var(--d,0s)}
 .lines.is-in .ln>span{transform:none}
 
-/* ---------- page transition: melts through the logo's deep blue, under the bar ---------- */
-.sl-wipe{position:fixed;inset:0;z-index:79;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(120% 90% at 50% 112%,#0036C4 0%,#001E80 26%,#040C2E 60%,#080A14 100%)}
+/* ---------- page transition: a soft fade through black, under the bar ---------- */
+.sl-wipe{position:fixed;inset:0;z-index:79;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(120% 90% at 50% 112%,#34363D 0%,#1D1E23 28%,#0E0F12 62%,#08090B 100%)}
 .sl-wipe.in{visibility:visible;opacity:1;transition:opacity .34s cubic-bezier(.4,0,.4,1)}
 .sl-wipe.cover{visibility:visible;opacity:1}
 .sl-wipe.out{opacity:0;visibility:hidden;transition:opacity .75s cubic-bezier(.35,0,.25,1) .04s,visibility 0s .8s}
@@ -79,9 +79,10 @@ a{color:inherit}
 
 /* ---------- opening moment: the logo's left button clicks and the page opens out from it ---------- */
 @property --slr{syntax:"<length>";inherits:false;initial-value:0px}
-.sl-intro{position:fixed;inset:0;z-index:998;background:radial-gradient(900px 700px at 50% 42%,#0C1B45 0%,#0A0E1A 58%,#07090F 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;cursor:pointer}
-.sl-intro .ms{position:relative;height:min(250px,34vh);aspect-ratio:504/753;opacity:0;transform:translateY(26px) scale(.94)}
+.sl-intro{position:fixed;inset:0;z-index:998;background:radial-gradient(760px 620px at 50% 42%,#2B2D33 0%,#121317 56%,#08090B 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;cursor:pointer}
+.sl-intro .ms{position:relative;height:min(250px,34vh);aspect-ratio:535/775;opacity:0;transform:translateY(26px) scale(.94)}
 .sl-intro .ms img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sl-intro .ms{filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
 .sl-intro .bt{transform-origin:29% 23%}
 .sl-intro b{display:block;font-size:0;width:min(250px,60vw);aspect-ratio:937/138;background:url(/assets/logo/word-white.webp) center/contain no-repeat;opacity:0}
 .sl-intro.on .ms{opacity:1;transform:none;transition:opacity .4s,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -90,7 +91,7 @@ a{color:inherit}
 .sl-intro.press .ms{transform:rotate(-1deg) scale(.985);transition:transform .1s}
 .sl-intro.open .bt{transform:none;filter:none;transition:transform .16s,filter .16s}
 .sl-intro.open{--slr:150vmax;pointer-events:none;transition:--slr .95s cubic-bezier(.6,0,.3,1);-webkit-mask:radial-gradient(circle at var(--x) var(--y),#0000 var(--slr),#000 calc(var(--slr) + 1px));mask:radial-gradient(circle at var(--x) var(--y),#0000 var(--slr),#000 calc(var(--slr) + 1px))}
-.sl-ring{position:fixed;z-index:998;width:36vmax;height:36vmax;margin:-18vmax 0 0 -18vmax;border-radius:50%;pointer-events:none;transform:scale(0);background:radial-gradient(closest-side,#0000 83%,#fff 83.4% 85.4%,#2F7BFF 85.8%,#0046FF 91%,#00126B 99%,#0000 99.6%)}
+.sl-ring{position:fixed;z-index:998;width:36vmax;height:36vmax;margin:-18vmax 0 0 -18vmax;border-radius:50%;pointer-events:none;transform:scale(0);background:radial-gradient(closest-side,#0000 83%,#fff 83.4% 85.4%,#E9E9EE 85.8%,#C9C9D3 92%,#1B1C20 92.6%,#0B0C0F 99%,#0000 99.6%)}
 .sl-ring.open{transform:scale(10);transition:transform .95s cubic-bezier(.6,0,.3,1)}
 @media (prefers-reduced-motion:reduce){.sl-intro,.sl-ring{display:none}}
 html,body{overflow-x:clip}
