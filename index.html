@@ -45,9 +45,7 @@
 .hx{background:#08090B;color:#fff;position:relative;overflow:hidden;padding:74px 0 56px;isolation:isolate}
 .hx-bg{position:absolute;inset:0;z-index:-1;background:
   radial-gradient(520px 420px at var(--mx,50%) var(--my,30%),rgba(255,255,255,.07),transparent 70%),
-  radial-gradient(900px 520px at 50% 82%,rgba(255,255,255,.085),transparent 70%),
-  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/64px 64px,
-  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/64px 64px;
+  radial-gradient(900px 520px at 50% 82%,rgba(255,255,255,.085),transparent 70%);
   -webkit-mask-image:linear-gradient(transparent,#000 45%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 45%,#000 70%,transparent)}
 .hx-copy{text-align:center}
 .hx h1{font-size:clamp(42px,6vw,84px);line-height:.98;letter-spacing:-.048em;font-weight:800;margin:0 auto;max-width:12.5em;color:#fff;text-wrap:balance}
@@ -61,7 +59,15 @@
 .card .flip{position:absolute;inset:0;display:block;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 .card .face{position:absolute;inset:0;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5)) drop-shadow(-10px 18px 22px rgba(0,0,0,.55))}
 .card .ci{display:block;width:100%;height:100%;pointer-events:none}
-.card .face::after{content:"";position:absolute;inset:0;-webkit-mask:var(--img) 0 0/100% 100%;mask:var(--img) 0 0/100% 100%;background:radial-gradient(circle at var(--lx,30%) var(--ly,10%),rgba(255,255,255,.34),rgba(255,255,255,0) 46%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card .face::after{content:"";position:absolute;inset:0;-webkit-mask:var(--img) 0 0/100% 100%;mask:var(--img) 0 0/100% 100%;background:linear-gradient(104deg,rgba(255,255,255,0) calc(var(--lx,30%) - 30%),rgba(255,255,255,.3) calc(var(--lx,30%) - 5%),rgba(255,255,255,.07) calc(var(--lx,30%) + 5%),rgba(255,255,255,0) calc(var(--lx,30%) + 26%)),radial-gradient(circle at var(--lx,30%) var(--ly,10%),rgba(255,255,255,.2),rgba(255,255,255,0) 46%);opacity:0;transition:opacity .3s;pointer-events:none}
+@property --lx{syntax:"<percentage>";inherits:true;initial-value:30%}
+.card.sheen .face::after{opacity:1;animation:sheen 1.25s cubic-bezier(.3,0,.3,1)}
+@keyframes sheen{from{--lx:-40%}to{--lx:140%}}
+.card.lift{--a:0deg!important;--y:8px!important;--s:1.13!important;--z:60!important;transition-duration:.36s}
+@media (max-width:720px){.card.lift{--y:0px!important;--s:1.05!important}}
+.card.lift .flip{transform:none}
+.card.lift .face{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) drop-shadow(-26px 54px 46px rgba(0,0,0,.75))}
+.deck.lifting .card:not(.lift){opacity:.22!important}
 .card.on .face::after{opacity:1}
 .card .back,.card .pip,.card .art{display:none}
 .card .nm,.card .au{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -108,6 +114,57 @@
 .b-pri:focus-visible,.b-sec:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .fx-note{margin:18px 0 0;font-size:15px;line-height:1.45;color:#A4A8B3}
 @media (max-width:900px),(max-aspect-ratio:1/1){.fx{min-height:0;display:block}.fx-s{display:none}.fx-sm{display:block;position:relative;height:auto;aspect-ratio:4/3}.fx::after{background:linear-gradient(#08090B,#08090B00 60px),linear-gradient(#08090B00 calc(75vw - 90px),#08090B 75vw)}.fx-in{padding:10px clamp(20px,4vw,56px) 80px}.fx-copy{max-width:560px}}
+
+/* a working Doorman check, in the page */
+.dc{margin:0;max-width:540px}
+.dc textarea{display:block;width:100%;min-height:108px;resize:vertical;background:rgba(8,9,11,.74);border:1.5px solid rgba(255,255,255,.32);border-radius:10px;color:#fff;font:400 17px/1.45 Archivo,system-ui,sans-serif;padding:14px 16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dc textarea::placeholder{color:#8E929C}
+.dc textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.16)}
+.dc-row{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.dc-row .b-pri{border:0;cursor:pointer;font-family:inherit}
+.dc-eg{background:none;border:0;padding:10px 0;color:#D2D5DC;font:500 16px Archivo,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.dc-eg:hover{color:#fff}
+.dc-eg:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#dc-out{max-width:540px}
+.dc-wait{margin:16px 0 0;font-size:16px;color:#D2D5DC}
+.dc-msg{margin:14px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:170px;overflow:auto;background:#1B1D23;border-radius:16px 16px 16px 4px;padding:13px 16px;font-size:16px;line-height:1.5;color:#E6E8EC}
+.dc-msg mark{background:none;color:#fff;padding:1px 7px;margin:0 -3px;border-radius:48% 52% 46% 54%/62% 48% 52% 38%;box-shadow:0 0 0 2.5px #E0201B;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:dcring .5s .25s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes dcring{from{box-shadow:0 0 0 0 rgba(224,32,27,0)}}
+.dc-res{margin-top:14px;background:rgba(8,9,11,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:10px;padding:18px 20px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.dc.done textarea,.dc.done .dc-eg{display:none}.dc.done .dc-row{margin-top:0}
+.dc-h{display:flex;gap:12px;align-items:flex-start;font-size:21px;font-weight:650;line-height:1.25;color:#fff;margin:0 0 6px;letter-spacing:-.02em}
+.dc-h i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;background:#E0201B}.dc-res.medium .dc-h i{background:#F0B45A}.dc-res.none .dc-h i{background:#8E929C}
+.dc-t{margin:0 0 14px 24px;font-size:16px;line-height:1.45;color:#C3C7D0}
+.dc-s{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.22)}.dc-s li:last-child{border-bottom:0}
+.dc-s li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);animation:dcin .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--k)*.16s + .2s)}
+.dc-s b{display:block;font-size:16.5px;font-weight:650;line-height:1.35;color:#fff;overflow-wrap:anywhere}.dc-s span{display:block;font-size:15px;line-height:1.45;color:#B4B8C2;margin-top:2px}
+@keyframes dcin{from{opacity:0;transform:translateY(8px)}}
+.dc-more{display:inline-block;margin-top:14px;color:#fff;font-weight:650;font-size:16px;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.dc-s li,.dc-msg mark{animation:none}}
+/* Remark: click a comment and it lands in the essay */
+.rx{background:#08090B;color:#fff;padding:110px 0 70px;position:relative}
+.rx-in{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.rx h2{font-size:clamp(33px,3.9vw,54px);font-weight:600;font-stretch:116%;letter-spacing:-.04em;line-height:1.04;color:#fff;margin:0 0 20px;text-wrap:balance}
+.rx-app{display:grid;grid-template-columns:minmax(0,1fr) 250px;border-radius:12px;overflow:hidden;background:#fff;color:#1F2330;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 110px -40px #000}
+.rx-paper{padding:34px 40px 30px;font:400 18px/1.85 Newsreader,Georgia,serif;min-height:400px}
+.rx-paper .rx-t{font:500 22px/1.3 Newsreader,Georgia,serif;margin:0 0 2px}
+.rx-paper .rx-m{font:500 12.5px Archivo,system-ui,sans-serif;color:#6D7385;margin:0 0 14px}
+.rx-paper p{margin:0 0 10px}
+.rx-paper [data-s]{border-radius:3px;transition:background .45s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rx-paper [data-s].on{background:#FFD6BD}
+.rx-ins{font:600 14px/1.5 Archivo,system-ui,sans-serif;background:#FFD6BD;color:#8a3a0c;border-radius:3px;padding:1px 6px;animation:rxin .6s ease-out}
+@keyframes rxin{from{opacity:0;background:#FF6A1F;color:#fff}}
+.rx-sum{margin-top:16px;border:1px solid #E1E3EA;border-radius:8px;overflow:hidden;font:500 13.5px/1.45 Archivo,system-ui,sans-serif;animation:dcin .5s cubic-bezier(.2,.8,.2,1)}
+.rx-sum div{display:grid;grid-template-columns:76px 1fr;border-top:1px solid #EEF0F4}.rx-sum div:first-child{border:0}
+.rx-sum b{background:#FFF1E8;color:#8a3a0c;padding:8px 12px;font-weight:650}.rx-sum span{padding:8px 12px}
+.rx-rail{background:#1B1D22;color:#ECECEF;padding:20px 14px;display:flex;flex-direction:column;gap:8px;font:500 14px/1.35 Archivo,system-ui,sans-serif}
+.rx-top{display:flex;align-items:center;gap:8px;font-weight:650;font-size:15px;margin:0 0 6px}.rx-top i{width:10px;height:10px;border-radius:50%;background:#FF6A1F}
+.rx-rail button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #3A3D46;border-radius:8px;padding:10px 11px;transition:border-color .2s,background .2s,opacity .3s}
+.rx-rail button:hover,.rx-rail button:focus-visible{border-color:#FF6A1F;background:rgba(255,106,31,.12)}
+.rx-rail button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rx-rail button[disabled]{opacity:.38;cursor:default;border-color:#3A3D46;background:none}
+.rx-rail button small{display:block;color:#8E929C;font-size:12px;margin-top:2px}
+.rx-rail .rx-reset{margin-top:auto;text-align:center;color:#B9BCC4}
+@media (max-width:900px){.rx{padding:80px 0 90px}.rx-in{grid-template-columns:minmax(0,1fr)}.rx-copy{order:-1}.rx-app{grid-template-columns:minmax(0,1fr)}.rx-paper{padding:24px 22px;min-height:0;font-size:17px}.rx-rail .rx-reset{margin-top:6px}.rx-rail{order:-1;padding:16px 14px}}
 
 .px{background:#08090B;padding:100px 0 110px}
 .px h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.04em;font-weight:800;color:#fff;margin:0 0 44px}
@@ -223,9 +280,40 @@
       <p class="fx-brand"><img src="/doorman/mark.png" alt="" width="38" height="38">Doorman</p>
       <h2>Would you have spotted them?</h2>
       <p class="fx-lede">Paste in a text, email or advert you&rsquo;re not sure about. Doorman points out the tricks in it and tells you what to do next. It works on your own device, so nothing you paste is sent to us.</p>
-      <div class="fx-ctas"><a class="b-pri" href="https://doorman.org.uk/check">Check a message</a><a class="b-sec" href="https://doorman.org.uk/guides/">Read the scam guides</a></div>
+      <form class="dc" id="dc" action="https://doorman.org.uk/check">
+        <label class="sr" for="dc-t">Paste a message or link to check</label>
+        <textarea id="dc-t" placeholder="Paste a text, email or link here" spellcheck="false"></textarea>
+        <div class="dc-row"><button class="b-pri" type="submit" id="dc-go">Check it</button><button class="dc-eg" type="button" data-sample="Royal Mail: we tried to deliver your parcel but no one was in. Pay the £1.45 fee within 24 hours to arrange redelivery: https://royalmail-redelivery.top/pay">Try a fake delivery text</button></div>
+      </form>
+      <div id="dc-out" aria-live="polite"></div>
       <p class="fx-note">Free, with no account. Pro is £24.99 a year if you want it checking pages as you browse. The letters and flyers here are made up.</p>
   </div></div>
+</section>
+
+<section class="rx" id="remark" data-dark>
+  <div class="rx-in">
+    <div class="rx-app" id="rx">
+      <div class="rx-paper">
+        <p class="rx-t">How does Shakespeare present ambition in Macbeth?</p>
+        <p class="rx-m">Jordan Smith, Year 10 (a made-up student)</p>
+        <p><span data-s="0">Shakespeare presents ambition as dangerous from the start.</span> <span data-s="1">When Macbeth hears the witches, he immediately thinks about murder.</span> <span data-s="2">By the end, his ambition has left him with nothing.</span></p>
+      </div>
+      <div class="rx-rail">
+        <p class="rx-top"><i></i>Remark</p>
+        <button type="button" data-t="0" data-k="WWW" data-short="You open with a clear point." data-c="a clear opening point.">WWW: clear opening point<small>English</small></button>
+        <button type="button" data-t="1" data-k="EBI" data-short="Add a short quotation as evidence." data-c="add a short quotation to prove this.">EBI: add a quotation as evidence<small>English</small></button>
+        <button type="button" data-t="2" data-k="WWW" data-short="You link your ideas to the ending." data-c="good link to the end of the play.">WWW: good link to the ending<small>English</small></button>
+        <button type="button" class="rx-reset" hidden>Start again</button>
+      </div>
+    </div>
+    <div class="rx-copy">
+      <p class="fx-brand"><svg viewBox="0 0 18 18" width="38" height="38" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg>Remark</p>
+      <h2>Mark an essay in three clicks.</h2>
+      <p class="fx-lede">Remark is a comment bank that sits inside Google Docs. Click a comment and it drops into the student&rsquo;s work, highlighted and addressed to them by name. Try it on this essay.</p>
+      <div class="fx-ctas"><a class="b-pri" href="/remark/">See Remark</a></div>
+      <p class="fx-note" id="rx-st" aria-live="polite">Click a comment to add it. Free to use. Pro is £19 for 12 months.</p>
+    </div>
+  </div>
 </section>
 
 <section class="px" data-dark>
@@ -265,6 +353,39 @@
   </div>
 </footer>
 <script>
+// Doorman on this page: the same checks as doorman.org.uk, loaded when the section comes into view. They run on this device.
+(function(){var f=document.getElementById('dc');if(!f)return;var t=document.getElementById('dc-t'),out=document.getElementById('dc-out'),go=document.getElementById('dc-go'),L=null,sec=document.getElementById('doorman');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+  function load(){return L||(L=new Promise(function(ok,no){var u=['model-data.js?v=2','model.js?v=1','engine.js?v=20'],i=0;(function nx(){if(i===u.length)return window.SecondLook?ok(window.SecondLook):no();
+    var s=document.createElement('script');s.src='https://doorman.org.uk/js/'+u[i++];s.onload=nx;s.onerror=no;document.head.appendChild(s)})()}).catch(function(e){L=null;throw e}))}
+  function full(text){return 'https://doorman.org.uk/check#'+encodeURIComponent(text)}
+  function show(S,text){var just=!/\s/.test(text)&&(/[a-z0-9-]+\.[a-z]{2,}/i.test(text)||/^(https?:\/\/|www\.)/i.test(text)),signs,ring=[];
+    if(just){var r=S.checkLink(text);if(!r.ok){out.innerHTML='<p class="dc-wait">That doesn&rsquo;t look like a web address. Check you copied the whole link, starting from https://.</p>';return}signs=r.signs;if(signs.length)ring=[text]}
+    else{var m=S.checkMessage(text),raw=S.findLinks(text)||[];signs=m.signs;(m.links||[]).forEach(function(l,i){if(l&&l.signs&&l.signs.some(function(x){return x.level==='high'||x.level==='medium'})&&raw[i])ring.push(raw[i])})}
+    var sm=S.summarise(signs),h=esc(text);ring.forEach(function(x){var e=esc(x);h=h.split(e).join('<mark>'+e+'</mark>')});
+    var top=signs.slice(0,3).map(function(x,k){return '<li style="--k:'+k+'"><b>'+esc(x.title)+'</b><span>'+esc(x.why)+'</span></li>'}).join('');
+    f.classList.add('done');go.textContent='Check another';
+    out.innerHTML='<div class="dc-msg">'+h+'</div><div class="dc-res '+sm.band+'"><p class="dc-h"><i></i>'+esc(sm.headline)+'</p><p class="dc-t">'+esc(sm.text)+'</p>'+(top?'<ul class="dc-s">'+top+'</ul>':'')+
+      '<a class="dc-more" href="'+full(text)+'">'+(signs.length>3?'See the rest, and what to do next':'Open the full check in Doorman')+'</a></div>'}
+  function run(){var text=t.value.trim();if(!text){out.innerHTML='<p class="dc-wait">Paste a message or link first.</p>';t.focus();return}
+    out.innerHTML='<p class="dc-wait">Checking on this device&hellip;</p>';load().then(function(S){show(S,text)},function(){location.href=full(text)})}
+  f.addEventListener('submit',function(e){e.preventDefault();if(f.classList.contains('done')){f.classList.remove('done');go.textContent='Check it';out.innerHTML='';t.value='';t.focus();return}run()});
+  t.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))run()});
+  t.addEventListener('focus',function(){load().catch(function(){})});
+  f.querySelector('[data-sample]').addEventListener('click',function(){t.value=this.dataset.sample;run()});
+  if('IntersectionObserver'in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();load().catch(function(){})}},{rootMargin:'300px'});o.observe(sec)}
+})();
+// Remark on this page: click a comment and it lands in the essay
+(function(){var a=document.getElementById('rx');if(!a)return;var paper=a.querySelector('.rx-paper'),st=document.getElementById('rx-st'),reset=a.querySelector('.rx-reset'),bs=[].slice.call(a.querySelectorAll('[data-c]')),orig=paper.innerHTML,first=st.textContent,used=[];
+  bs.forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;var s=paper.querySelector('[data-s="'+b.dataset.t+'"]');s.classList.add('on');
+    var i=document.createElement('span');i.className='rx-ins';i.textContent='Jordan, '+b.dataset.c;s.after(' ',i);b.disabled=true;used.push(b);reset.hidden=false;
+    if(used.length<bs.length){st.textContent='Added for Jordan, in the right place. '+(bs.length-used.length)+' to go.';return}
+    var www=used.filter(function(x){return x.dataset.k==='WWW'})[0],ebi=used.filter(function(x){return x.dataset.k==='EBI'})[0],box=document.createElement('div');box.className='rx-sum';
+    box.innerHTML='<div><b>WWW</b><span></span></div><div><b>EBI</b><span></span></div><div><b>Next</b><span>Rewrite one sentence, adding a quotation.</span></div>';
+    var sp=box.querySelectorAll('span');sp[0].textContent=www.dataset.short;sp[1].textContent=ebi.dataset.short;
+    setTimeout(function(){paper.appendChild(box);st.textContent='Marked, with a summary box at the end. It works the same way in Google Docs.'},500)})});
+  reset.addEventListener('click',function(){paper.innerHTML=orig;used=[];bs.forEach(function(b){b.disabled=false});reset.hidden=true;st.textContent=first});
+})();
 (function(){var f=document.getElementById('doorman');if(!('IntersectionObserver'in window)){f.classList.add('seen');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('seen');o.disconnect()}},{threshold:.35});o.observe(f)})();
 (function(){
   var deck=document.getElementById('deck');if(!deck)return;
@@ -284,14 +405,18 @@
   function fill(i){var c=cards[i],d=c.dataset;
     info.innerHTML='<div class="ii"><span class="il">'+c.querySelector('.pip').innerHTML+'</span><b>'+esc(d.name)+'</b></div><p class="iw">'+esc(d.what)+'</p><div class="im"><span>'+esc(d.cost)+'</span><a class="ibtn" href="'+c.getAttribute('href')+'">Open '+esc(d.name)+'</a></div>';
     info.querySelector('.ibtn').addEventListener('click',function(e){e.preventDefault();expand(cards[i])})}
-  function show(i){active=i;layout();if(i===shown||i<0)return;shown=i;
+  function show(i){active=i;layout();cards.forEach(function(c,j){if(j!==i){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+    if(i>=0&&small.matches&&!still){var sc=cards[i];sc.classList.remove('sheen');void sc.offsetWidth;sc.classList.add('sheen')}
+    if(i===shown||i<0)return;shown=i;
     if(still){fill(i);return}info.classList.add('swap');setTimeout(function(){fill(i);info.classList.remove('swap')},140)}
   function expand(c){var href=c.getAttribute('href');if(still){location.href=href;return}
+    if(c.classList.contains('lift'))return;c.classList.add('lift');deck.classList.add('lifting');setTimeout(function(){open(c,href)},330)}
+  function open(c,href){
     var r=c.querySelector('.face').getBoundingClientRect(),ex=document.createElement('div');ex.className='expander';
     ex.style.left=r.left+'px';ex.style.top=r.top+'px';ex.style.width=r.width+'px';ex.style.height=r.height+'px';
     ex.innerHTML='<span class="xl">'+c.querySelector('.pip').innerHTML+'</span>';document.body.appendChild(ex);
     ex.getBoundingClientRect();ex.classList.add('go');try{sessionStorage.setItem('sl-wipe','1')}catch(e){}setTimeout(function(){location.href=href},500)}
-  window.addEventListener('pageshow',function(){[].slice.call(document.querySelectorAll('.expander')).forEach(function(x){x.remove()})});
+  window.addEventListener('pageshow',function(){[].slice.call(document.querySelectorAll('.expander')).forEach(function(x){x.remove()});deck.classList.remove('lifting');cards.forEach(function(c){c.classList.remove('lift')})});
   cards.forEach(function(c,i){
     c.addEventListener('pointerdown',function(e){lastType=e.pointerType;pd={i:i,was:active===i,t:Date.now()}});
     c.addEventListener('mouseenter',function(){if(fine.matches&&!small.matches)show(i)});
@@ -317,6 +442,12 @@
   function deal(){deck.classList.add('dealing');deck.classList.remove('pre');setTimeout(function(){deck.classList.remove('dealing')},1700)}
   if(!still&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();deal()}},{threshold:.25});io.observe(deck)}
   else deck.classList.remove('pre');
+  // phones that report their tilt without asking: the front card leans and the light moves as the phone does
+  if(!still&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function'){var b0=null,g0=null,tq=0;
+    window.addEventListener('deviceorientation',function(e){if(e.beta==null||e.gamma==null||!small.matches)return;if(b0===null){b0=e.beta;g0=e.gamma}if(tq)return;
+      tq=requestAnimationFrame(function(){tq=0;var c=cards[active<0?home:active];if(!c||c.classList.contains('lift'))return;
+        var dx=Math.max(-1,Math.min(1,(e.gamma-g0)/20)),dy=Math.max(-1,Math.min(1,(e.beta-b0)/20));b0+=(e.beta-b0)*.03;g0+=(e.gamma-g0)*.03;
+        var t=c.style;t.setProperty('--ry',(dx*13).toFixed(1)+'deg');t.setProperty('--rx',(-dy*10).toFixed(1)+'deg');t.setProperty('--lx',(50+dx*48).toFixed(0)+'%');t.setProperty('--ly',(40+dy*40).toFixed(0)+'%')})})}
   var hx=document.querySelector('.hx'),bg=document.querySelector('.hx-bg');
   if(hx&&bg&&fine.matches&&!still){var tk=0;hx.addEventListener('mousemove',function(e){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var r=hx.getBoundingClientRect();bg.style.setProperty('--mx',(e.clientX-r.left)+'px');bg.style.setProperty('--my',(e.clientY-r.top)+'px')})})}
 })();
@@ -326,7 +457,7 @@
 <script>
 (function(){var $=function(i){return document.getElementById(i)},v=$('ff-v'),p=$('ff-p'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function lab(){p.textContent=v.paused?'Play film':'Pause film'}
-v.muted=true;v.src='/assets/home/front'+(innerWidth<821?'-m':'')+'.mp4?v=5';v.addEventListener('play',lab);v.addEventListener('pause',lab);p.addEventListener('click',function(){v.paused?v.play():v.pause()});lab();
+v.muted=true;v.src='/assets/home/front'+(innerWidth<821?'-m':'')+'.mp4?v=6';v.addEventListener('play',lab);v.addEventListener('pause',lab);p.addEventListener('click',function(){v.paused?v.play():v.pause()});lab();
 function go(){var q=v.play();if(q)q.catch(lab)}
 if(!still){if(window.SL&&SL.introDone)SL.introDone.then(go);else go()}
 if('IntersectionObserver'in window&&!still){var mine=false;new IntersectionObserver(function(e){if(!e[0].isIntersecting&&!v.paused){mine=true;v.pause()}else if(e[0].isIntersecting&&mine){mine=false;go()}}).observe(v)}
