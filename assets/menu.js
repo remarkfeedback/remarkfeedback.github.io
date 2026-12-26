@@ -12,9 +12,9 @@
 .sl-menu-btn::before{content:"";width:16px;height:9px;border-top:1.5px solid;border-bottom:1.5px solid;transition:height .15s}
 .sl-menu-btn::after{content:"";position:absolute;left:0;top:15px;bottom:15px;width:1px;background:linear-gradient(transparent,var(--ln) 22%,var(--ln) 78%,transparent)}
 .sl-nav.menu-open .sl-menu-btn::before{height:0;border-bottom:0}
-.sl-menu{position:absolute;top:calc(100% + 8px);right:0;width:min(380px,100%);border-radius:26px;display:none}
+.sl-menu{position:absolute;top:100%;right:0;width:min(380px,100%);display:none}
 .sl-menu{--bend:;--bl:22px!important;--br:.42!important;--t1:.4!important;--t2:.5!important}
-.sl-menu-in{max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);overflow:auto;overscroll-behavior:contain;border-radius:inherit;padding-bottom:8px}
+.sl-menu-in{max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow:auto;overscroll-behavior:contain;border-radius:inherit;padding-bottom:8px}
 .sl-menu-h{margin:0;padding:18px 20px 9px;font:500 13px Archivo,system-ui,sans-serif;color:#BCC1CC}
 .sl-menu .mk{width:20px;height:20px;margin:0;flex:none;display:block}
 .sl-menu img.mk{border-radius:4px}
@@ -22,7 +22,7 @@
 .sl-menu a::before{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:rgba(255,255,255,.12)}
 .sl-menu a:hover,.sl-menu a:focus-visible{background:rgba(255,255,255,.06)}
 .sl-nav.menu-open .sl-menu{display:block;transform-origin:85% 0;animation:sl-mn .3s cubic-bezier(.2,.9,.3,1)}
-@keyframes sl-mn{from{transform:translateY(-10px) scale(.96)}}
+@keyframes sl-mn{from{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.sl-nav.menu-open .sl-menu{animation:none}}
 @media (max-width:1100px){.sl-menu-btn{display:flex}}
 @media (max-width:480px){.sl-menu{width:100%}.sl-menu-btn{padding:0 16px;font-size:14px}}`;
@@ -53,7 +53,7 @@
   const rest = a => {
     if (!a || !a.offsetWidth) { lens.style.opacity = 0; return; }
     if (lens.style.opacity !== '1') { lens.style.transition = 'opacity .2s'; }
-    lens.style.width = (a.offsetWidth - 6) + 'px'; lens.style.transform = `translateX(${a.offsetLeft + 3}px)`;
+    lens.style.width = a.offsetWidth + 'px'; lens.style.transform = `translateX(${a.offsetLeft}px)`;
     lens.offsetWidth; lens.style.transition = ''; lens.style.opacity = '1';
   };
   nav.querySelectorAll('a').forEach(a => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') rest(a); }); });
@@ -62,17 +62,16 @@
   let tick = 0;
   const light = () => { tick = 0; bar.style.setProperty('--gx', (24 + 52 * (0.5 - 0.5 * Math.cos(scrollY / 520))).toFixed(1) + '%'); };
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(light); }, { passive: true });
-  // Chrome and Edge can bend what is behind the bar at its edges, like thick glass. Other browsers keep the plain blur.
+  // Chrome and Edge can bend what is behind the bar along its lower edge, like thick glass. Other browsers keep the plain blur.
   const bends = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => b.brand === 'Chromium'));
   const bend = () => {
-    const W = bar.offsetWidth, H = bar.offsetHeight, R = H / 2, B = 17;
+    const W = bar.offsetWidth, H = bar.offsetHeight, B = 20;
     if (!W) return;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d'), im = x.createImageData(W, H), d = im.data;
     for (let j = 0, k = 0; j < H; j++) for (let i = 0; i < W; i++, k += 4) {
-      const px = i + .5, py = j + .5, qx = Math.min(Math.max(px, R), W - R), dx = px - qx, dy = py - R, l = Math.hypot(dx, dy) || 1, e = R - l;
-      const m = e < B ? Math.pow(1 - Math.max(e, 0) / B, 2) : 0;
-      d[k] = 128 - 127 * m * dx / l; d[k + 1] = 128 - 127 * m * dy / l; d[k + 2] = 128; d[k + 3] = 255;
+      const e = H - j - .5, m = e < B ? Math.pow(1 - e / B, 2) : 0;
+      d[k] = 128; d[k + 1] = 128 - 127 * m; d[k + 2] = 128; d[k + 3] = 255;
     }
     x.putImageData(im, 0, 0);
     let s = document.getElementById('sl-bend');
