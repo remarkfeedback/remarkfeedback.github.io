@@ -77,3 +77,4 @@ body{background:#08090B;color:#D5D8DF;--paper:#08090B;--white:#0F1114;--ink:#fff
 .g .g-toc,.g-more a,.g-list a,.g table{border-radius:12px}
 .g-more a:hover,.g-list a:hover{border-color:#fff}
 .g-list a small{font-weight:500}
+.g a{text-decoration-color:#FFE14D;text-decoration-thickness:2.5px}.g a:hover{text-decoration-color:#fff}.g .tip{border-left:3px solid #FFE14D}.g mark{background:#FFE14D}

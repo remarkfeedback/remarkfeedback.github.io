@@ -209,3 +209,19 @@ a.card:hover,a.card:focus-visible{border-color:#fff;box-shadow:none}
 .facts details{background:none;border:0;border-top:1px solid rgba(255,255,255,.2);border-radius:0;padding:16px 0;margin:0}
 .facts summary{font-weight:650}.facts p{color:#B4B8C2}
 @media print{:root{--cream:#fff;--cream2:#bbb;--kit-ink:#000;--red:#B00;--amber:#850;--ok:#060}body.ll,body.ll .panel,body.ll .due li{background:#fff!important;color:#000!important}body.ll .due .m,body.ll .panel .sub{color:#333!important}}
+
+/* the hub's own colours, kept: ledger green header, mint marks, and hazard tape wherever Privasweep appears */
+:root{--haz:#FFD400;--ps:#07090F}
+.ll-crumb,.ll-crumb a{color:var(--mint)}.ll-hero h1 em{color:var(--mint)}
+.card .ic,.tlist .ic{background:var(--kit)}
+.rule .big{color:var(--mint)}
+.tag.new{background:var(--mint);color:#0C2A20}.tag{background:rgba(143,224,187,.16);color:var(--mint)}
+.date.next{border-color:var(--mint)}.date.next .when{color:var(--mint)}
+.acts button,.acts a,.pc button,.remind a{background:var(--mint);border-color:var(--mint);color:#0C2A20}.acts .ghost{background:none;color:var(--mint)}
+.props button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0C2A20}
+.f .tick input,.store input,.clist input{accent-color:var(--mint)}
+.f input:focus,.f select:focus{outline-color:rgba(143,224,187,.35);border-color:var(--mint)}
+.ll-jump a:hover,.ll-jump a:focus-visible,a.card:hover,a.card:focus-visible{border-color:var(--mint)}
+.prod::before,.mini-ps::before{display:block}.prod{padding-top:34px}.mini-ps{padding-top:22px}
+.prod h3 em{color:var(--haz)}.mini-ps a{color:var(--haz)}
+.ll-note a,.facts a{color:var(--mint)}

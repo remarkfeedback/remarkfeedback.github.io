@@ -92,3 +92,32 @@ body.sx.th{--pen:#2BD4A0;--pen-deep:#0B7A59}
 
 .sx .tryapp .who input,.sx .tryapp form input{color-scheme:light;background:#fff;color:#1F2330}
 .sx .tryboard::before{font-size:clamp(20px,5.4vw,30px);font-weight:400}
+
+/* ---------- each product keeps its own world on top of the shared look ---------- */
+/* Themely: a researcher's wall. Dotted paper, bright highlighters, sticky notes, mint */
+body.sx.th{background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.3px);background-size:26px 26px;--sky:#9FD2FF;--mint-soft:#BDF3E0;--rose:#FFC2C2;--butter:#FFF0A6;--lilac:#D6C8FF}
+.sx.th .hero h1 .hl{background-size:0% 88%;background-position:0 62%;padding:0 .06em;margin:0 -.06em;transition:background-size 1s var(--ease) var(--d,0s),color .5s var(--ease) calc(var(--d,0s) + .25s)}
+.sx.th .hero h1 .hl.is-in{background-size:100% 88%;color:#0B0C0F}
+.sx.th .btn:not(.line){background:#2BD4A0;color:#06241B}.sx.th .btn:not(.line)::after{background:#BDF3E0}.sx.th .btn:not(.line):hover{color:#06241B}
+.sx.th .tier.best .btn{background:#0B0C0F;color:#fff}
+.sx.th .tier.best{box-shadow:0 0 0 2px #2BD4A0}
+.sx.th .card{border-top:0;padding-top:0}.sx.th .card .sw i{width:44px;height:14px;border-radius:2px}
+.sx.th .feat .ic{background:var(--mint-soft)!important;color:#06241B!important}
+.sx.th .feat:nth-child(3n+2) .ic{background:var(--sky)!important}.sx.th .feat:nth-child(3n) .ic{background:var(--rose)!important}
+.sx.th .sheets .tag2{background:#BDF3E0;color:#06241B;box-shadow:none}
+.sx.th .end .box{background:#0F1114 radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.3px) 0 0/26px 26px}
+.sx.th .qa summary::after{color:#2BD4A0}
+/* Remark: a teacher's desk at night. Exercise-book rules, the red margin, an orange marking pen */
+body.sx.rm{background-image:linear-gradient(90deg,transparent 74px,rgba(255,106,31,.38) 74px,rgba(255,106,31,.38) 75.5px,transparent 76px),repeating-linear-gradient(180deg,transparent 0,transparent 39px,rgba(255,255,255,.055) 39px,rgba(255,255,255,.055) 40px)}
+@media (max-width:720px){body.sx.rm{background-image:repeating-linear-gradient(180deg,transparent 0,transparent 39px,rgba(255,255,255,.055) 39px,rgba(255,255,255,.055) 40px)}}
+.sx.rm .btn.pen,.sx.rm .get .btn{background:#FF6A1F;color:#1A0A02}.sx.rm .btn.pen::after{background:#FF8A4C}.sx.rm .btn.pen:hover{color:#1A0A02}
+.sx.rm .get .box{box-shadow:inset 0 2px 0 #FF6A1F,inset 0 0 0 1px rgba(255,255,255,.1)}
+.sx.rm .get .testers .btn{background:#FF6A1F;color:#1A0A02}
+.sx.rm .tag{background:#FF6A1F;color:#1A0A02;box-shadow:none}
+.sx.rm .tier.best{box-shadow:0 0 0 2px #FF6A1F}
+/* Seller tools: a seller's notebook. Butter yellow price stickers */
+.sx.tl .top-hero .who{font:400 28px/1.1 var(--hand);color:#FFE14D;margin:0 0 10px}
+.sx.tl .top-hero .tag{background:#FFE14D;color:#0B0C0F;box-shadow:none}
+.sx.tl .btn:not(.line){background:#FFE14D;color:#0B0C0F}.sx.tl .btn:not(.line)::after{background:#FFF0A6}
+.sx.tl .tool .price.free{background:#BDF3E0;color:#06241B}.sx.tl .tool .price.paid{background:#FFE14D;color:#0B0C0F}
+@media (prefers-reduced-motion:reduce){.sx.th .hero h1 .hl{background-size:100% 88%;color:#0B0C0F}}
