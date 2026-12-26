@@ -13,7 +13,7 @@
 .sl-menu-btn::after{content:"";position:absolute;left:0;top:15px;bottom:15px;width:1px;background:linear-gradient(transparent,var(--ln) 22%,var(--ln) 78%,transparent)}
 .sl-nav.menu-open .sl-menu-btn::before{height:0;border-bottom:0}
 .sl-menu{position:absolute;top:calc(100% + 8px);right:0;width:min(380px,100%);border-radius:26px;display:none}
-.sl-menu::before{background:linear-gradient(180deg,rgba(20,22,28,.86),rgba(5,6,9,.89) 24%)!important;-webkit-backdrop-filter:blur(26px) saturate(1.8)!important;backdrop-filter:blur(26px) saturate(1.8)!important}
+.sl-menu{--bend:;--bl:22px!important;--br:.42!important;--t1:.4!important;--t2:.5!important}
 .sl-menu-in{max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);overflow:auto;overscroll-behavior:contain;border-radius:inherit;padding-bottom:8px}
 .sl-menu-h{margin:0;padding:18px 20px 9px;font:500 13px Archivo,system-ui,sans-serif;color:#BCC1CC}
 .sl-menu .mk{width:20px;height:20px;margin:0;flex:none;display:block}
@@ -78,7 +78,7 @@
     let s = document.getElementById('sl-bend');
     if (!s) { s = document.createElement('div'); s.id = 'sl-bend'; s.setAttribute('aria-hidden', 'true'); s.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; document.body.appendChild(s); }
     s.innerHTML = `<svg width="0" height="0"><filter id="sl-glass" x="0" y="0" width="${W}" height="${H}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${W}" height="${H}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="58" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`;
-    bar.style.setProperty('--lgf', 'blur(5px) url(#sl-glass) saturate(1.8)');
+    bar.style.setProperty('--bl', '5px'); bar.style.setProperty('--bend', 'url(#sl-glass)');
   };
   let rt;
   const fit = () => { rest(cur); if (bends) bend(); };
