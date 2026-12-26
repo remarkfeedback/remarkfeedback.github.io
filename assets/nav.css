@@ -1,5 +1,5 @@
 /* Top bar, every page: a straight, full-width strip of black glass, a hairline between each product. */
-@font-face{font-family:Archivo;src:url(/assets/home/martian.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(/assets/home/geist.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 .sl-nav,header.sl-nav{--ln:rgba(255,255,255,.26);position:fixed;top:0;left:0;right:0;z-index:80;height:60px;display:flex;align-items:stretch;justify-content:space-between;padding:0 max(20px,calc((100vw - 1360px)/2 + 56px));background:none;color:#fff;font-family:Archivo,system-ui,sans-serif}
 /* the glass: black tint and blur below, lit rim above. It sits on ::before so the drop-down menu can be glass too */
 .sl-nav{--bl:9px;--br:.56;--t1:.2;--t2:.3}

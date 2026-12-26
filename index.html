@@ -22,12 +22,13 @@
 <link rel="apple-touch-icon" href="/sl-apple-touch.png?v=3">
 <meta name="google-site-verification" content="W26_NwPSglJv8in8tf-RuLKVjtuJWu3MGSEznaRsvjc" />
 <meta name="theme-color" content="#08090B"><meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="/assets/sl.css?v=20261226h"><link rel="stylesheet" href="/assets/nav.css?v=11">
+<link rel="stylesheet" href="/assets/sl.css?v=20261226h"><link rel="stylesheet" href="/assets/nav.css?v=12">
 <script src="/assets/sl.js?v=20261226g"></script>
 <style>
+.ds,.ct{display:none}
 .h2026{--ink:#0B0F18;--slate:#4A5366;--mute:#6B7385;--line:#E3E7EE;--mist:#F4F6F9}
 .h2026 h1,.h2026 h2,.h2026 h3{font-family:Archivo,system-ui,sans-serif}
-@font-face{font-family:Archivo;src:url(/assets/home/martian.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(/assets/home/geist.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 .h2026{font-family:Archivo,system-ui,sans-serif}.h2026 .fx h2,.h2026 .px h2{font-weight:600;font-stretch:116%;letter-spacing:-.04em;line-height:1.04}.h2026 .fx h2{font-size:clamp(33px,3.9vw,54px)}.h2026 .px h2{font-size:clamp(28px,3vw,40px)}.h2026 .px-i h3,.ff-now b{font-weight:650!important}
 /* film */
 .ff{position:relative;min-height:100vh;min-height:100svh;background:#05070B;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
@@ -50,57 +51,53 @@
 .hx h1{font-size:clamp(42px,6vw,84px);line-height:.98;letter-spacing:-.048em;font-weight:800;margin:0 auto;max-width:12.5em;color:#fff;text-wrap:balance}
 .hx h1 .nb{white-space:nowrap}
 .hx-lede{max-width:56ch;margin:22px auto 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#A9B1C2}
+.deck-wrap{margin-top:0;text-align:center}
 .hx .deck-title{font-size:clamp(32px,4vw,58px);font-weight:600;font-stretch:120%;letter-spacing:-.045em;line-height:1.04;color:#fff;margin:0 0 clamp(20px,3vw,44px);padding:0 20px}
-/* live windows: every product at work on one desk */
-.tl-w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
-.dk-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 70px;align-items:end;margin-bottom:clamp(26px,3.4vw,48px)}.hx .dk-h .deck-title{margin:0;padding:0}.dk-h p{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#B4BCCB}
-.desk{position:relative;height:850px}
-.lw{position:absolute;display:block;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;background:#0F1114;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 60px -20px #000,0 8px 18px -8px rgba(0,0,0,.8);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .3s;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.lw.w-dm{left:0;top:30px;width:39%;z-index:3}.lw.w-rm{left:33%;top:0;width:37%;z-index:2}.lw.w-gp{right:0;top:70px;width:32%;z-index:4}
-.lw.w-th{left:1%;top:400px;width:36%;z-index:5}.lw.w-tl{left:39.5%;top:350px;width:26%;z-index:6}.lw.w-ll{right:2%;top:440px;width:30%;z-index:3}.lw.w-ps{left:41%;top:690px;width:24%;z-index:1}
-.wb{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;background:#17191E;border-bottom:1px solid rgba(255,255,255,.1)}
-.wb i{flex:none;width:18px;height:18px;display:block}.wb i img,.wb i svg{width:100%;height:100%;display:block;border-radius:4px;object-fit:contain}
-.wb b{font-size:15px;font-weight:600;white-space:nowrap}.wb em{margin-left:auto;font-style:normal;font-size:13px;color:#8C96AB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.lb{position:relative;display:block;height:262px;padding:20px;font-size:14px;line-height:1.45;overflow:hidden}.lb span,.lb b,.lb em,.lb u,.lb i,.lb small{transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1),background-color .45s,color .45s,box-shadow .45s}
-.lw.top{z-index:30!important}
-@media (hover:hover){.lw:hover{transform:translateY(-5px);box-shadow:0 0 0 1px rgba(255,255,255,.45),0 40px 70px -22px #000;z-index:30}}
-.lw:focus-visible{outline:3px solid #fff;outline-offset:3px;z-index:30}
-.lw.off .lb{opacity:.5}
-/* Doorman */
-.w-dm .lb{background:#0B0C0F}.bub{display:block;background:#1F2228;border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:15px;line-height:1.5;max-width:92%}
-.bub u{text-decoration:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:40%;box-shadow:0 0 0 0 #E0201B00;padding:1px 3px;margin:0 -3px}.s2 .m1,.s3 .m2,.s4 .m3{box-shadow:0 0 0 2px #E0201B}
-.scan{position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(#7C3AED00,#7C3AED55);border-bottom:1px solid #A78BFA;opacity:0;transform:translateY(-50px)}.s1 .scan{opacity:1;transform:translateY(210px);transition:transform 1.6s linear,opacity .2s}.s3 .scan{opacity:0}
-.vd{position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;opacity:0;transform:translateY(8px)}.vd i{width:10px;height:10px;border-radius:50%;background:#E0201B;flex:none}.s5 .vd{opacity:1;transform:none}
-/* Remark */
-.w-rm .lb{padding:0;display:grid;grid-template-columns:minmax(0,1fr) 132px;background:#fff;color:#1B1D22}.pp{display:block;padding:18px 18px 0;font:400 13.5px/1.6 Newsreader,Georgia,serif}.pp>b{display:block;font:500 15px/1.3 Newsreader,Georgia,serif;margin-bottom:8px}.pp .ln{display:block;margin-bottom:8px}
-.pp u{text-decoration:none;border-radius:3px}.s2 .h1,.s5 .h2{background:#FFD6BD}.pp em{font:600 11.5px/1.4 Archivo,system-ui,sans-serif;font-style:normal;background:#FFD6BD;color:#8a3a0c;border-radius:3px;padding:2px 6px;display:none}.s3 .c1,.s6 .c2{display:inline}
-.rl{display:flex;flex-direction:column;gap:7px;background:#1B1D22;padding:14px 10px;color:#ECECEF;font-size:11.5px;line-height:1.3}.rl span{display:block;border:1px solid #3A3D46;border-radius:7px;padding:8px 9px}.s1 .b1,.s4 .b2{border-color:#FF6A1F;background:rgba(255,106,31,.22)}.s3 .b1,.s6 .b2{opacity:.4;background:none;border-color:#3A3D46}
-/* Grandope */
-.w-gp .lb{background:#0B0C0F;display:grid;place-items:center;padding-bottom:54px}.shape{display:flex;align-items:center;justify-content:center;gap:10px;width:132px;height:132px;border-radius:14px;background:#F4EFE6;overflow:hidden;transition:width .7s cubic-bezier(.6,0,.2,1),height .7s cubic-bezier(.6,0,.2,1),border-radius .7s,background-color .7s!important}
-.shape img{width:88px;height:88px;display:block;transition:width .7s,height .7s}.shape b{font-size:0;font-weight:700;letter-spacing:-.04em;color:#fff;opacity:0}
-.s1 .shape{border-radius:50%;width:140px;height:140px}.s2 .shape{width:290px;max-width:92%;height:104px;border-radius:6px;background:#0B3A44}.shape .i1{display:none}.s2 .shape .i0{display:none}.s2 .shape .i1{display:block;width:62px;height:62px}.s3 .shape .i0{display:block}.s3 .shape .i1{display:none}.s2 .shape b{font-size:34px;opacity:1}
-.s3 .shape{width:44px;height:44px;border-radius:10px;background:#F4EFE6}.s3 .shape img{width:32px;height:32px}.s3 .shape b{font-size:0;opacity:0}
-.lbl{position:absolute;left:0;right:0;bottom:20px;height:20px;text-align:center;font-size:14px;color:#B4BCCB}.lbl span{position:absolute;left:0;right:0;opacity:0}.lbl .l0{opacity:1}.s1 .l0{opacity:0}.s1 .l1{opacity:1}.s2 .l1{opacity:0}.s2 .l2{opacity:1}.s3 .l2{opacity:0}.s3 .l3{opacity:1}
-/* Themely */
-.w-th .lb{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px);background-size:16px 16px}
-.qs,.ts{display:flex;flex-direction:column;gap:9px}.q{display:block;background:#fff;color:#1B1D22;border-radius:4px;padding:9px 11px;font:400 13px/1.4 Newsreader,Georgia,serif;box-shadow:inset 4px 0 0 #D5D8DF}
-.s1 .q1{background:#C9F2DF;box-shadow:inset 4px 0 0 #2BD4A0}.s2 .q2{background:#CFE4FF;box-shadow:inset 4px 0 0 #5AA2F5}.s3 .q3{background:#FFD3DC;box-shadow:inset 4px 0 0 #F0708B}
-.t{display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.25;padding:9px 9px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);opacity:.35}.t i{width:9px;height:9px;border-radius:3px;flex:none;background:#2BD4A0}.t2 i{background:#5AA2F5}.t3 i{background:#F0708B}.t b{margin-left:auto;font-weight:600;opacity:0}
-.s1 .t1,.s2 .t2,.s3 .t3{opacity:1;background:rgba(255,255,255,.06)}.s1 .t1 b,.s2 .t2 b,.s3 .t3 b{opacity:1}
-/* Seller tools */
-.w-tl .lb{display:flex;flex-direction:column;justify-content:center;gap:0;font-size:14.5px}.w-tl .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}.w-tl .r b{font-weight:600;font-variant-numeric:tabular-nums}
-.w-tl .r1,.w-tl .r2,.w-tl .r3{opacity:0;transform:translateY(6px)}.s1 .r1,.s2 .r2,.s3 .r3{opacity:1;transform:none}.w-tl .r1 b,.w-tl .r2 b,.w-tl .r3 b{color:#B4BCCB}
-.w-tl .tot{border:0;margin-top:10px;padding:11px 12px;border-radius:8px;background:#1B1D22;opacity:.3}.w-tl .tot b{font-size:19px}.s4 .tot{opacity:1;background:#FFE14D;color:#14110A}
-/* Landlord tools */
-.w-ll .lb{display:flex;flex-direction:column;gap:9px;justify-content:center}.w-ll .c{display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.w-ll .c small{display:block;font-size:12px;color:#8C96AB}
-.w-ll .c i{flex:none;width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #5FD3A2;background:no-repeat 50%/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4l2.6 2.6L10 3.4' fill='none' stroke='%230B0C0F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.s1 .c1 i,.s2 .c2 i,.s3 .c3 i{background-color:#5FD3A2}.w-ll .ok{font-size:13px;color:#5FD3A2;font-weight:600;opacity:0;padding-left:2px}.s4 .ok{opacity:1}
-/* Privasweep */
-.w-ps .lb{height:110px;display:flex;flex-direction:column;gap:9px}.w-ps .bar{display:block;height:10px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.12)}.w-ps .pz{font-size:13px;color:#FFE600;margin-top:auto}
-.win-x{position:fixed;z-index:9998;border-radius:10px;background:#0F1114;box-shadow:0 0 0 1px rgba(255,255,255,.3);transition:left .5s cubic-bezier(.7,0,.2,1),top .5s cubic-bezier(.7,0,.2,1),width .5s cubic-bezier(.7,0,.2,1),height .5s cubic-bezier(.7,0,.2,1),border-radius .5s,background-color .4s .15s}.win-x.go{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0;background:#050506}
-@media (max-width:1100px){.desk{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.desk .lw{position:relative;left:auto!important;right:auto!important;top:auto!important;width:auto!important;transform:none!important}.lw.w-ps{grid-column:span 2}}
-@media (max-width:700px){.dk-h{grid-template-columns:minmax(0,1fr)}.desk{grid-template-columns:minmax(0,1fr);gap:14px}.lw.w-ps{grid-column:auto}.lb{height:250px;padding:18px}.w-rm .lb{height:300px}.w-rm .lb{grid-template-columns:minmax(0,1fr) 118px}.w-th .lb{grid-template-columns:minmax(0,1fr) 128px}}
-@media (prefers-reduced-motion:reduce){.lb *,.lw{transition:none!important}}
+/* deck: every card is the real thing from that product's world */
+.deck{--w:clamp(190px,19.2vw,340px);--h:calc(var(--w)*1.4286);--b:calc(var(--h)*.36);position:relative;height:calc(var(--h) + var(--b) + 64px);margin:0 auto;touch-action:pan-y}
+.card{position:absolute;left:50%;bottom:var(--b);width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);transform-origin:50% 265%;transform:rotate(var(--a,0deg)) translateY(var(--y,0px)) scale(var(--s,1));transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s;z-index:var(--z,1);opacity:var(--o,1);color:#fff;text-decoration:none;perspective:1200px;-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-drag:none;user-select:none}
+.card .flip{position:absolute;inset:0;display:block;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.card .face{position:absolute;inset:0;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5)) drop-shadow(-10px 18px 22px rgba(0,0,0,.55))}
+.card .ci{display:block;width:100%;height:100%;pointer-events:none}
+.card .face::after{content:"";position:absolute;inset:0;-webkit-mask:var(--img) 0 0/100% 100%;mask:var(--img) 0 0/100% 100%;background:linear-gradient(104deg,rgba(255,255,255,0) calc(var(--lx,30%) - 30%),rgba(255,255,255,.3) calc(var(--lx,30%) - 5%),rgba(255,255,255,.07) calc(var(--lx,30%) + 5%),rgba(255,255,255,0) calc(var(--lx,30%) + 26%)),radial-gradient(circle at var(--lx,30%) var(--ly,10%),rgba(255,255,255,.2),rgba(255,255,255,0) 46%);opacity:0;transition:opacity .3s;pointer-events:none}
+@property --lx{syntax:"<percentage>";inherits:true;initial-value:30%}
+.card.sheen .face::after{opacity:1;animation:sheen 1.25s cubic-bezier(.3,0,.3,1)}
+@keyframes sheen{from{--lx:-40%}to{--lx:140%}}
+.card.lift{--a:0deg!important;--y:8px!important;--s:1.13!important;--z:60!important;transition-duration:.36s}
+@media (max-width:720px){.card.lift{--y:0px!important;--s:1.05!important}}
+.card.lift .flip{transform:none}
+.card.lift .face{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) drop-shadow(-26px 54px 46px rgba(0,0,0,.75))}
+.deck.lifting .card:not(.lift){opacity:.22!important}
+.card.on .face::after{opacity:1}
+.card .back,.card .pip,.card .art{display:none}
+.card .nm,.card .au{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.card:focus-visible .face{outline:3px solid #fff;outline-offset:6px;border-radius:14px}
+.deck.pre .card{--a:0deg!important;--y:120px!important;opacity:0}
+.deck.dealing .card{transition-duration:.9s;transition-delay:calc(var(--i) * 80ms)}
+/* info */
+.info{min-height:150px;margin:-34px auto 0;position:relative;z-index:50;max-width:640px;padding:0 24px}
+.info-in{transition:opacity .25s,transform .25s}
+.info-in.swap{opacity:0;transform:translateY(6px)}
+.hint{margin:10px 0 0;font-size:15px;color:#7D879C}
+.ii{display:inline-flex;align-items:center;gap:12px;margin-top:4px}
+.ii .il{width:34px;height:34px;display:block}
+.ii .il img,.ii .il svg{width:100%;height:100%;display:block;border-radius:8px}
+.ii b{font-size:28px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.iw{margin:10px auto 0;max-width:48ch;font-size:17px;line-height:1.55;color:#B4BCCB}
+.im{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+.im span{font-size:15px;color:#8C96AB}
+.ibtn{display:inline-block;background:#fff;color:#0B0F18;font-weight:700;font-size:16px;text-decoration:none;padding:12px 22px;border-radius:10px;transition:transform .2s}
+.ibtn:hover{transform:translateY(-1px)}
+.ibtn:focus-visible{outline:3px solid #7FA0FF;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.hp-touch{display:none}}
+@media not ((hover:hover) and (pointer:fine)){.hp-fine{display:none}}
+/* expand to page */
+.expander{background:#050506;position:fixed;z-index:9999;border-radius:18px;display:grid;place-items:center;transition:left .5s cubic-bezier(.7,0,.2,1),top .5s cubic-bezier(.7,0,.2,1),width .5s cubic-bezier(.7,0,.2,1),height .5s cubic-bezier(.7,0,.2,1),border-radius .5s;overflow:hidden}
+.expander .xl{width:84px;height:84px;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .4s .15s}
+.expander .xl img,.expander .xl svg{width:100%;height:100%;display:block;border-radius:22%}
+.expander.go{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0}
+.expander::before{transition:transform .5s cubic-bezier(.2,.7,.3,1)}.expander.go::before{transform:none}
+.expander .xl{position:relative}.expander.go .xl{transform:scale(1.4);opacity:0}
 /* flagship */
 .fx{position:relative;overflow:hidden;background:#0B0C0F;color:#fff;min-height:min(100vh,900px);display:grid;align-items:center}
 .fx-s{position:absolute;inset:0;width:100%;height:100%}.fx-sm{display:none}
@@ -180,11 +177,17 @@
   .hx{padding:56px 0 40px}
   .hx h1{font-size:44px}
   .hx-lede{font-size:17px;margin-top:20px}
+  .deck{--w:min(62vw,280px);--b:74px;height:calc(var(--h) + var(--b) + 14px);overflow:visible}
+  .card{transform-origin:50% 230%}
+  .info{min-height:262px;padding:0 20px;margin-top:0}
+  .ii b{font-size:24px}
+  .iw{font-size:16px}
   .px{padding:72px 0 80px}
   .px-grid{grid-template-columns:minmax(0,1fr);gap:28px}
 }
 
 @media (prefers-reduced-motion:reduce){
+  .card,.card .flip,.info-in{transition:none!important}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://survivelabs.co.uk/#org","name":"Survive Labs","url":"https://survivelabs.co.uk/","logo":"https://survivelabs.co.uk/favicon-192.png?v=4","email":"hello@survivelabs.co.uk","areaServed":"GB"},{"@type":"WebSite","@id":"https://survivelabs.co.uk/#site","url":"https://survivelabs.co.uk/","name":"Survive Labs","publisher":{"@id":"https://survivelabs.co.uk/#org"},"inLanguage":"en-GB"}]}</script>
@@ -207,16 +210,66 @@
   </div>
 </section>
 <section class="hx" data-dark>
-  <div class="tl-w" id="products">
-    <div class="dk-h"><h2 class="deck-title">Everything we make</h2><p>Each window is the product at work. Click one to open it.</p></div>
-    <div class="desk" id="desk" role="list">
-      <a class="lw w-dm" role="listitem" href="/doorman/" style="--c:#9B6BFF" data-n="8" data-ms="900" aria-label="Doorman: Scam checker"><span class="wb"><i><img src="/doorman/mark.png?v=2" alt=""></i><b>Doorman</b><em>Scam checker</em></span><span class="lb" aria-hidden="true"><span class="bub">Royal Mail: we tried to deliver your parcel but no one was in. Pay the <u class="m1">£1.45</u> fee <u class="m2">within 24 hours</u> to arrange redelivery: <u class="m3">royalmail-redelivery.top/pay</u></span><span class="scan"></span><span class="vd"><i></i>7 warning signs. Likely a scam.</span></span></a>
-      <a class="lw w-rm" role="listitem" href="/remark/" style="--c:#FF6A1F" data-n="8" data-ms="900" aria-label="Remark: Marking in Google Docs"><span class="wb"><i><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></i><b>Remark</b><em>Marking in Google Docs</em></span><span class="lb" aria-hidden="true"><span class="pp"><b>How does Shakespeare present ambition in Macbeth?</b><span class="ln">Shakespeare presents ambition as a dangerous force. <u class="h1">When Macbeth hears the witches, he immediately thinks about murder.</u> <em class="c1">Jordan, strong point, backed up with evidence.</em></span><span class="ln"><u class="h2">This shows she wants power so much.</u> <em class="c2">Jordan, explain how your evidence proves your point.</em></span></span><span class="rl"><span class="b1">WWW: Strong point</span><span class="b2">EBI: Explain evidence</span><span>EBI: Wider vocabulary</span></span></span></a>
-      <a class="lw w-gp" role="listitem" href="/grandope/" style="--c:#FF3B4E" data-n="5" data-ms="1500" aria-label="Grandope: Your business, ready to open"><span class="wb"><i><img src="/grandope/mark.png?v=8" alt=""></i><b>Grandope</b><em>Your business, ready to open</em></span><span class="lb" aria-hidden="true"><span class="shape"><img class="i0" src="/assets/home/saltway-mark.webp" alt="" width="240" height="240"><img class="i1" src="/assets/home/saltway-teal.webp" alt="" width="240" height="240"><b>Saltway</b></span><span class="lbl"><span class="l0">One logo</span><span class="l1">Profile picture</span><span class="l2">Facebook cover</span><span class="l3">Browser tab</span></span></span></a>
-      <a class="lw w-th" role="listitem" href="/themely/" style="--c:#2BD4A0" data-n="7" data-ms="900" aria-label="Themely: Interviews into themes"><span class="wb"><i><img src="/themely/mark.svg" alt=""></i><b>Themely</b><em>Interviews into themes</em></span><span class="lb" aria-hidden="true"><span class="qs"><span class="q q1">&ldquo;My sister handles most of it. It felt safer.&rdquo;</span><span class="q q2">&ldquo;They froze my account for two weeks.&rdquo;</span><span class="q q3">&ldquo;I felt completely powerless.&rdquo;</span></span><span class="ts"><span class="t t1"><i></i>Family support<b>1</b></span><span class="t t2"><i></i>Trust in institutions<b>1</b></span><span class="t t3"><i></i>Loss of control<b>1</b></span></span></span></a>
-      <a class="lw w-tl" role="listitem" href="/tools/" style="--c:#FFD84D" data-n="7" data-ms="900" aria-label="Seller tools: For online resellers"><span class="wb"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Seller tools</b><em>For online resellers</em></span><span class="lb" aria-hidden="true"><span class="r"><span>Sold for</span><b>£24.00</b></span><span class="r r1"><span>Selling fees</span><b>&minus;£3.12</b></span><span class="r r2"><span>Postage</span><b>&minus;£3.46</b></span><span class="r r3"><span>What you paid</span><b>&minus;£6.00</b></span><span class="r tot"><span>You keep</span><b>£11.42</b></span></span></a>
-      <a class="lw w-ll" role="listitem" href="/landlords/" style="--c:#5FD3A2" data-n="7" data-ms="900" aria-label="Landlord tools: For landlords in England"><span class="wb"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></i><b>Landlord tools</b><em>For landlords in England</em></span><span class="lb" aria-hidden="true"><span class="c c1"><i></i><span>Gas safety check<small>Due in 12 days</small></span></span><span class="c c2"><i></i><span>Electrical report<small>Valid for 3 more years</small></span></span><span class="c c3"><i></i><span>Written statement<small>Sent to tenant</small></span></span><span class="ok">Nothing overdue</span></span></a>
-      <a class="lw w-ps off" role="listitem" href="/privacy-sweep/" style="--c:#FFE600" data-n="0" data-ms="900" aria-label="Privasweep: Paused for a short while"><span class="wb"><i><img src="/privacy-sweep/logo.svg" alt=""></i><b>Privasweep</b><em>Privacy check</em></span><span class="lb" aria-hidden="true"><span class="bar" style="width:62%"></span><span class="bar" style="width:84%"></span><span class="bar" style="width:48%"></span><span class="pz">Paused for a short while</span></span></a>
+  <div class="hx-bg" aria-hidden="true"></div>
+  <div class="deck-wrap" id="products">
+    <h2 class="deck-title">Everything we make</h2>
+    <noscript><style>.deck.pre .flip{transform:none!important}.deck.pre .card{transform:none!important}</style></noscript>
+    <div class="deck pre" id="deck" role="list">
+      <a class="card" role="listitem" href="/privacy-sweep/" style="--c:#FFE600;--i:0;--img:url(/assets/home/cards/privasweep.webp?v=8)" data-name="Privasweep" data-for="For anyone online" data-what="Finds where your home address and personal details appear online, and helps you get them taken down." data-cost="Paused for a short while. Back soon." data-bg="#121A3A">
+        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/privasweep.webp?v=8" width="720" height="1029" alt="" loading="lazy">
+          <span class="pip"><img src="/privacy-sweep/logo.svg" alt=""></span>
+          <span class="art"><img src="/privacy-sweep/logo.svg" alt=""></span>
+          <span class="nm">Privasweep</span><span class="au">For anyone online</span><span class="ds">Finds where your home address and personal details appear online, and helps you get them taken down.</span><span class="ct"><span>Free check. Full report £9.99.</span><b>Open Privasweep</b></span>
+        </span><span class="back"></span></span>
+      </a>
+      <a class="card" role="listitem" href="/tools/" style="--c:#FFD84D;--i:1;--img:url(/assets/home/cards/tools.webp?v=8)" data-name="Seller tools" data-for="For online resellers" data-what="A price and profit calculator for Vinted, eBay, Depop and Etsy, plus a tracker for purchases and expenses." data-cost="Free tools. Tracker £12." data-bg="#2A220A">
+        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/tools.webp?v=8" width="720" height="1029" alt="" loading="lazy">
+          <span class="pip"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="art"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="nm">Seller tools</span><span class="au">For online resellers</span><span class="ds">A price and profit calculator for Vinted, eBay, Depop and Etsy, plus a tracker for purchases and expenses.</span><span class="ct"><span>Free tools. Tracker £12.</span><b>Open Seller tools</b></span>
+        </span><span class="back"></span></span>
+      </a>
+      <a class="card" role="listitem" href="/landlords/" style="--c:#5FD3A2;--i:2;--img:url(/assets/home/cards/landlords.webp?v=8)" data-name="Landlord tools" data-for="For landlords in England" data-what="A written statement builder, a safety-check date tracker and every key date, from the Renters' Rights Act on." data-cost="Free, no sign-up." data-bg="#0C2A20">
+        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/landlords.webp?v=8" width="720" height="1029" alt="" loading="lazy">
+          <span class="pip"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></span>
+          <span class="art"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></span>
+          <span class="nm">Landlord tools</span><span class="au">For landlords in England</span><span class="ds">A written statement builder, a safety-check date tracker and every key date, from the Renters' Rights Act on.</span><span class="ct"><span>Free, no sign-up.</span><b>Open Landlord tools</b></span>
+        </span><span class="back"></span></span>
+      </a>
+      <a class="card" role="listitem" href="/themely/" style="--c:#2BD4A0;--i:3;--img:url(/assets/home/cards/themely.webp?v=8)" data-name="Themely" data-for="For students and researchers" data-what="Code your interviews, group codes into themes and get your findings ready to write up, inside Google Docs." data-cost="Free to try. £9 for a dissertation." data-bg="#0A2620">
+        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/themely.webp?v=8" width="720" height="1029" alt="" loading="lazy">
+          <span class="pip"><img src="/themely/mark.svg" alt=""></span>
+          <span class="art"><img src="/themely/mark.svg" alt=""></span>
+          <span class="nm">Themely</span><span class="au">For students and researchers</span><span class="ds">Code your interviews, group codes into themes and get your findings ready to write up, inside Google Docs.</span><span class="ct"><span>Free to try. £9 for a dissertation.</span><b>Open Themely</b></span>
+        </span><span class="back"></span></span>
+      </a>
+      <a class="card" role="listitem" href="/remark/" style="--c:#FF6A1F;--i:4;--img:url(/assets/home/cards/remark.webp?v=8)" data-name="Remark" data-for="For teachers" data-what="A comment bank for Google Docs. Click a comment and it goes into the student's work, highlighted, with their name." data-cost="Free. Pro £19 for 12 months." data-bg="#2A1408">
+        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/remark.webp?v=8" width="720" height="1029" alt="" loading="lazy">
+          <span class="pip"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></span>
+          <span class="art"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></span>
+          <span class="nm">Remark</span><span class="au">For teachers</span><span class="ds">A comment bank for Google Docs. Click a comment and it goes into the student's work, highlighted, with their name.</span><span class="ct"><span>Free. Pro £19 for 12 months.</span><b>Open Remark</b></span>
+        </span><span class="back"></span></span>
+      </a>
+      <a class="card" role="listitem" href="/doorman/" style="--c:#9B6BFF;--i:5;--img:url(/assets/home/cards/doorman.webp?v=8)" data-name="Doorman" data-for="For anyone online" data-what="Spots the warning signs of scam texts, fake websites and marketplace tricks, checked on your own device." data-cost="Free. Pro £24.99 a year." data-bg="#1E1236">
+        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/doorman.webp?v=8" width="720" height="1029" alt="" loading="lazy">
+          <span class="pip"><img src="/doorman/mark.png?v=2" alt=""></span>
+          <span class="art"><img src="/doorman/mark.png?v=2" alt=""></span>
+          <span class="nm">Doorman</span><span class="au">For anyone online</span><span class="ds">Spots the warning signs of scam texts, fake websites and marketplace tricks, checked on your own device.</span><span class="ct"><span>Free. Pro £24.99 a year.</span><b>Open Doorman</b></span>
+        </span><span class="back"></span></span>
+      </a>
+      <a class="card" role="listitem" href="/grandope/" style="--c:#FF3B4E;--i:6;--img:url(/assets/home/cards/grandope.webp?v=8)" data-name="Grandope" data-for="For new businesses" data-what="Starting a business? Fill in one form and we make your logo, website, social kit, paperwork and a launch plan." data-cost="Coming soon. Join the early list." data-bg="#2A0D12">
+        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/grandope.webp?v=8" width="720" height="1029" alt="" loading="lazy">
+          <span class="pip"><img src="/grandope/mark.png?v=8" alt=""></span>
+          <span class="art"><img src="/grandope/mark.png?v=8" alt=""></span>
+          <span class="nm">Grandope</span><span class="au">For new businesses</span><span class="ds">Starting a business? Fill in one form and we make your logo, website, social kit, paperwork and a launch plan.</span><span class="ct"><span>Coming soon. Join the early list.</span><b>Open Grandope</b></span>
+        </span><span class="back"></span></span>
+      </a>
+    </div>
+
+    <div class="info" id="info" aria-live="polite">
+      <div class="info-in" id="info-in">
+        <p class="hint"><span class="hp-fine">Hover a card to see what it does. Click to open it.</span><span class="hp-touch">Swipe through the cards. Tap one to open it.</span></p>
+      </div>
     </div>
   </div>
 </section>
@@ -334,27 +387,69 @@
   reset.addEventListener('click',function(){paper.innerHTML=orig;used=[];bs.forEach(function(b){b.disabled=false});reset.hidden=true;st.textContent=first});
 })();
 (function(){var f=document.getElementById('doorman');if(!('IntersectionObserver'in window)){f.classList.add('seen');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('seen');o.disconnect()}},{threshold:.35});o.observe(f)})();
-(function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches,desk=document.getElementById('desk');if(!desk)return;
-  var ws=[].slice.call(desk.querySelectorAll('.lw')),free=matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)');
-  // each window steps through its own little job, then starts again
-  ws.forEach(function(w,k){var n=+w.dataset.n,b=w.querySelector('.lb'),i=0,t=0;if(!n)return;
-    function set(v){i=v;for(var q=1;q<=n;q++)b.classList.toggle('s'+q,q<=v)}
-    if(still){set(n);return}
-    function tick(){set(i>=n+2?0:i+1)}
-    w._go=function(on){clearInterval(t);if(on)t=setInterval(tick,+w.dataset.ms||900)};setTimeout(function(){set(0)},0);w._k=k});
-  if(!still){if('IntersectionObserver'in window)ws.forEach(function(w){new IntersectionObserver(function(es){if(w._go)w._go(es[0].isIntersecting)},{threshold:.35}).observe(w)});else ws.forEach(function(w){if(w._go)w._go(true)})}
-  // drag a window about with the mouse; a plain click opens it
-  var z=31;ws.forEach(function(w){var sx,sy,ox=0,oy=0,moved=false,down=false;
-    w.addEventListener('pointerdown',function(e){if(!free.matches||e.button!==0)return;down=true;moved=false;sx=e.clientX-ox;sy=e.clientY-oy;w.style.zIndex=++z});
-    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.abs(dx-ox)+Math.abs(dy-oy)<6)return;moved=true;ox=dx;oy=dy;w.style.transition='none';w.style.transform='translate('+ox+'px,'+oy+'px)'});
-    addEventListener('pointerup',function(){if(down){down=false;w.style.transition=''}});
-    w.addEventListener('dragstart',function(e){e.preventDefault()});
-    w.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false;return}
-      if(still||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
-      var r=w.getBoundingClientRect(),x=document.createElement('div');x.className='win-x';x.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
-      document.body.appendChild(x);void x.offsetWidth;x.classList.add('go');try{sessionStorage.setItem('sl-wipe','1')}catch(_){}
-      setTimeout(function(){location.href=w.href},560)})});
-  addEventListener('pageshow',function(e){if(e.persisted){var x=document.querySelector('.win-x');if(x)x.remove()}});
+(function(){
+  var deck=document.getElementById('deck');if(!deck)return;
+  var cards=[].slice.call(deck.querySelectorAll('.card')),N=cards.length,active=-1,lastType='mouse',pd=null;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small=window.matchMedia('(max-width:720px)');
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)');
+  var info=document.getElementById('info-in');
+  cards.forEach(function(c){c.style.setProperty('--bgc',c.dataset.bg)});
+  var home=N-1;
+  function layout(){var sm=small.matches,m=(N-1)/2;cards.forEach(function(c,i){var a,y=0,k=1,z=i+1,o=1;
+    if(sm){var act=active<0?home:active,d=((i-act)%N+N)%N;if(d>3)d-=N;a=d*11;z=20-Math.abs(d)*2+(d<0?1:0);o=Math.abs(d)>2?0:1;k=d?.94:1}
+    else{a=(i-m)*9.4;if(active>=0){if(i===active){y=26;k=1.09;z=40;a*=.8}else a+=(i<active?-1:1)*3.2/Math.abs(i-active)}}
+    var st=c.style;st.setProperty('--a',a.toFixed(2)+'deg');st.setProperty('--y',y+'px');st.setProperty('--s',k);st.setProperty('--z',z);st.setProperty('--o',o);c.classList.toggle('on',sm?i===(active<0?home:active):i===active)})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+  var shown=-1;
+  function fill(i){var c=cards[i],d=c.dataset;
+    info.innerHTML='<div class="ii"><span class="il">'+c.querySelector('.pip').innerHTML+'</span><b>'+esc(d.name)+'</b></div><p class="iw">'+esc(d.what)+'</p><div class="im"><span>'+esc(d.cost)+'</span><a class="ibtn" href="'+c.getAttribute('href')+'">Open '+esc(d.name)+'</a></div>';
+    info.querySelector('.ibtn').addEventListener('click',function(e){e.preventDefault();expand(cards[i])})}
+  function show(i){active=i;layout();cards.forEach(function(c,j){if(j!==i){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+    if(i>=0&&small.matches&&!still){var sc=cards[i];sc.classList.remove('sheen');void sc.offsetWidth;sc.classList.add('sheen')}
+    if(i===shown||i<0)return;shown=i;
+    if(still){fill(i);return}info.classList.add('swap');setTimeout(function(){fill(i);info.classList.remove('swap')},140)}
+  function expand(c){var href=c.getAttribute('href');if(still){location.href=href;return}
+    if(c.classList.contains('lift'))return;c.classList.add('lift');deck.classList.add('lifting');setTimeout(function(){open(c,href)},330)}
+  function open(c,href){
+    var r=c.querySelector('.face').getBoundingClientRect(),ex=document.createElement('div');ex.className='expander';
+    ex.style.left=r.left+'px';ex.style.top=r.top+'px';ex.style.width=r.width+'px';ex.style.height=r.height+'px';
+    ex.innerHTML='<span class="xl">'+c.querySelector('.pip').innerHTML+'</span>';document.body.appendChild(ex);
+    ex.getBoundingClientRect();ex.classList.add('go');try{sessionStorage.setItem('sl-wipe','1')}catch(e){}setTimeout(function(){location.href=href},500)}
+  window.addEventListener('pageshow',function(){[].slice.call(document.querySelectorAll('.expander')).forEach(function(x){x.remove()});deck.classList.remove('lifting');cards.forEach(function(c){c.classList.remove('lift')})});
+  cards.forEach(function(c,i){
+    c.addEventListener('pointerdown',function(e){lastType=e.pointerType;pd={i:i,was:active===i,t:Date.now()}});
+    c.addEventListener('mouseenter',function(){if(fine.matches&&!small.matches)show(i)});
+    c.addEventListener('mousemove',function(e){if(!fine.matches||still)return;var r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)),t=c.style;t.setProperty('--ry',((x-.5)*16).toFixed(1)+'deg');t.setProperty('--rx',((.5-y)*12).toFixed(1)+'deg');t.setProperty('--lx',(x*100).toFixed(0)+'%');t.setProperty('--ly',(y*100).toFixed(0)+'%')});
+    c.addEventListener('mouseleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+    c.addEventListener('focus',function(){show(i)});
+    c.addEventListener('dragstart',function(e){e.preventDefault()});
+    c.addEventListener('click',function(e){e.preventDefault();if(swiped){swiped=false;return}
+      if(small.matches){if(i===active)expand(c);else show(i);return}
+      var p=(pd&&pd.i===i&&Date.now()-pd.t<1500)?pd:null;pd=null;
+      if(!p||(fine.matches&&lastType==='mouse')){expand(c);return}
+      if(p.was)expand(c);else show(i)});
+  });
+  deck.addEventListener('mouseleave',function(){if(fine.matches&&!small.matches){active=-1;layout()}});
+  // phones: swipe the hand of cards
+  var sx=null,sy=0,swiped=false;
+  deck.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false},{passive:true});
+  deck.addEventListener('touchend',function(e){if(sx===null||!small.matches)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.2){swiped=true;setTimeout(function(){swiped=false},400);show((active+(dx<0?1:-1)+N)%N)}},{passive:true});
+  small.addEventListener&&small.addEventListener('change',layout);
+  layout();
+  function start(){if(small.matches&&active<0)show(home)}
+  small.addEventListener&&small.addEventListener('change',function(){if(!small.matches){active=-1;layout()}else start()});start();
+  function deal(){deck.classList.add('dealing');deck.classList.remove('pre');setTimeout(function(){deck.classList.remove('dealing')},1700)}
+  if(!still&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();deal()}},{threshold:.25});io.observe(deck)}
+  else deck.classList.remove('pre');
+  // phones that report their tilt without asking: the front card leans and the light moves as the phone does
+  if(!still&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function'){var b0=null,g0=null,tq=0;
+    window.addEventListener('deviceorientation',function(e){if(e.beta==null||e.gamma==null||!small.matches)return;if(b0===null){b0=e.beta;g0=e.gamma}if(tq)return;
+      tq=requestAnimationFrame(function(){tq=0;var c=cards[active<0?home:active];if(!c||c.classList.contains('lift'))return;
+        var dx=Math.max(-1,Math.min(1,(e.gamma-g0)/20)),dy=Math.max(-1,Math.min(1,(e.beta-b0)/20));b0+=(e.beta-b0)*.03;g0+=(e.gamma-g0)*.03;
+        var t=c.style;t.setProperty('--ry',(dx*13).toFixed(1)+'deg');t.setProperty('--rx',(-dy*10).toFixed(1)+'deg');t.setProperty('--lx',(50+dx*48).toFixed(0)+'%');t.setProperty('--ly',(40+dy*40).toFixed(0)+'%')})})}
+  var hx=document.querySelector('.hx'),bg=document.querySelector('.hx-bg');
+  if(hx&&bg&&fine.matches&&!still){var tk=0;hx.addEventListener('mousemove',function(e){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var r=hx.getBoundingClientRect();bg.style.setProperty('--mx',(e.clientX-r.left)+'px');bg.style.setProperty('--my',(e.clientY-r.top)+'px')})})}
 })();
 </script>
 <!-- Cloudflare Web Analytics (cookie-free) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8f72d9749e9f4d19a9bc2ef5aa6f097c"}'></script>
