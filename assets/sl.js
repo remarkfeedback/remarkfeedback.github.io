@@ -128,6 +128,6 @@
     e.preventDefault();
     sessionStorage.setItem('sl-wipe', '1');
     wipe.className = 'sl-wipe in';
-    setTimeout(() => { location.href = url.href; }, 345);
+    setTimeout(() => { location.href = url.href; }, 430);
   });
 })();
