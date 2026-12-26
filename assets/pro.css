@@ -1,0 +1,94 @@
+/* Product pages in the front-page style: black, Archivo set wide, white buttons, hairlines instead of boxes.
+   Loaded after a page's own styles. The white windows are the product itself, so they stay as they are. */
+body.sx{background:#08090B;background-image:none;color:#D5D8DF;
+  --ink:#fff;--ink2:#C3C7D0;--mut:#9499A6;--rule:rgba(255,255,255,.16);--hl:#D6D8DE;--charcoal:#08090B;--charcoal2:#0F1114;--chalk:#fff;
+  --sky:#86A9BD;--mint-soft:#93B39C;--rose:#C08F88;--butter:#CDBE7A;--lilac:#A79CC4;
+  --hand:"Covered By Your Grace","Bradley Hand",cursive}
+body.sx.rm{--pen:#FF6A1F;--pen-deep:#B8420A;--hand:"Cedarville Cursive","Bradley Hand",cursive}
+body.sx.th{--pen:#2BD4A0;--pen-deep:#0B7A59}
+.sx ::selection{background:#fff;color:#08090B}
+/* anything shown on a white sheet keeps dark ink */
+.sx .win,.sx .tryapp,.sx .sgrid,.sx .chart,.sx .app,.sx .mwall,.sx .tier.best{--ink:#0E1525;--ink2:#2A3245;--mut:#5B6375;--rule:#DCE0E7;--chalk:#ECECEF;--charcoal:#0E1117;color:#1F2330}
+.sx .app .rail,.sx .tryapp .rail{color:#ECECEF}
+
+/* lettering */
+.sx h1,.sx h2,.sx h3{font-family:Archivo,system-ui,sans-serif}
+.sx .hero{padding:168px 0 96px}
+.sx .hero h1{font-size:clamp(42px,6.6vw,104px);line-height:.98;letter-spacing:-.048em;font-weight:600;font-stretch:120%;max-width:11.5ch;color:#fff}
+.sx .hero .brandline{font-weight:650;font-size:22px;letter-spacing:-.03em;color:#fff}
+.sx .hero .lede{font-weight:400;color:#C6CDDA;font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:44ch}
+.sx .hero .small{color:#A4A8B3}
+.sx .hero h1 .hl{background-size:0% .13em;background-position:0 97%}.sx .hero h1 .hl.is-in{background-size:100% .13em}
+.sx .how h2,.sx .why h2,.sx .more h2,.sx .price h2,.sx .help h2,.sx .get h2,.sx .try h2,.sx .end h2,.sx .sheets h2,.sx .pro h2{font-size:clamp(32px,3.9vw,54px);line-height:1.04;letter-spacing:-.04em;font-weight:600;font-stretch:116%;color:#fff;max-width:16ch}
+.sx .how h2{font-size:clamp(30px,3vw,44px)}
+.sx h3,.sx .steps li b,.sx .hero .facts div b,.sx .qa summary{font-weight:650;letter-spacing:-.02em}
+.sx .hero .facts{--facts-line:rgba(255,255,255,.2);--facts-dim:#B4B8C2}
+.sx .hero .facts div b{color:#fff;font-weight:650}
+.sx .hero .facts div span{font-weight:400}
+.sx .try .lede,.sx .sheets p,.sx .pro p{color:#C3C7D0}
+
+/* buttons: white, squared off, like the front page */
+.sx .btn{border-radius:10px;background:#fff;color:#0B0C0F;font-weight:650;padding:16px 24px}
+.sx .btn::after{background:#D6D8DE}
+.sx .btn:hover{color:#0B0C0F}
+.sx .btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42)}
+.sx .btn.line::after{background:rgba(255,255,255,.12)}
+.sx .btn.line:hover{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42)}
+.sx .tier.best .btn,.sx .tier.best .btn.line{background:#0B0C0F;color:#fff;box-shadow:none}
+.sx .tier.best .btn::after{background:#2A2D35}.sx .tier.best .btn:hover{color:#fff}
+
+/* steps */
+.sx .steps li{color:#7C808B;border-radius:10px}
+.sx .steps li::before{border-radius:50%;border-color:#4A4D57;border-width:1.5px;font-weight:650}
+.sx .steps li.on{color:#fff;background:rgba(255,255,255,.06);box-shadow:none}
+.sx .steps li.on::before{background:var(--pen);border-color:var(--pen);color:#08090B}
+.sx .steps li.on span{color:#B9BCC4}
+.sx .steps li.done::before{border-color:var(--pen);color:var(--pen)}
+.sx .bar{background:rgba(255,255,255,.14)}.sx .bar i{background:var(--pen)}
+.sx .win,.sx .app,.sx .tryapp,.sx .sgrid,.sx .chart,.sx .mwall{border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 110px -40px rgba(0,0,0,.85)}
+
+/* hairlines instead of boxes */
+.sx .cards{gap:40px}
+.sx .card{background:none;border-radius:0;box-shadow:none;border-top:1px solid rgba(255,255,255,.2);padding:28px 0 0;overflow:visible}
+.sx .card h3{color:#fff;font-size:21px}.sx .card p{color:#B4B8C2;font-size:17px;line-height:1.55}
+.sx .feats{gap:0 48px}
+.sx .feat{background:none;border-radius:0;box-shadow:none;border-top:1px solid rgba(255,255,255,.2);padding:24px 0 26px}
+.sx .feat h3{color:#fff}.sx .feat p{color:#B4B8C2}
+.sx .feat .ic{border-radius:8px;background:rgba(255,255,255,.08)!important;color:#fff!important;font-weight:650}
+.sx .tier{background:#0F1114;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.sx .tier h3,.sx .tier .amt{color:#fff}.sx .tier .amt{font-weight:600;font-stretch:112%}
+.sx .tier ul{color:#C4C7CE}.sx .tier .amt small{color:#A3A6AF}
+.sx .tier.best{background:#fff;color:#0B0C0F;box-shadow:none}
+.sx .tier.best h3,.sx .tier.best .amt{color:#0B0C0F}.sx .tier.best ul{color:#3A3F4C}.sx .tier.best .amt small{color:#5B6375}
+.sx .tier .tnote{color:var(--pen)}
+.sx .uni{background:#0F1114;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.sx .uni h3,.sx .uni .opt b,.sx .uni .amt2{color:#fff}.sx .uni .amt2{font-weight:600}.sx .uni a.ask{color:#fff;font-weight:650}
+.sx .qa{gap:0}
+.sx .qa details{background:none;border-radius:0;box-shadow:none;border-top:1px solid rgba(255,255,255,.2);padding:0}
+.sx .qa summary{color:#fff}.sx .qa p{color:#B4B8C2}
+.sx .cite h3{color:#fff}
+.sx .cite code{background:#0F1114;color:#D5D8DF;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.sx .end .box,.sx .get .box{background:#0F1114;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.sx .end p,.sx .get p{color:#C3C7D0}
+.sx .get kbd{background:rgba(255,255,255,.1);font-weight:650}
+.sx .tag,.sx .sheets .tag2{background:none;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);border-radius:6px;font-weight:650;padding:5px 11px}
+.sx .sheets li{font-weight:500;color:#D5D8DF}.sx .sheets li::before{border-radius:3px}
+.sx .tryboard{background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.22);border-radius:12px}
+.sx .tryboard::before{color:#6F7480}
+.sx .tryboard .tcol h6,.sx .wall .col h6{color:#fff;font-weight:650}
+.sx .win .wall .col h6{color:#0E1525}
+.sx .try .safe{color:#8E929C;font-weight:500}
+.sx .price .fine{color:#A3A6AF}
+.sx .testers .btn,.sx .end .testers .btn{background:#fff;color:#0B0C0F}
+.sx .green{color:var(--pen)}
+/* Remark's orange marks carry dark ink, not white */
+.sx.rm .tryapp .btn-s{color:#08090B;border-radius:8px;font-weight:650}.sx.rm .tryapp .btn-s.ghost{color:#B9BCC4;border-radius:8px}
+.sx.rm .hero .tickmark .note-hand{font-size:30px}
+.sx.rm .tier .tnote{font-size:21px;top:-24px}
+.sx.th .tryapp form button{background:#0E1525;color:#fff;border-radius:8px}.sx.th .tryapp .reset{border-radius:8px}
+.sx .stk,.sx .note,.sx .tnote,.sx .mwall span,.sx .end .chips span{font-weight:400;border-radius:2px}
+.sx .hero .stk{font-size:23px;line-height:1.05;color:#16181d}
+@media (max-width:720px){.sx .hero{padding:120px 0 70px}.sx .cards{gap:28px}}
+
+.sx .tryapp .who input,.sx .tryapp form input{color-scheme:light;background:#fff;color:#1F2330}
+.sx .tryboard::before{font-size:clamp(20px,5.4vw,30px);font-weight:400}

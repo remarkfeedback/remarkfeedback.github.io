@@ -60,3 +60,20 @@ body{padding-top:110px;background:var(--paper)}
   .g .step>div{grid-column:1/-1}
   .g .shortcut{padding:22px 20px}
 }
+
+/* Dec 2026: the same black, Archivo look as the front page */
+body{background:#08090B;color:#D5D8DF;--paper:#08090B;--white:#0F1114;--ink:#fff;--ink2:#C3C7D0;--mut:#9499A6;--rule:rgba(255,255,255,.16);--hl:rgba(255,255,255,.45);--pen:#fff;--butter:#CDBE7A}
+.g h1,.g h2,.g-more h2{font-weight:600;font-stretch:114%;letter-spacing:-.038em;color:#fff}
+.g h3,.g-list a b,.g-more a{font-weight:650;letter-spacing:-.02em;color:#fff}
+.g .g-lede,.g p,.g li,.g-list a span{font-family:var(--sans)}
+.g .g-lede{font-size:20px}.g p,.g li{font-size:18px}
+.g a{text-decoration-thickness:1.5px;font-weight:500;color:#fff}
+.g mark{color:#08090B}
+.g .step .n{color:#08090B;font-weight:650}
+.g th{background:#1A1D23;font-weight:650}
+.g .tip{border-left:2px solid #fff;border-radius:0}
+.g .shortcut{background:#0F1114;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.g .shortcut a.btn{background:#fff;color:#0B0C0F;border-radius:10px;font-weight:650}
+.g .g-toc,.g-more a,.g-list a,.g table{border-radius:12px}
+.g-more a:hover,.g-list a:hover{border-color:#fff}
+.g-list a small{font-weight:500}

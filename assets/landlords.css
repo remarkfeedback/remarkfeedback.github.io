@@ -156,3 +156,56 @@ a.card:hover,a.card:focus-visible{transform:translateY(-2px);border-color:var(--
 .facts p{font:400 15px/1.55 var(--sans);color:#4F5D55;margin:10px 0 0}
 .facts a{color:var(--kit2);font-weight:700}
 @media print{.sl-nav,.sl-foot,.ll-jump,.remind,.mini-ps,.acts,.store,.facts,.ll-note,.tr-wrap>div:first-child{display:none !important}.tr-wrap{display:block}.ll-hero{padding:20px;background:#fff;color:#000}.ll-hero *{color:#000 !important}}
+
+/* ---------- Dec 2026: the hub in the front-page look. Black, white type, hairlines; green only as a small accent ---------- */
+:root{--cream:#08090B;--cream2:rgba(255,255,255,.16);--kit-ink:#fff;--kit2:#8FE0BB;--mint-soft:rgba(143,224,187,.13);--ps:#0F1114;--haz:#fff;--red:#FF8A7A;--amber:#F0B45A;--ok:#8FE0BB}
+body.ll{background:#08090B;color:#D5D8DF}
+.ll-hero{background:#08090B;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}.ll-hero::before{display:none}
+.ll-crumb,.ll-crumb a{color:#A4A8B3;font-weight:500}
+.ll-hero h1{font-weight:600;font-stretch:118%;letter-spacing:-.045em}.ll-hero h1 em{color:#fff}
+.ll-hero p.lede{font-family:var(--sans);color:#C6CDDA;font-size:18px}
+.ll-chips span,.ll-chips a{border-radius:6px;font-weight:500}.ll-chips .hot{font-weight:650}
+.ll-jump{background:rgba(8,9,11,.86);border-bottom-color:rgba(255,255,255,.12)}
+.ll-jump a{color:#D5D8DF;background:none;border:1.5px solid rgba(255,255,255,.2);border-radius:8px;font-weight:500}
+.ll-jump a:hover,.ll-jump a:focus-visible{border-color:#fff;color:#fff}
+.shelf-h h2,.panel h2{font-weight:600;font-stretch:112%;letter-spacing:-.035em}
+.shelf-h p,.panel .sub{color:#9499A6}
+.arrows button{background:none;color:#fff}.arrows button:hover{border-color:#fff}
+.row{scrollbar-color:rgba(255,255,255,.25) transparent}
+.card{background:#0F1114;border-color:rgba(255,255,255,.1);border-radius:12px;color:#fff}
+a.card:hover,a.card:focus-visible{border-color:#fff;box-shadow:none}
+.card .ic,.tlist .ic{background:rgba(255,255,255,.08);border-radius:8px}
+.card b,.date b,.rule b,.due .t{font-weight:650}
+.card span.d{color:#B4B8C2}.card .ft{color:#fff;font-weight:500}
+.tag{background:rgba(255,255,255,.1);color:#fff;border-radius:5px;font-weight:650}.tag.new{background:#fff;color:#08090B}.tag.soon{background:rgba(255,255,255,.06);color:#9499A6}
+.card.soon{background:none}.card.soon .ic{background:rgba(255,255,255,.06)}
+.rule{background:#0F1114;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.rule .big{color:#fff;font-weight:600;font-stretch:112%}.rule span{color:#B4B8C2}
+.date{background:#0F1114;border-color:rgba(255,255,255,.1);border-radius:12px}
+.date .when{color:#A4A8B3;font-weight:650}.date span{color:#B4B8C2}
+.date.next{border:1.5px solid #fff}.date.next .when{color:#fff}.date .cd{border-radius:5px;font-weight:650}
+.prod{border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding-top:26px}.prod::before,.mini-ps::before{display:none}
+.prod .who{border-radius:6px;font-weight:650}.prod h3{font-weight:600;font-stretch:114%}.prod h3 em{color:#fff}
+.prod .price{font-weight:600}.prod .btn{border-radius:10px;font-weight:650}.prod.dir{background:#0F1114}
+.ll-note{color:#8D94A6}.ll-note a,.facts a,.mini-ps a{color:#fff;font-weight:500}
+.panel{background:#0F1114;border-color:rgba(255,255,255,.1);border-radius:14px}
+.props button{background:none;color:#fff;border-radius:8px;font-weight:500}
+.props button[aria-pressed=true]{background:#fff;border-color:#fff;color:#08090B;font-weight:650}
+.f label{font-weight:650}.f .hint{color:#9499A6}
+.f input[type=text],.f input[type=date],.f select,.pc input{background:#08090B;color:#fff;border-color:rgba(255,255,255,.2);color-scheme:dark}
+.f input:focus,.f select:focus{outline:3px solid rgba(255,255,255,.2);border-color:#fff}
+.f .tick{color:#C3C7D0}.f .tick input,.store input,.clist input{accent-color:#fff}
+.f legend{color:#A4A8B3;font-weight:650}.f .del{font-weight:500}
+.store{background:rgba(255,255,255,.06);color:#B4B8C2;border-radius:10px}
+.sum div,.fees div{background:rgba(255,255,255,.05);border-radius:10px}.sum b,.fees b{font-weight:600}.sum span,.fees span{color:#A4A8B3;font-weight:500}
+.due li{background:none;border-radius:10px}.due .m{color:#9499A6}.due .when{font-weight:650}
+.due li.o{border-color:rgba(255,138,122,.45);background:rgba(255,138,122,.08)}.due li.s{border-color:rgba(240,180,90,.45);background:rgba(240,180,90,.07)}
+.due li.i .dot{background:#5B6070}.due li.i .when{color:#9499A6}
+.empty{background:rgba(255,255,255,.05);color:#9499A6;border-radius:10px}
+.acts button,.acts a,.pc button{border:1.5px solid #fff;background:#fff;color:#08090B;border-radius:10px;font-weight:650}.acts .ghost{background:none;color:#fff}
+.remind{background:rgba(255,255,255,.05);color:#C3C7D0;border-radius:12px}.remind b{font-weight:650}
+.remind a{background:#fff;color:#08090B;border-radius:10px;font-weight:650}.remind small{color:#9499A6}
+.mini-ps{border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding-top:18px}.mini-ps b{font-weight:650}
+.facts details{background:none;border:0;border-top:1px solid rgba(255,255,255,.2);border-radius:0;padding:16px 0;margin:0}
+.facts summary{font-weight:650}.facts p{color:#B4B8C2}
+@media print{:root{--cream:#fff;--cream2:#bbb;--kit-ink:#000;--red:#B00;--amber:#850;--ok:#060}body.ll,body.ll .panel,body.ll .due li{background:#fff!important;color:#000!important}body.ll .due .m,body.ll .panel .sub{color:#333!important}}

@@ -1,13 +1,15 @@
 /* Survive Labs brand system: shared by every page.
    Idea: everything gets "marked up". Highlighter sweeps, pen circles, margin notes and ticks draw themselves as you scroll. */
-@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Caveat:wght@500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
 
+@font-face{font-family:"Covered By Your Grace";src:url(/assets/fonts/covered.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cedarville Cursive";src:url(/assets/fonts/cedarville.woff2) format("woff2");font-display:swap}
 :root{
   --paper:#F6F7F9; --white:#FFFFFF; --ink:#0E1525; --ink2:#2A3245; --mut:#5B6375; --rule:#DCE0E7;
   --hl:#A9CDFF; --pen:#1F6FFF; --pen-deep:#0A52D6; --glow:#1E86FF;
   --charcoal:#0E1117; --charcoal2:#161B26; --chalk:#ECECEF;
   --mint:#2BD4A0; --mint-soft:#BDF3E0; --sky:#9FD2FF; --rose:#FFC2C2; --lilac:#D6C8FF; --butter:#FFF0A6;
-  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;
   --hand:"Caveat","Bradley Hand",cursive;
   --doc:"Newsreader",Georgia,serif;
   --ease:cubic-bezier(.2,.75,.15,1);
@@ -64,8 +66,9 @@ a{color:inherit}
 /* ---------- footer (every page) ---------- */
 .sl-foot{background:#0B0C0F;color:#C9CEDA;padding:80px 0 40px;font-size:15px}
 .sl-foot .top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
-.sl-foot .big{font:800 clamp(30px,3.4vw,44px)/1.05 var(--sans);letter-spacing:-.035em;color:#fff;margin:0 0 18px}
-.sl-foot h4{color:#fff;font-size:14px;margin:0 0 14px;font-weight:700}
+.sl-foot{font-family:Archivo,system-ui,sans-serif}
+.sl-foot .big{font:600 clamp(28px,3vw,40px)/1.06 Archivo,system-ui,sans-serif;font-stretch:116%;letter-spacing:-.04em;color:#fff;margin:0 0 18px}
+.sl-foot h4{color:#fff;font-size:14px;margin:0 0 14px;font-weight:650}
 .sl-foot a{display:block;text-decoration:none;color:#C9CEDA;margin:0 0 9px}
 .sl-foot a:hover{color:#fff}
 .sl-foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;font-size:13px;color:#8D94A6}
@@ -110,9 +113,9 @@ html,body{overflow-x:clip}
 /* sticky mobile buy bar (added by /assets/m-cta.js) */
 .m-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,18,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.1);transform:translateY(110%);transition:transform .25s ease}
 .m-cta.on{transform:none}
-.m-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;font:800 16px/1.1 var(--sans,system-ui);text-decoration:none;text-align:center;padding:0 10px}
-.m-cta a.a{background:#FFE600;color:#0A0A0A;box-shadow:0 6px 20px rgba(255,230,0,.35)}
-.m-cta a.b{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.m-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;font:650 16px/1.1 var(--sans,system-ui);text-decoration:none;text-align:center;padding:0 10px}
+.m-cta a.a{background:#fff;color:#0B0C0F}
+.m-cta a.b{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.42)}
 @media (max-width:820px){.m-cta{display:flex}body.has-mcta{padding-bottom:84px}}
 @media (prefers-reduced-motion:reduce){.m-cta{transition:none}}
 @media (max-width:820px){footer a{display:inline-block;padding-top:11px;padding-bottom:11px}}
