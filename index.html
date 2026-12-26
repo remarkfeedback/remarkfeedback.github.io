@@ -51,25 +51,56 @@
 .hx h1 .nb{white-space:nowrap}
 .hx-lede{max-width:56ch;margin:22px auto 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#A9B1C2}
 .hx .deck-title{font-size:clamp(32px,4vw,58px);font-weight:600;font-stretch:120%;letter-spacing:-.045em;line-height:1.04;color:#fff;margin:0 0 clamp(20px,3vw,44px);padding:0 20px}
-/* products as windows: a title bar and the page itself; click and the window opens */
-.hx .tl-w .deck-title{margin:0 0 clamp(26px,3.4vw,48px);padding:0}
+/* live windows: every product at work on one desk */
 .tl-w{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
-.wins{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
-.win-t{display:block;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;background:#0F1114;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px -18px rgba(0,0,0,.9);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
-.win-t.w6{grid-column:span 6}.win-t.w4{grid-column:span 4}
-.wb{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:#15171B;border-bottom:1px solid rgba(255,255,255,.1)}
+.dk-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 70px;align-items:end;margin-bottom:clamp(26px,3.4vw,48px)}.hx .dk-h .deck-title{margin:0;padding:0}.dk-h p{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#B4BCCB}
+.desk{position:relative;height:850px}
+.lw{position:absolute;display:block;color:#fff;text-decoration:none;border-radius:10px;overflow:hidden;background:#0F1114;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 60px -20px #000,0 8px 18px -8px rgba(0,0,0,.8);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .3s;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.lw.w-dm{left:0;top:30px;width:39%;z-index:3}.lw.w-rm{left:33%;top:0;width:37%;z-index:2}.lw.w-gp{right:0;top:70px;width:32%;z-index:4}
+.lw.w-th{left:1%;top:400px;width:36%;z-index:5}.lw.w-tl{left:39.5%;top:350px;width:26%;z-index:6}.lw.w-ll{right:2%;top:440px;width:30%;z-index:3}.lw.w-ps{left:41%;top:690px;width:24%;z-index:1}
+.wb{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;background:#17191E;border-bottom:1px solid rgba(255,255,255,.1)}
 .wb i{flex:none;width:18px;height:18px;display:block}.wb i img,.wb i svg{width:100%;height:100%;display:block;border-radius:4px;object-fit:contain}
-.wb b{font-size:15.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-.wb em{margin-left:auto;font-style:normal;font-size:13.5px;color:#8C96AB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.wv{display:block;aspect-ratio:16/10;overflow:hidden;background:#08090B}.wv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.win-t.off .wv img{opacity:.5}
-@media (hover:hover){.win-t:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,255,255,.42),0 28px 50px -20px #000}.win-t:hover .wv img{transform:scale(1.025)}}
-.win-t:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.win-x{position:fixed;z-index:9998;margin:0;border-radius:10px;overflow:hidden;background:#08090B 50% 0/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.3);transition:left .5s cubic-bezier(.7,0,.2,1),top .5s cubic-bezier(.7,0,.2,1),width .5s cubic-bezier(.7,0,.2,1),height .5s cubic-bezier(.7,0,.2,1),border-radius .5s}
-.win-x::after{content:"";position:absolute;inset:0;background:#050506;opacity:0;transition:opacity .3s .25s}.win-x.go{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0}.win-x.go::after{opacity:1}
-@media (max-width:900px){.win-t.w4{grid-column:span 6}.win-t.w4:nth-child(5){grid-column:span 12}}
-@media (max-width:620px){.win-t.w6,.win-t.w4,.win-t.w4:nth-child(5){grid-column:span 12}.wb em{font-size:13px}}
-@media (prefers-reduced-motion:reduce){.win-t,.wv img{transition:none}}
+.wb b{font-size:15px;font-weight:600;white-space:nowrap}.wb em{margin-left:auto;font-style:normal;font-size:13px;color:#8C96AB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lb{position:relative;display:block;height:262px;padding:20px;font-size:14px;line-height:1.45;overflow:hidden}.lb span,.lb b,.lb em,.lb u,.lb i,.lb small{transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1),background-color .45s,color .45s,box-shadow .45s}
+.lw.top{z-index:30!important}
+@media (hover:hover){.lw:hover{transform:translateY(-5px);box-shadow:0 0 0 1px rgba(255,255,255,.45),0 40px 70px -22px #000;z-index:30}}
+.lw:focus-visible{outline:3px solid #fff;outline-offset:3px;z-index:30}
+.lw.off .lb{opacity:.5}
+/* Doorman */
+.w-dm .lb{background:#0B0C0F}.bub{display:block;background:#1F2228;border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:15px;line-height:1.5;max-width:92%}
+.bub u{text-decoration:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:40%;box-shadow:0 0 0 0 #E0201B00;padding:1px 3px;margin:0 -3px}.s2 .m1,.s3 .m2,.s4 .m3{box-shadow:0 0 0 2px #E0201B}
+.scan{position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(#7C3AED00,#7C3AED55);border-bottom:1px solid #A78BFA;opacity:0;transform:translateY(-50px)}.s1 .scan{opacity:1;transform:translateY(210px);transition:transform 1.6s linear,opacity .2s}.s3 .scan{opacity:0}
+.vd{position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;opacity:0;transform:translateY(8px)}.vd i{width:10px;height:10px;border-radius:50%;background:#E0201B;flex:none}.s5 .vd{opacity:1;transform:none}
+/* Remark */
+.w-rm .lb{padding:0;display:grid;grid-template-columns:minmax(0,1fr) 132px;background:#fff;color:#1B1D22}.pp{display:block;padding:18px 18px 0;font:400 13.5px/1.6 Newsreader,Georgia,serif}.pp>b{display:block;font:500 15px/1.3 Newsreader,Georgia,serif;margin-bottom:8px}.pp .ln{display:block;margin-bottom:8px}
+.pp u{text-decoration:none;border-radius:3px}.s2 .h1,.s5 .h2{background:#FFD6BD}.pp em{font:600 11.5px/1.4 Archivo,system-ui,sans-serif;font-style:normal;background:#FFD6BD;color:#8a3a0c;border-radius:3px;padding:2px 6px;display:none}.s3 .c1,.s6 .c2{display:inline}
+.rl{display:flex;flex-direction:column;gap:7px;background:#1B1D22;padding:14px 10px;color:#ECECEF;font-size:11.5px;line-height:1.3}.rl span{display:block;border:1px solid #3A3D46;border-radius:7px;padding:8px 9px}.s1 .b1,.s4 .b2{border-color:#FF6A1F;background:rgba(255,106,31,.22)}.s3 .b1,.s6 .b2{opacity:.4;background:none;border-color:#3A3D46}
+/* Grandope */
+.w-gp .lb{background:#0B0C0F;display:grid;place-items:center;padding-bottom:54px}.shape{display:flex;align-items:center;justify-content:center;gap:10px;width:132px;height:132px;border-radius:14px;background:#F4EFE6;overflow:hidden;transition:width .7s cubic-bezier(.6,0,.2,1),height .7s cubic-bezier(.6,0,.2,1),border-radius .7s,background-color .7s!important}
+.shape img{width:88px;height:88px;display:block;transition:width .7s,height .7s}.shape b{font-size:0;font-weight:700;letter-spacing:-.04em;color:#fff;opacity:0}
+.s1 .shape{border-radius:50%;width:140px;height:140px}.s2 .shape{width:290px;max-width:92%;height:104px;border-radius:6px;background:#0B3A44}.shape .i1{display:none}.s2 .shape .i0{display:none}.s2 .shape .i1{display:block;width:62px;height:62px}.s3 .shape .i0{display:block}.s3 .shape .i1{display:none}.s2 .shape b{font-size:34px;opacity:1}
+.s3 .shape{width:44px;height:44px;border-radius:10px;background:#F4EFE6}.s3 .shape img{width:32px;height:32px}.s3 .shape b{font-size:0;opacity:0}
+.lbl{position:absolute;left:0;right:0;bottom:20px;height:20px;text-align:center;font-size:14px;color:#B4BCCB}.lbl span{position:absolute;left:0;right:0;opacity:0}.lbl .l0{opacity:1}.s1 .l0{opacity:0}.s1 .l1{opacity:1}.s2 .l1{opacity:0}.s2 .l2{opacity:1}.s3 .l2{opacity:0}.s3 .l3{opacity:1}
+/* Themely */
+.w-th .lb{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.4px);background-size:16px 16px}
+.qs,.ts{display:flex;flex-direction:column;gap:9px}.q{display:block;background:#fff;color:#1B1D22;border-radius:4px;padding:9px 11px;font:400 13px/1.4 Newsreader,Georgia,serif;box-shadow:inset 4px 0 0 #D5D8DF}
+.s1 .q1{background:#C9F2DF;box-shadow:inset 4px 0 0 #2BD4A0}.s2 .q2{background:#CFE4FF;box-shadow:inset 4px 0 0 #5AA2F5}.s3 .q3{background:#FFD3DC;box-shadow:inset 4px 0 0 #F0708B}
+.t{display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.25;padding:9px 9px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);opacity:.35}.t i{width:9px;height:9px;border-radius:3px;flex:none;background:#2BD4A0}.t2 i{background:#5AA2F5}.t3 i{background:#F0708B}.t b{margin-left:auto;font-weight:600;opacity:0}
+.s1 .t1,.s2 .t2,.s3 .t3{opacity:1;background:rgba(255,255,255,.06)}.s1 .t1 b,.s2 .t2 b,.s3 .t3 b{opacity:1}
+/* Seller tools */
+.w-tl .lb{display:flex;flex-direction:column;justify-content:center;gap:0;font-size:14.5px}.w-tl .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}.w-tl .r b{font-weight:600;font-variant-numeric:tabular-nums}
+.w-tl .r1,.w-tl .r2,.w-tl .r3{opacity:0;transform:translateY(6px)}.s1 .r1,.s2 .r2,.s3 .r3{opacity:1;transform:none}.w-tl .r1 b,.w-tl .r2 b,.w-tl .r3 b{color:#B4BCCB}
+.w-tl .tot{border:0;margin-top:10px;padding:11px 12px;border-radius:8px;background:#1B1D22;opacity:.3}.w-tl .tot b{font-size:19px}.s4 .tot{opacity:1;background:#FFE14D;color:#14110A}
+/* Landlord tools */
+.w-ll .lb{display:flex;flex-direction:column;gap:9px;justify-content:center}.w-ll .c{display:flex;align-items:center;gap:12px;padding:9px 11px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.w-ll .c small{display:block;font-size:12px;color:#8C96AB}
+.w-ll .c i{flex:none;width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #5FD3A2;background:no-repeat 50%/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4l2.6 2.6L10 3.4' fill='none' stroke='%230B0C0F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.s1 .c1 i,.s2 .c2 i,.s3 .c3 i{background-color:#5FD3A2}.w-ll .ok{font-size:13px;color:#5FD3A2;font-weight:600;opacity:0;padding-left:2px}.s4 .ok{opacity:1}
+/* Privasweep */
+.w-ps .lb{height:110px;display:flex;flex-direction:column;gap:9px}.w-ps .bar{display:block;height:10px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.12)}.w-ps .pz{font-size:13px;color:#FFE600;margin-top:auto}
+.win-x{position:fixed;z-index:9998;border-radius:10px;background:#0F1114;box-shadow:0 0 0 1px rgba(255,255,255,.3);transition:left .5s cubic-bezier(.7,0,.2,1),top .5s cubic-bezier(.7,0,.2,1),width .5s cubic-bezier(.7,0,.2,1),height .5s cubic-bezier(.7,0,.2,1),border-radius .5s,background-color .4s .15s}.win-x.go{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0;background:#050506}
+@media (max-width:1100px){.desk{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.desk .lw{position:relative;left:auto!important;right:auto!important;top:auto!important;width:auto!important;transform:none!important}.lw.w-ps{grid-column:span 2}}
+@media (max-width:700px){.dk-h{grid-template-columns:minmax(0,1fr)}.desk{grid-template-columns:minmax(0,1fr);gap:14px}.lw.w-ps{grid-column:auto}.lb{height:250px;padding:18px}.w-rm .lb{height:300px}.w-rm .lb{grid-template-columns:minmax(0,1fr) 118px}.w-th .lb{grid-template-columns:minmax(0,1fr) 128px}}
+@media (prefers-reduced-motion:reduce){.lb *,.lw{transition:none!important}}
 /* flagship */
 .fx{position:relative;overflow:hidden;background:#0B0C0F;color:#fff;min-height:min(100vh,900px);display:grid;align-items:center}
 .fx-s{position:absolute;inset:0;width:100%;height:100%}.fx-sm{display:none}
@@ -177,15 +208,15 @@
 </section>
 <section class="hx" data-dark>
   <div class="tl-w" id="products">
-    <h2 class="deck-title">Everything we make</h2>
-    <div class="wins" role="list">
-      <a class="win-t w6" role="listitem" href="/grandope/" style="--c:#FF3B4E" aria-label="Grandope: Your business, ready to open"><span class="wb"><i><img src="/grandope/mark.png?v=8" alt=""></i><b>Grandope</b><em>Your business, ready to open</em></span><span class="wv"><img src="/assets/home/tiles/grandope.webp?v=3" width="1040" height="650" alt="" loading="lazy"></span></a>
-      <a class="win-t w6" role="listitem" href="/doorman/" style="--c:#9B6BFF" aria-label="Doorman: Scam checker"><span class="wb"><i><img src="/doorman/mark.png?v=2" alt=""></i><b>Doorman</b><em>Scam checker</em></span><span class="wv"><img src="/assets/home/tiles/doorman.webp?v=3" width="1040" height="650" alt="" loading="lazy"></span></a>
-      <a class="win-t w4" role="listitem" href="/remark/" style="--c:#FF6A1F" aria-label="Remark: Marking in Google Docs"><span class="wb"><i><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></i><b>Remark</b><em>Marking in Google Docs</em></span><span class="wv"><img src="/assets/home/tiles/remark.webp?v=3" width="1040" height="650" alt="" loading="lazy"></span></a>
-      <a class="win-t w4" role="listitem" href="/themely/" style="--c:#2BD4A0" aria-label="Themely: Interviews into themes"><span class="wb"><i><img src="/themely/mark.svg" alt=""></i><b>Themely</b><em>Interviews into themes</em></span><span class="wv"><img src="/assets/home/tiles/themely.webp?v=3" width="1040" height="650" alt="" loading="lazy"></span></a>
-      <a class="win-t w4" role="listitem" href="/landlords/" style="--c:#5FD3A2" aria-label="Landlord tools: For landlords in England"><span class="wb"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></i><b>Landlord tools</b><em>For landlords in England</em></span><span class="wv"><img src="/assets/home/tiles/landlords.webp?v=3" width="1040" height="650" alt="" loading="lazy"></span></a>
-      <a class="win-t w6" role="listitem" href="/tools/" style="--c:#FFD84D" aria-label="Seller tools: For online resellers"><span class="wb"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Seller tools</b><em>For online resellers</em></span><span class="wv"><img src="/assets/home/tiles/tools.webp?v=3" width="1040" height="650" alt="" loading="lazy"></span></a>
-      <a class="win-t w6 off" role="listitem" href="/privacy-sweep/" style="--c:#FFE600" aria-label="Privasweep: Paused for a short while"><span class="wb"><i><img src="/privacy-sweep/logo.svg" alt=""></i><b>Privasweep</b><em>Paused for a short while</em></span><span class="wv"><img src="/assets/home/tiles/privasweep.webp?v=3" width="1040" height="650" alt="" loading="lazy"></span></a>
+    <div class="dk-h"><h2 class="deck-title">Everything we make</h2><p>Each window is the product at work. Click one to open it.</p></div>
+    <div class="desk" id="desk" role="list">
+      <a class="lw w-dm" role="listitem" href="/doorman/" style="--c:#9B6BFF" data-n="8" data-ms="900" aria-label="Doorman: Scam checker"><span class="wb"><i><img src="/doorman/mark.png?v=2" alt=""></i><b>Doorman</b><em>Scam checker</em></span><span class="lb" aria-hidden="true"><span class="bub">Royal Mail: we tried to deliver your parcel but no one was in. Pay the <u class="m1">£1.45</u> fee <u class="m2">within 24 hours</u> to arrange redelivery: <u class="m3">royalmail-redelivery.top/pay</u></span><span class="scan"></span><span class="vd"><i></i>7 warning signs. Likely a scam.</span></span></a>
+      <a class="lw w-rm" role="listitem" href="/remark/" style="--c:#FF6A1F" data-n="8" data-ms="900" aria-label="Remark: Marking in Google Docs"><span class="wb"><i><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></i><b>Remark</b><em>Marking in Google Docs</em></span><span class="lb" aria-hidden="true"><span class="pp"><b>How does Shakespeare present ambition in Macbeth?</b><span class="ln">Shakespeare presents ambition as a dangerous force. <u class="h1">When Macbeth hears the witches, he immediately thinks about murder.</u> <em class="c1">Jordan, strong point, backed up with evidence.</em></span><span class="ln"><u class="h2">This shows she wants power so much.</u> <em class="c2">Jordan, explain how your evidence proves your point.</em></span></span><span class="rl"><span class="b1">WWW: Strong point</span><span class="b2">EBI: Explain evidence</span><span>EBI: Wider vocabulary</span></span></span></a>
+      <a class="lw w-gp" role="listitem" href="/grandope/" style="--c:#FF3B4E" data-n="5" data-ms="1500" aria-label="Grandope: Your business, ready to open"><span class="wb"><i><img src="/grandope/mark.png?v=8" alt=""></i><b>Grandope</b><em>Your business, ready to open</em></span><span class="lb" aria-hidden="true"><span class="shape"><img class="i0" src="/assets/home/saltway-mark.webp" alt="" width="240" height="240"><img class="i1" src="/assets/home/saltway-teal.webp" alt="" width="240" height="240"><b>Saltway</b></span><span class="lbl"><span class="l0">One logo</span><span class="l1">Profile picture</span><span class="l2">Facebook cover</span><span class="l3">Browser tab</span></span></span></a>
+      <a class="lw w-th" role="listitem" href="/themely/" style="--c:#2BD4A0" data-n="7" data-ms="900" aria-label="Themely: Interviews into themes"><span class="wb"><i><img src="/themely/mark.svg" alt=""></i><b>Themely</b><em>Interviews into themes</em></span><span class="lb" aria-hidden="true"><span class="qs"><span class="q q1">&ldquo;My sister handles most of it. It felt safer.&rdquo;</span><span class="q q2">&ldquo;They froze my account for two weeks.&rdquo;</span><span class="q q3">&ldquo;I felt completely powerless.&rdquo;</span></span><span class="ts"><span class="t t1"><i></i>Family support<b>1</b></span><span class="t t2"><i></i>Trust in institutions<b>1</b></span><span class="t t3"><i></i>Loss of control<b>1</b></span></span></span></a>
+      <a class="lw w-tl" role="listitem" href="/tools/" style="--c:#FFD84D" data-n="7" data-ms="900" aria-label="Seller tools: For online resellers"><span class="wb"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Seller tools</b><em>For online resellers</em></span><span class="lb" aria-hidden="true"><span class="r"><span>Sold for</span><b>£24.00</b></span><span class="r r1"><span>Selling fees</span><b>&minus;£3.12</b></span><span class="r r2"><span>Postage</span><b>&minus;£3.46</b></span><span class="r r3"><span>What you paid</span><b>&minus;£6.00</b></span><span class="r tot"><span>You keep</span><b>£11.42</b></span></span></a>
+      <a class="lw w-ll" role="listitem" href="/landlords/" style="--c:#5FD3A2" data-n="7" data-ms="900" aria-label="Landlord tools: For landlords in England"><span class="wb"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></i><b>Landlord tools</b><em>For landlords in England</em></span><span class="lb" aria-hidden="true"><span class="c c1"><i></i><span>Gas safety check<small>Due in 12 days</small></span></span><span class="c c2"><i></i><span>Electrical report<small>Valid for 3 more years</small></span></span><span class="c c3"><i></i><span>Written statement<small>Sent to tenant</small></span></span><span class="ok">Nothing overdue</span></span></a>
+      <a class="lw w-ps off" role="listitem" href="/privacy-sweep/" style="--c:#FFE600" data-n="0" data-ms="900" aria-label="Privasweep: Paused for a short while"><span class="wb"><i><img src="/privacy-sweep/logo.svg" alt=""></i><b>Privasweep</b><em>Privacy check</em></span><span class="lb" aria-hidden="true"><span class="bar" style="width:62%"></span><span class="bar" style="width:84%"></span><span class="bar" style="width:48%"></span><span class="pz">Paused for a short while</span></span></a>
     </div>
   </div>
 </section>
@@ -303,13 +334,26 @@
   reset.addEventListener('click',function(){paper.innerHTML=orig;used=[];bs.forEach(function(b){b.disabled=false});reset.hidden=true;st.textContent=first});
 })();
 (function(){var f=document.getElementById('doorman');if(!('IntersectionObserver'in window)){f.classList.add('seen');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('seen');o.disconnect()}},{threshold:.35});o.observe(f)})();
-(function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [].forEach.call(document.querySelectorAll('.win-t'),function(a){a.addEventListener('click',function(e){
-    if(still||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
-    var v=a.querySelector('.wv'),r=v.getBoundingClientRect(),x=document.createElement('div');x.className='win-x';
-    x.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;background-image:url('+v.querySelector('img').currentSrc+')';
-    document.body.appendChild(x);void x.offsetWidth;x.classList.add('go');try{sessionStorage.setItem('sl-wipe','1')}catch(_){}
-    setTimeout(function(){location.href=a.href},560)})});
+(function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches,desk=document.getElementById('desk');if(!desk)return;
+  var ws=[].slice.call(desk.querySelectorAll('.lw')),free=matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)');
+  // each window steps through its own little job, then starts again
+  ws.forEach(function(w,k){var n=+w.dataset.n,b=w.querySelector('.lb'),i=0,t=0;if(!n)return;
+    function set(v){i=v;for(var q=1;q<=n;q++)b.classList.toggle('s'+q,q<=v)}
+    if(still){set(n);return}
+    function tick(){set(i>=n+2?0:i+1)}
+    w._go=function(on){clearInterval(t);if(on)t=setInterval(tick,+w.dataset.ms||900)};setTimeout(function(){set(0)},0);w._k=k});
+  if(!still){if('IntersectionObserver'in window)ws.forEach(function(w){new IntersectionObserver(function(es){if(w._go)w._go(es[0].isIntersecting)},{threshold:.35}).observe(w)});else ws.forEach(function(w){if(w._go)w._go(true)})}
+  // drag a window about with the mouse; a plain click opens it
+  var z=31;ws.forEach(function(w){var sx,sy,ox=0,oy=0,moved=false,down=false;
+    w.addEventListener('pointerdown',function(e){if(!free.matches||e.button!==0)return;down=true;moved=false;sx=e.clientX-ox;sy=e.clientY-oy;w.style.zIndex=++z});
+    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.abs(dx-ox)+Math.abs(dy-oy)<6)return;moved=true;ox=dx;oy=dy;w.style.transition='none';w.style.transform='translate('+ox+'px,'+oy+'px)'});
+    addEventListener('pointerup',function(){if(down){down=false;w.style.transition=''}});
+    w.addEventListener('dragstart',function(e){e.preventDefault()});
+    w.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false;return}
+      if(still||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
+      var r=w.getBoundingClientRect(),x=document.createElement('div');x.className='win-x';x.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+      document.body.appendChild(x);void x.offsetWidth;x.classList.add('go');try{sessionStorage.setItem('sl-wipe','1')}catch(_){}
+      setTimeout(function(){location.href=w.href},560)})});
   addEventListener('pageshow',function(e){if(e.persisted){var x=document.querySelector('.win-x');if(x)x.remove()}});
 })();
 </script>
