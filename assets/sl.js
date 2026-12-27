@@ -73,27 +73,16 @@
   });
 
   // ---------- page transition: the page fades to black and the next one comes up out of it; the bar stays put ----------
-  const wipe = document.createElement('div'), root = document.documentElement;
-  wipe.className = 'sl-wipe'; wipe.setAttribute('aria-hidden', 'true'); wipe.appendChild(document.createElement('i'));
+  const wipe = document.createElement('div');
+  wipe.className = 'sl-wipe'; wipe.setAttribute('aria-hidden', 'true');
   const arriving = !reduce && sessionStorage.getItem('sl-wipe') === '1';
   sessionStorage.removeItem('sl-wipe');
-  if (arriving) { wipe.classList.add('cover'); root.classList.add('sl-pre'); }
-  root.appendChild(wipe);
-  const centre = () => { root.style.setProperty('--sx', innerWidth / 2 + 'px'); root.style.setProperty('--sy', scrollY + innerHeight / 2 + 'px'); };
-  // the new page comes out of the black hole as it closes
+  if (arriving) wipe.classList.add('cover');
+  document.documentElement.appendChild(wipe);
   if (arriving) addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => {
-    centre(); root.classList.remove('sl-pre'); root.classList.add('sl-spit'); wipe.classList.remove('cover'); wipe.classList.add('out');
-    setTimeout(() => { root.classList.remove('sl-spit'); if (window.__slUpdate) window.__slUpdate(); }, 900);
+    wipe.classList.remove('cover'); wipe.classList.add('out');
   })));
-  // bars that are fixed to the screen stay where they are while the page is pulled in
-  let pinned = [];
-  const pin = () => document.querySelectorAll('.sl-nav,.m-cta').forEach(el => {
-    if (getComputedStyle(el).position !== 'fixed') return; const r = el.getBoundingClientRect(); pinned.push([el, el.getAttribute('style')]);
-    el.style.cssText += ';position:absolute;top:' + (scrollY + r.top) + 'px;left:' + r.left + 'px;width:' + r.width + 'px;right:auto;bottom:auto';
-  });
-  addEventListener('pageshow', e => { if (!e.persisted) return; wipe.className = 'sl-wipe'; root.classList.remove('sl-suck', 'sl-spit', 'sl-pre');
-    pinned.forEach(([el, st]) => st == null ? el.removeAttribute('style') : el.setAttribute('style', st)); pinned = []; });
-  if (!reduce) addEventListener('load', () => setTimeout(() => { new Image().src = '/assets/home/blackhole.webp'; }, 600));
+  addEventListener('pageshow', e => { if (e.persisted) wipe.className = 'sl-wipe'; });
 
   // ---------- opening moment, once per visit: the mouse's left button clicks and the site opens out from the click ----------
   let seen = true; try { seen = sessionStorage.getItem('sl-intro') === '1'; sessionStorage.setItem('sl-intro', '1'); } catch (e) {}
@@ -138,7 +127,7 @@
     if (url.pathname === location.pathname && url.hash) return; // same-page anchor
     e.preventDefault();
     sessionStorage.setItem('sl-wipe', '1');
-    centre(); pin(); root.classList.add('sl-suck'); wipe.className = 'sl-wipe in';
-    setTimeout(() => { location.href = url.href; }, 880);
+    wipe.className = 'sl-wipe in';
+    setTimeout(() => { location.href = url.href; }, 430);
   });
 })();
