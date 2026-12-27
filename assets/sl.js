@@ -128,6 +128,33 @@
     };
     requestAnimationFrame(step);
   };
+  // Browsers that cannot bend the picture of the page (Safari, so every iPhone, and Firefox): the page comes apart instead.
+  // Each piece on screen is stretched towards the hole, drawn in and swallowed, the nearest first.
+  let anims = [];
+  const shred = () => {
+    if (!document.body.animate) return;
+    const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, far = Math.hypot(cx, cy), out = [];
+    const walk = el => {
+      if (out.length > 110) return;
+      for (const c of el.children) {
+        if (c === wipe || c === hole || c === film || /^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT)$/.test(c.tagName)) continue;
+        const r = c.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
+        if (c.children.length && (r.width > W * .72 || r.height > H * .34)) walk(c); else out.push([c, r]);
+      }
+    };
+    walk(document.body);
+    out.forEach(([el, r]) => {
+      const x = r.left + r.width / 2, y = r.top + r.height / 2, dx = cx - x, dy = cy - y, d = Math.hypot(dx, dy), q = Math.min(1, d / far);
+      const a = Math.atan2(dy, dx) * 180 / Math.PI, turn = 70 + 110 * (1 - q), f = (px, py, rot, sx, sy) => 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) rotate(' + (a + rot).toFixed(1) + 'deg) scale(' + sx + ',' + sy + ') rotate(' + (-a).toFixed(1) + 'deg)';
+      if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+      try { anims.push(el.animate([
+        { transform: f(0, 0, 0, 1, 1), opacity: 1, easing: 'cubic-bezier(.5,0,.85,.4)' },
+        { offset: .5, transform: f(dx * .22, dy * .22, turn * .12, 1.45, .62), opacity: 1, easing: 'cubic-bezier(.6,0,.9,.5)' },
+        { offset: .9, transform: f(dx * .93, dy * .93, turn * .8, .5, .1), opacity: .9 },
+        { transform: f(dx, dy, turn, .02, .02), opacity: 0 }
+      ], { duration: 640 + 260 * q, delay: 40 + 620 * Math.pow(q, 1.25), fill: 'forwards' })); } catch (_) {}
+    });
+  };
   // bars that are fixed to the screen stay where they are while the page shrinks (browsers that cannot bend it)
   let pinned = [];
   const pin = () => document.querySelectorAll('.sl-nav,.m-cta').forEach(el => {
@@ -143,19 +170,19 @@
   const holeAt = ct => {
     const p = (13 + ct * 30) / 77, age = Math.min(1, (performance.now() - born) / 420), open = 1 - Math.pow(1 - age, 3);   // the film starts 13 pictures in; the dark opens from a point
     const D = 52 + 1100 * Math.pow(1 - sm(0, .26, p), 3) - 7 * sm(.2, .8, p) + 1107 * Math.pow(sm(.76, .97, p), 3);
-    const frameH = small ? 1.65 * Math.min(innerWidth, innerHeight) : Math.max(innerHeight, innerWidth * 9 / 16);
+    const dispW = small ? Math.max(innerWidth, innerHeight * 9 / 16) : Math.max(innerWidth, innerHeight * 16 / 9);          // how wide the film is drawn (it covers the screen)
     const sa = 2.598 * Math.sqrt(Math.max(0, 1 - 1 / D)) / D, far = 3 * Math.hypot(innerWidth, innerHeight);
-    const r = sa >= .98 ? far : Math.min(far, Math.tan(Math.asin(sa)) / Math.tan(10 * Math.PI / 180) * (640 / 720) * frameH * .985);
+    const r = sa >= .98 ? far : Math.min(far, Math.tan(Math.asin(sa)) / Math.tan(10 * Math.PI / 180) * dispW / 2 * .985);
     hole.style.width = hole.style.height = (p < .985 ? 2 * r * open : 0) + 'px';
-    film.style.transform = (small ? 'translate(-50%,-50%) ' : '') + 'scale(' + (.04 + .96 * open).toFixed(4) + ')';      // the whole hole, light and all, grows out of a point in the page
+    film.style.transform = 'scale(' + (.04 + .96 * open).toFixed(4) + ')';      // the whole hole, light and all, grows out of a point in the page
     // space is only seen where the page has already gone: it spreads out from the hole
-    const S = small ? frameH : Math.hypot(innerWidth, innerHeight), grow = Math.min(1, (performance.now() - born) / 1250);
-    const a = Math.min(small ? .29 * S : S, r * 2.4 * open + S * .6 * Math.pow(grow, 1.6)), b = Math.min(small ? .5 * S : S * 1.3, a + .22 * S * (.35 + grow));
+    const S = Math.hypot(innerWidth, innerHeight), grow = Math.min(1, (performance.now() - born) / 1250);
+    const a = Math.min(S, r * 2.4 * open + S * .6 * Math.pow(grow, 1.6)), b = Math.min(S * 1.3, a + .22 * S * (.35 + grow));
     film.style.webkitMaskImage = film.style.maskImage = 'radial-gradient(circle at 50% 50%,#000 ' + a.toFixed(1) + 'px,transparent ' + b.toFixed(1) + 'px)';
   };
   const track = () => { if (!film.classList.contains('on')) return; holeAt(film.currentTime || 0); requestAnimationFrame(track); };
   if (!reduce && !saver) addEventListener('load', () => setTimeout(() => {
-    film.preload = 'auto'; small = Math.min(innerWidth, innerHeight) < 600; film.classList.toggle('sq', small); film.src = '/assets/home/singularity' + (small ? '-m' : '') + '.mp4?v=2'; film.load(); if (warpOK) mkPull();
+    film.preload = 'auto'; small = innerHeight > innerWidth; film.src = '/assets/home/singularity' + (small ? '-p' : '') + '.mp4?v=3';          // an upright film for upright screens film.load(); if (warpOK) mkPull();
   }, 400));
 
   // the next page is presented: it comes back out of the middle and settles
@@ -164,7 +191,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => { centre(); root.classList.add('sl-spit'); wipe.className = 'sl-wipe out'; setTimeout(() => root.classList.remove('sl-spit'), 800); }));
   });
   addEventListener('pageshow', e => { if (!e.persisted) return; wipe.className = 'sl-wipe'; film.classList.remove('on', 'lit'); hole.classList.remove('on'); try { film.pause(); } catch (_) {}
-    root.classList.remove('sl-suck', 'sl-spit'); pinned.forEach(([el, st]) => st == null ? el.removeAttribute('style') : el.setAttribute('style', st)); pinned = []; });
+    anims.forEach(a => { try { a.cancel(); } catch (_) {} }); anims = []; root.classList.remove('sl-suck', 'sl-spit'); pinned.forEach(([el, st]) => st == null ? el.removeAttribute('style') : el.setAttribute('style', st)); pinned = []; });
 
   SL.go = href => {
     try { sessionStorage.setItem('sl-wipe', '1'); } catch (_) {}
@@ -176,7 +203,7 @@
     try { film.currentTime = 0; } catch (_) {}
     born = performance.now(); holeAt(0); film.classList.add('on'); const p = film.play(); if (p && p.catch) p.catch(() => {});
     hole.classList.add('on'); requestAnimationFrame(() => { film.classList.add('lit'); track(); });
-    if (warpOK) pull(1, 1450); else { centre(); pin(); root.classList.add('sl-suck'); }      // the page starts to give way the moment the dark opens
+    if (warpOK) pull(1, 1450); else { shred(); centre(); pin(); root.classList.add('sl-suck'); }      // the page starts to give way the moment the dark opens
     setTimeout(() => { if (!playing) leave(); }, 1050);             // the film would not start: do not leave a black screen waiting
     setTimeout(leave, 3500);
   };
