@@ -73,16 +73,16 @@
   });
 
   // ---------- page transition: the page fades to black and the next one comes up out of it; the bar stays put ----------
-  // Page change: the page twists into rings of light round a point, the rings turn edge-on with a dark sphere at
-  // their middle, and on the next page the whole thing shrinks to a small ring and is gone.
-  const wipe = document.createElement('div'), root = document.documentElement;
+  // Page change: a short film of a black hole plays over the page you are leaving. The page twists and goes dark,
+  // rings of light fill the screen, turn edge-on round a dark sphere, shrink to a small ring and go out; then the
+  // next page comes up out of the black. All of it happens before the next page is shown.
+  const wipe = document.createElement('div'), film = document.createElement('video'), root = document.documentElement;
   wipe.className = 'sl-wipe'; wipe.setAttribute('aria-hidden', 'true');
-  wipe.innerHTML = '<div class="vx"><div class="vd"><i></i></div><b></b><div class="vd n"><i></i></div></div>';
+  film.className = 'sl-film'; film.muted = true; film.playsInline = true; film.setAttribute('muted', ''); film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true'); film.preload = 'none'; film.disableRemotePlayback = true;
   const arriving = !reduce && sessionStorage.getItem('sl-wipe') === '1';
   sessionStorage.removeItem('sl-wipe');
-  const sizeIt = () => wipe.style.setProperty('--d', Math.round(Math.hypot(innerWidth, innerHeight) * 1.6) + 'px');
-  if (arriving) { sizeIt(); wipe.classList.add('vx-cover'); }
-  root.appendChild(wipe);
+  if (arriving) wipe.classList.add('cover');
+  root.append(wipe, film);
 
   // In Chrome and its relatives the page itself is twisted as the rings arrive (other browsers go straight to the rings)
   const chromium = !!(window.chrome || (navigator.userAgentData && navigator.userAgentData.brands.some(x => /Chromium/.test(x.brand))));
@@ -112,7 +112,7 @@
     return tw = { fl, img, dms, soft, k: 2 * mx / N };
   };
   const twist = () => {
-    const T = mkTwist(), W = innerWidth, H = innerHeight, D = Math.hypot(W, H), dur = 560; let t0 = 0;
+    const T = mkTwist(), W = innerWidth, H = innerHeight, D = Math.hypot(W, H), dur = 700; let t0 = 0;
     T.fl.setAttribute('width', W); T.fl.setAttribute('height', H); wipe.classList.add('tw');
     const step = now => {
       if (!t0) t0 = now; const p = Math.min(1, (now - t0) / dur), e = p * p * (3 - 2 * p), S = D * (1.1 + 1.3 * p);
@@ -122,12 +122,27 @@
     };
     requestAnimationFrame(step);
   };
-  if (!reduce) addEventListener('load', () => setTimeout(() => { new Image().src = '/assets/home/vortex.webp'; if (twistOK) mkTwist(); }, 500));
+  const saver = navigator.connection && navigator.connection.saveData;
+  if (!reduce && !saver) addEventListener('load', () => setTimeout(() => {
+    film.preload = 'auto'; film.src = '/assets/home/vortex' + (Math.min(innerWidth, innerHeight) < 600 ? '-m' : '') + '.mp4'; film.load(); if (twistOK) mkTwist();
+  }, 400));
 
-  if (arriving) addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => {
-    wipe.className = 'sl-wipe vx-out'; setTimeout(() => { wipe.className = 'sl-wipe'; }, 1000);
-  })));
-  addEventListener('pageshow', e => { if (e.persisted) wipe.className = 'sl-wipe'; });
+  if (arriving) addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'sl-wipe out'; })));
+  addEventListener('pageshow', e => { if (e.persisted) { wipe.className = 'sl-wipe'; film.classList.remove('on'); try { film.pause(); } catch (_) {} } });
+
+  SL.go = href => {
+    try { sessionStorage.setItem('sl-wipe', '1'); } catch (_) {}
+    let gone = false; const leave = () => { if (gone) return; gone = true; location.href = href; };
+    wipe.className = 'sl-wipe dim';
+    if (!film.src) { setTimeout(leave, 560); return; }             // no film (data saver, or it has not loaded): a plain fade
+    let playing = false; film.addEventListener('playing', () => { playing = true; }, { once: true });
+    film.addEventListener('ended', leave, { once: true });
+    try { film.currentTime = 0; } catch (_) {}
+    film.classList.add('on'); const p = film.play(); if (p && p.catch) p.catch(() => {});
+    if (twistOK) twist();
+    setTimeout(() => { if (!playing) leave(); }, 650);             // the film would not start: do not leave a black screen waiting
+    setTimeout(leave, 2600);
+  };
 
   // ---------- opening moment, once per visit: the mouse's left button clicks and the site opens out from the click ----------
   let seen = true; try { seen = sessionStorage.getItem('sl-intro') === '1'; sessionStorage.setItem('sl-intro', '1'); } catch (e) {}
@@ -171,8 +186,6 @@
     if (url.origin !== location.origin || /\.(pdf|xlsx|zip|png|jpg)$/i.test(url.pathname)) return;
     if (url.pathname === location.pathname && url.hash) return; // same-page anchor
     e.preventDefault();
-    sessionStorage.setItem('sl-wipe', '1');
-    sizeIt(); wipe.className = 'sl-wipe vx-in'; if (twistOK) twist();
-    setTimeout(() => { location.href = url.href; }, 1160);
+    SL.go(url.href);
   });
 })();

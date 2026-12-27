@@ -22,8 +22,8 @@
 <link rel="apple-touch-icon" href="/sl-apple-touch.png?v=3">
 <meta name="google-site-verification" content="W26_NwPSglJv8in8tf-RuLKVjtuJWu3MGSEznaRsvjc" />
 <meta name="theme-color" content="#08090B"><meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="/assets/sl.css?v=20261227e"><link rel="stylesheet" href="/assets/nav.css?v=12">
-<script src="/assets/sl.js?v=20261227e"></script>
+<link rel="stylesheet" href="/assets/sl.css?v=20261227f"><link rel="stylesheet" href="/assets/nav.css?v=12">
+<script src="/assets/sl.js?v=20261227f"></script>
 <style>
 .ds,.ct{display:none}
 .h2026{--ink:#0B0F18;--slate:#4A5366;--mute:#6B7385;--line:#E3E7EE;--mist:#F4F6F9}
@@ -412,6 +412,7 @@
   function expand(c){var href=c.getAttribute('href');if(still){location.href=href;return}
     if(c.classList.contains('lift'))return;c.classList.add('lift');deck.classList.add('lifting');setTimeout(function(){open(c,href)},330)}
   function open(c,href){
+    if(window.SL&&SL.go){SL.go(href);return}
     var r=c.querySelector('.face').getBoundingClientRect(),ex=document.createElement('div');ex.className='expander';
     ex.style.left=r.left+'px';ex.style.top=r.top+'px';ex.style.width=r.width+'px';ex.style.height=r.height+'px';
     ex.innerHTML='<span class="xl">'+c.querySelector('.pip').innerHTML+'</span>';document.body.appendChild(ex);
