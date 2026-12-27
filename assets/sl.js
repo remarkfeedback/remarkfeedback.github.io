@@ -73,9 +73,7 @@
   });
 
   // ---------- page transition: the page fades to black and the next one comes up out of it; the bar stays put ----------
-  // Page change: a short film of a black hole plays over the page you are leaving. The page twists and goes dark,
-  // rings of light fill the screen, turn edge-on round a dark sphere, shrink to a small ring and go out; then the
-  // next page comes up out of the black. All of it happens before the next page is shown.
+  // The black layer used between pages, and the pieces the opening black hole is made from.
   const wipe = document.createElement('div'), film = document.createElement('video'), hole = document.createElement('i'), root = document.documentElement;
   hole.className = 'sl-hole'; hole.setAttribute('aria-hidden', 'true');
   wipe.className = 'sl-wipe'; wipe.setAttribute('aria-hidden', 'true');
@@ -185,46 +183,17 @@
       } catch (_) {}
     });
   };
-  // bars that are fixed to the screen stay where they are while the page shrinks (browsers that cannot bend it)
-  let pinned = [];
-  const pin = () => document.querySelectorAll('.sl-nav,.m-cta').forEach(el => {
-    if (getComputedStyle(el).position !== 'fixed') return; const r = el.getBoundingClientRect(); pinned.push([el, el.getAttribute('style')]);
-    el.style.cssText += ';position:absolute;top:' + (scrollY + r.top) + 'px;left:' + r.left + 'px;width:' + r.width + 'px;right:auto;bottom:auto';
-  });
   const centre = () => { root.style.setProperty('--sx', innerWidth / 2 + 'px'); root.style.setProperty('--sy', scrollY + innerHeight / 2 + 'px'); };
-
-  const saver = navigator.connection && navigator.connection.saveData; let small = false;
-  // the black middle of the hole, drawn solid so the page disappears into it; its size follows the film's camera
+  let small = false, born = 0;
   const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  let born = 0;
-  const holeAt = ct => {
-    const p = (13 + ct * 30) / 77, age = Math.min(1, (performance.now() - born) / 1050), open = 1 - Math.pow(1 - age, 2.1);   // the film starts 13 pictures in; the hole starts as a point and swells
-    const D = 52 + 1100 * Math.pow(1 - sm(0, .26, p), 3) - 7 * sm(.2, .8, p) + 1107 * Math.pow(sm(.76, .97, p), 3);
-    const dispW = small ? Math.max(innerWidth, innerHeight * 9 / 16) : Math.max(innerWidth, innerHeight * 16 / 9);          // how wide the film is drawn (it covers the screen)
-    const sa = 2.598 * Math.sqrt(Math.max(0, 1 - 1 / D)) / D, far = 3 * Math.hypot(innerWidth, innerHeight);
-    const r = sa >= .98 ? far : Math.min(far, Math.tan(Math.asin(sa)) / Math.tan(10 * Math.PI / 180) * dispW / 2 * .985);
-    hole.style.width = hole.style.height = (p < .985 ? 2 * r * open : 0) + 'px';
-    film.style.transform = 'scale(' + (.04 + .96 * open).toFixed(4) + ')';      // the whole hole, light and all, grows out of a point in the page
-    // space is only seen where the page has already gone: it spreads out from the hole
-    const S = Math.hypot(innerWidth, innerHeight), grow = Math.min(1, (performance.now() - born) / 1500);
-    const half = Math.min(innerWidth, innerHeight) / 2, lim = half + (S * 1.3 - half) * sm(.8, 1, open);          // while the film is still small its own edges must never show
-    const b = Math.min(lim, r * 2.4 * open + S * .6 * Math.pow(grow, 1.6) + .22 * S * (.35 + grow)), a = Math.max(0, Math.min(b - .12 * half, r * 2.4 * open + S * .6 * Math.pow(grow, 1.6)));
-    film.style.webkitMaskImage = film.style.maskImage = 'radial-gradient(circle at 50% 50%,#000 ' + a.toFixed(1) + 'px,transparent ' + b.toFixed(1) + 'px)';
+
+  // Going from one page to the next: the page fades to black and the next one fades up out of it. Nothing else.
+  if (arriving) addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'sl-wipe out'; })));
+  addEventListener('pageshow', e => { if (!e.persisted) return; wipe.className = 'sl-wipe'; });
+  SL.go = href => {
+    try { sessionStorage.setItem('sl-wipe', '1'); } catch (_) {}
+    wipe.className = 'sl-wipe fade'; setTimeout(() => { location.href = href; }, 380);
   };
-  const track = () => { if (!film.classList.contains('on')) return; holeAt(film.currentTime || 0); requestAnimationFrame(track); };
-  if (!reduce && !saver) addEventListener('load', () => setTimeout(() => {
-    film.preload = 'auto'; small = innerHeight > innerWidth; film.src = '/assets/home/singularity' + (small ? '-p' : '') + '.mp4?v=3'; film.load(); if (warpOK) mkPull(); packCSS();          // an upright film for upright screens
-  }, 400));
-
-  // the next page is presented: it comes back out of the middle and settles
-  if (arriving) addEventListener('DOMContentLoaded', () => {
-    hole.classList.add('burst'); setTimeout(() => hole.classList.remove('burst'), 1300);
-    if (warpOK) { mkPull(); setTimeout(() => { wipe.className = 'sl-wipe present'; pull(-1, 1050, () => { wipe.className = 'sl-wipe'; }); }, 60); return; }
-    requestAnimationFrame(() => requestAnimationFrame(() => { centre(); shred(-1); root.classList.add('sl-spit'); wipe.className = 'sl-wipe out'; setTimeout(() => root.classList.remove('sl-spit'), 1100); }));
-  });
-  addEventListener('pageshow', e => { if (!e.persisted) return; wipe.className = 'sl-wipe'; cv.classList.remove('on'); film.classList.remove('on', 'lit', 'feed'); hole.classList.remove('on'); try { film.pause(); } catch (_) {}
-    anims.forEach(a => { try { a.cancel(); } catch (_) {} }); anims = []; root.classList.remove('sl-suck', 'sl-spit'); pinned.forEach(([el, st]) => st == null ? el.removeAttribute('style') : el.setAttribute('style', st)); pinned = []; });
-
 
   // ---------- one picture ----------
   // Where the browser allows it, the page and the hole are drawn together on one canvas, so the hole is in the page and
@@ -275,143 +244,62 @@ void main(){
     return glOK > 0;
   };
 
-  // everything the page's own look needs, gathered once the page has loaded, so a picture of it can be taken at a click
-  let cssPack = null;
-  const packCSS = async () => {
-    if (cssPack !== null || chromium) return; cssPack = '';
-    const data = async u => { try { const b = await (await fetch(u)).blob(); if (b.size > 700000) return ''; return await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(''); fr.readAsDataURL(b); }); } catch (_) { return ''; } };
-    let out = '';
-    for (const sh of [...document.styleSheets]) {
-      let rules; try { rules = sh.cssRules; } catch (_) { continue; }
-      let txt = ''; for (const r of rules) if (r.type !== 3) txt += r.cssText + '\n';
-      const urls = [...new Set([...txt.matchAll(/url\((["']?)([^"')]+)\1\)/g)].map(m => m[2]).filter(u => !/^(data:|#)/.test(u)))];
-      for (const u of urls) { let abs = ''; try { abs = new URL(u, sh.href || location.href).href; } catch (_) {} txt = txt.split(u).join((abs.indexOf(location.origin) === 0 && await data(abs)) || 'data:,'); }
-      out += txt;
-    }
-    cssPack = out + '*{animation:none!important;transition:none!important}';
-  };
-  // a picture of what is on screen right now, or nothing if it cannot be made quickly and properly
-  const snap = () => new Promise(done => {
-    if (!cssPack) return done(null);
-    const to = setTimeout(() => done(null), 900), fin = c => { clearTimeout(to); done(c); };
-    try {
-      const W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
-      const src = [...document.body.querySelectorAll('*')], body = document.body.cloneNode(true), dst = [...body.querySelectorAll('*')];
-      if (src.length !== dst.length) return fin(null);
-      const moving = new Set(); try { document.getAnimations().forEach(a => { const g = a.effect && a.effect.target; if (g) moving.add(g); }); } catch (_) {}
-      const shot = (el, w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); c.getContext('2d').drawImage(el, 0, 0, c.width, c.height); return c.toDataURL(el.tagName === 'VIDEO' ? 'image/jpeg' : 'image/webp', .84); };
-      const kill = [];
-      for (let i = 0; i < src.length; i++) {
-        const el = src[i], c = dst[i], tag = el.tagName;
-        if (/^(SCRIPT|NOSCRIPT|IFRAME|LINK|TEMPLATE|OBJECT|EMBED|SOURCE|TRACK)$/.test(tag)) { kill.push(c); continue; }
-        if (tag !== 'IMG' && tag !== 'VIDEO' && tag !== 'CANVAS' && !moving.has(el)) continue;
-        const r = el.getBoundingClientRect(), vis = r.bottom > -60 && r.top < H + 60 && r.width > 0 && r.height > 0;
-        if (tag === 'IMG') {
-          let ok = false; if (vis && el.complete && el.naturalWidth) try { const w = Math.min(el.naturalWidth, r.width * d * 1.2); c.setAttribute('src', shot(el, w, w * el.naturalHeight / el.naturalWidth)); ok = true; } catch (_) {}
-          if (!ok) c.removeAttribute('src'); c.removeAttribute('srcset'); c.removeAttribute('loading'); c.style.width = el.offsetWidth + 'px'; c.style.height = el.offsetHeight + 'px';
-        } else if (tag === 'VIDEO' || tag === 'CANVAS') {
-          const n = document.createElement('img'); for (const a of el.attributes) if (!/^(src|poster|controls|autoplay|loop|muted|playsinline|preload|width|height)$/.test(a.name)) n.setAttribute(a.name, a.value);
-          const nw = tag === 'VIDEO' ? el.videoWidth : el.width, nh = tag === 'VIDEO' ? el.videoHeight : el.height;
-          if (vis && nw && nh && (tag === 'CANVAS' || el.readyState >= 2)) try { const w = Math.min(nw, r.width * d * 1.2, 1000); n.setAttribute('src', shot(el, w, w * nh / nw)); } catch (_) {}
-          const cs = getComputedStyle(el); n.style.width = el.offsetWidth + 'px'; n.style.height = el.offsetHeight + 'px'; n.style.objectFit = cs.objectFit; n.style.display = cs.display === 'inline' ? 'inline-block' : cs.display; n.style.position = cs.position;
-          if (cs.position === 'absolute' || cs.position === 'fixed') { n.style.left = cs.left; n.style.top = cs.top; }
-          c.replaceWith(n);
-        }
-        if (moving.has(el) && vis) { const cs = getComputedStyle(el); c.style.opacity = cs.opacity; c.style.transform = cs.transform; }
-      }
-      // what lies wholly below the screen is left out, which keeps the picture small without moving anything on screen
-      const prune = (a, b, depth) => { const ak = [...a.children], bk = [...b.children]; if (ak.length !== bk.length) return;
-        ak.forEach((x, i) => { const r = x.getBoundingClientRect(), pos = getComputedStyle(x).position; if (pos === 'fixed') return;
-          if (r.top > H + 80 && r.height > 0) kill.push(bk[i]); else if (depth < 3 && r.bottom > H + 80 && x.children.length && bk[i].isConnected !== undefined) prune(x, bk[i], depth + 1); }); };
-      prune(document.body, body, 0);
-      kill.forEach(k => { try { k.remove(); } catch (_) {} });
-      const wrap = document.createElement('div'), st = document.createElement('style'), scr = document.createElement('div');
-      wrap.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml'); st.textContent = cssPack;
-      const bg = getComputedStyle(document.body).backgroundColor, bg2 = getComputedStyle(root).backgroundColor;
-      wrap.style.cssText = 'position:relative;width:' + W + 'px;height:' + H + 'px;overflow:hidden;background:' + (/rgba\(0, 0, 0, 0\)|transparent/.test(bg) ? (/rgba\(0, 0, 0, 0\)|transparent/.test(bg2) ? '#fff' : bg2) : bg);
-      scr.style.cssText = 'position:absolute;left:' + (-scrollX) + 'px;top:' + (-scrollY) + 'px;width:' + root.clientWidth + 'px';
-      scr.appendChild(body); wrap.append(st, scr);
-      const xml = new XMLSerializer().serializeToString(wrap);
-      const img = new Image(); img.onerror = () => fin(null);
-      img.onload = () => requestAnimationFrame(() => { try {
-        const c = document.createElement('canvas'); c.width = Math.round(W * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height);
-        const t = document.createElement('canvas'); t.width = t.height = 24; const tx = t.getContext('2d'); tx.drawImage(c, 0, 0, 24, 24); const px = tx.getImageData(0, 0, 24, 24).data;   // throws if the browser will not let the picture be read
-        let lo = 255, hi = 0; for (let i = 0; i < px.length; i += 4) { const v = (px[i] + px[i + 1] + px[i + 2]) / 3; lo = Math.min(lo, v); hi = Math.max(hi, v); }
-        fin(hi - lo > 10 ? c : null);                     // a blank picture is no picture
-      } catch (_) { fin(null); } });
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><foreignObject x="0" y="0" width="' + W + '" height="' + H + '">' + xml + '</foreignObject></svg>');
-    } catch (_) { fin(null); }
-  });
-  SL._snap = snap;
 
-  const glStart = () => {
-    if (!glInit()) return false;
-    const d = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); gl.viewport(0, 0, cv.width, cv.height);
-    let page = false, pullAt = 0, decided = false, dead = false;
-    // no picture of the page: the live page is bent (Chrome) or comes apart (others) underneath the canvas
-    const live = () => { if (decided) return; decided = true; setTimeout(() => { pullAt = performance.now(); wipe.className = 'sl-wipe present'; if (warpOK) pull(1, 1150); else { shred(1); centre(); pin(); root.classList.add('sl-suck'); } }, Math.max(0, born + 380 - performance.now())); };
-    snap().then(c => { if (decided) return; if (!c) return live(); try { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tPage); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); page = true; decided = true; pullAt = Math.max(performance.now(), born + 380); } catch (_) { live(); } });
-    setTimeout(live, 560);
-    const S = Math.hypot(W, H) / 2, dispW = small ? Math.max(W, H * 9 / 16) : Math.max(W, H * 16 / 9), dispH = small ? dispW * 16 / 9 : dispW * 9 / 16;
-    const draw = now => {
-      if (dead || !cv.classList.contains('on')) return;
-      const t = now - born, age = Math.min(1, t / 820), open = .02 + .98 * (1 - Math.pow(1 - age, 2.2)), ct = film.currentTime || 0, p = (13 + ct * 30) / 77;
-      const D = 52 + 1100 * Math.pow(1 - sm(0, .26, p), 3) - 7 * sm(.2, .8, p) + 1107 * Math.pow(sm(.76, .97, p), 3), sa = 2.598 * Math.sqrt(Math.max(0, 1 - 1 / D)) / D;
-      const r = p < .985 ? Math.tan(Math.asin(Math.min(.9, sa))) / Math.tan(10 * Math.PI / 180) * dispW / 2 * .985 : 0;
-      const grow = Math.min(1, t / 1500), half = Math.min(W, H) / 2, lim = half + (S * 2.6 - half) * sm(.8, 1, open);
-      const b = Math.min(lim, r * 2.4 * open + S * 1.2 * Math.pow(grow, 1.6) + .44 * S * (.35 + grow)), a = Math.max(0, Math.min(b - .12 * half, r * 2.4 * open + S * 1.2 * Math.pow(grow, 1.6)));
-      const e = pullAt ? Math.min(1, Math.max(0, (now - pullAt) / 1050)) : 0;
-      try {
-        if (film.readyState >= 2) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tFilm); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, film); }
-        gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform2f(U.uDisp, dispW * d, dispH * d); gl.uniform1f(U.uHas, page ? 1 : 0); gl.uniform1f(U.uOpen, open); gl.uniform1f(U.uR, r * d);
-        gl.uniform1f(U.uL, S * d * (.03 * sm(0, .3, e) + 1.06 * Math.pow(e, 2.5))); gl.uniform1f(U.uTw, 1.5 * Math.pow(e, 1.5)); gl.uniform1f(U.uA, a * d); gl.uniform1f(U.uB, b * d);
-        gl.uniform1f(U.uGain, .5 + .65 * sm(0, 1, age)); gl.uniform1f(U.uDim, page ? sm(.9, 1, e) : sm(.5, .95, e)); gl.uniform1f(U.uS, S * d);
-        gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      } catch (_) { dead = true; cv.classList.remove('on'); live(); return; }
-      requestAnimationFrame(draw);
-    };
-    film.classList.add('feed'); cv.classList.add('on'); requestAnimationFrame(draw); return true;
-  };
-
-  SL.go = href => {
-    try { sessionStorage.setItem('sl-wipe', '1'); } catch (_) {}
-    let gone = false; const leave = () => { if (gone) return; gone = true; location.href = href; };
-    if (!film.src) { wipe.className = 'sl-wipe dim quick'; setTimeout(leave, 560); return; }             // no film (data saver, or it has not loaded): a plain fade
-    let playing = false; film.addEventListener('playing', () => { playing = true; }, { once: true });
-    film.addEventListener('ended', leave, { once: true });
-    try { film.currentTime = 0; film.playbackRate = 1.05; } catch (_) {}
-    born = performance.now(); const p = film.play(); if (p && p.catch) p.catch(() => {});
-    setTimeout(() => { if (!playing) leave(); }, 1050);             // the film would not start: do not leave a black screen waiting
-    setTimeout(leave, 3500);
-    if (glStart()) return;
-    // no canvas to draw on: the film is laid over the page
-    wipe.className = 'sl-wipe dim'; holeAt(0); film.classList.add('on');
-    hole.classList.add('on'); requestAnimationFrame(() => { film.classList.add('lit'); track(); });
-    if (warpOK) pull(1, 1550); else { shred(1); centre(); pin(); root.classList.add('sl-suck'); }
-  };
-
-  // ---------- opening moment, once per visit: the mouse's left button clicks and the site opens out from the click ----------
+  // ---------- opening moment, once per visit ----------
+  // The site opens out of a black hole. On black, a speck of light swells into the hole and brightens; then the hole
+  // closes, and as it closes the page is let out of it. The hole is drawn on a canvas, so it needs no help from the
+  // browser to sit over the page. A tap or a key skips it; if the film cannot be had quickly the site simply fades up.
   let seen = true; try { seen = sessionStorage.getItem('sl-intro') === '1'; sessionStorage.setItem('sl-intro', '1'); } catch (e) {}
   if (!reduce && !arriving && !seen && /^\/(remark\/|themely\/|tools\/|grandope\/|doorman\/)?(index\.html)?$/.test(location.pathname)) {
-    const intro = document.createElement('div'), ring = document.createElement('div');
-    intro.className = 'sl-intro'; intro.setAttribute('aria-hidden', 'true'); ring.className = 'sl-ring'; ring.setAttribute('aria-hidden', 'true');
-    intro.innerHTML = '<div class="ms"><img src="/assets/logo/mouse-base.webp?v=2" alt="" width="535" height="775"><img class="bt" src="/assets/logo/mouse-btn.webp?v=2" alt="" width="535" height="775"></div><b>Survive Labs</b>';
-    document.documentElement.append(intro, ring);
     let done; SL.introDone = new Promise(r => done = r);
-    const ms = intro.firstElementChild, pics = [...ms.children]; let ended = false, t;
-    const finish = () => {
-      if (ended) return; ended = true; clearTimeout(t);
-      intro.classList.add('press');
-      setTimeout(() => {
-        const r = ms.getBoundingClientRect(), x = r.left + r.width * .26, y = r.top + r.height * .24;
-        intro.style.setProperty('--x', x + 'px'); intro.style.setProperty('--y', y + 'px'); ring.style.left = x + 'px'; ring.style.top = y + 'px';
-        void ring.offsetWidth; intro.classList.add('open'); ring.classList.add('open'); done();
-        setTimeout(() => { intro.remove(); ring.remove(); }, 1150);
-      }, 260);
+    const seed = document.createElement('i'); seed.className = 'sl-seed'; seed.setAttribute('aria-hidden', 'true');
+    wipe.classList.add('cover'); root.append(seed);
+    small = innerHeight > innerWidth; film.preload = 'auto'; film.src = '/assets/home/singularity' + (small ? '-p' : '') + '.mp4?v=3'; film.load();
+    let over = false, started = false, shown = false, ready = 0;
+    const off = () => { over = true; seed.remove(); cv.classList.remove('on'); film.classList.remove('feed'); try { film.pause(); } catch (_) {} };
+    const plain = () => { if (over) return; off(); if (!shown) { shown = true; wipe.className = 'sl-wipe out'; done(); } };          // no film: the site fades up
+    const show = () => {                     // the page is let out of the hole
+      if (shown) return; shown = true; done();
+      if (warpOK) { mkPull(); wipe.className = 'sl-wipe present'; pull(-1, 1150, () => { wipe.className = 'sl-wipe'; }); }
+      else { centre(); shred(-1); root.classList.add('sl-spit'); wipe.className = 'sl-wipe out'; setTimeout(() => root.classList.remove('sl-spit'), 1100); }
     };
-    Promise.race([Promise.all(pics.map(p => p.decode ? p.decode().catch(() => {}) : 0)), new Promise(r => setTimeout(r, 1500))]).then(() => { intro.classList.add('on'); if (!ended) t = setTimeout(finish, 1250); });
-    intro.addEventListener('click', finish);
-    addEventListener('keydown', finish, { once: true });
+    const start = () => {
+      if (started || over) return; started = true;
+      if (!glInit()) return plain();
+      const d = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); gl.viewport(0, 0, cv.width, cv.height);
+      const S = Math.hypot(W, H) / 2, dispW = small ? Math.max(W, H * 9 / 16) : Math.max(W, H * 16 / 9), dispH = small ? dispW * 16 / 9 : dispW * 9 / 16;
+      let playing = false; film.addEventListener('playing', () => { playing = true; seed.classList.add('go'); }, { once: true });
+      film.addEventListener('ended', () => { show(); off(); }, { once: true });
+      try { film.currentTime = 0; } catch (_) {}
+      const pr = film.play(); if (pr && pr.catch) pr.catch(plain);
+      setTimeout(() => { if (!playing) plain(); }, 1200); setTimeout(() => { show(); if (!over) off(); }, 4200);
+      film.classList.add('feed'); cv.classList.add('on');
+      const draw = now => {
+        if (over) return;
+        if (!playing) { born = now; requestAnimationFrame(draw); return; }
+        const t = now - born, age = Math.min(1, t / 1000), open = .015 + .985 * (1 - Math.pow(1 - age, 2.1)), ct = film.currentTime || 0, p = (13 + ct * 30) / 77;
+        const D = 52 + 1100 * Math.pow(1 - sm(0, .26, p), 3) - 7 * sm(.2, .8, p) + 1107 * Math.pow(sm(.76, .97, p), 3), sa = 2.598 * Math.sqrt(Math.max(0, 1 - 1 / D)) / D;
+        const r = p < .985 ? Math.tan(Math.asin(Math.min(.9, sa))) / Math.tan(10 * Math.PI / 180) * dispW / 2 * .985 : 0;
+        const grow = Math.min(1, t / 1300), half = Math.min(W, H) / 2, lim = half + (S * 2.6 - half) * sm(.8, 1, open);
+        const b = Math.min(lim, r * 2.4 * open + S * 1.2 * Math.pow(grow, 1.6) + .44 * S * (.35 + grow)), a = Math.max(0, Math.min(b - .12 * half, r * 2.4 * open + S * 1.2 * Math.pow(grow, 1.6)));
+        if (ct >= 1.36) show();
+        try {
+          if (film.readyState >= 2) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tFilm); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, film); }
+          gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform2f(U.uDisp, dispW * d, dispH * d); gl.uniform1f(U.uHas, 0); gl.uniform1f(U.uOpen, open); gl.uniform1f(U.uR, r * d);
+          gl.uniform1f(U.uL, 0); gl.uniform1f(U.uTw, 0); gl.uniform1f(U.uA, a * d); gl.uniform1f(U.uB, b * d);
+          gl.uniform1f(U.uGain, .45 + .7 * sm(0, 1, age)); gl.uniform1f(U.uDim, 1 - sm(1.36, 1.95, ct)); gl.uniform1f(U.uS, S * d);
+          gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        } catch (_) { plain(); return; }
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+    };
+    const go = () => { if (++ready === 2) start(); };
+    if (film.readyState >= 3) go(); else film.addEventListener('canplaythrough', go, { once: true });
+    if (document.readyState !== 'loading') go(); else addEventListener('DOMContentLoaded', go, { once: true });
+    setTimeout(() => { if (!started) plain(); }, 4000);                      // a slow connection does not sit on a black screen
+    const skip = () => { if (!over) { if (started) { show(); off(); } else plain(); } };
+    addEventListener('pointerdown', skip, { once: true }); addEventListener('keydown', skip, { once: true });
   }
 
   // fetch the next page as soon as someone points at or touches its link, so the change has nothing to wait for

@@ -60,7 +60,11 @@ a{color:inherit}
 .sl-wipe.dim.quick{transition:background-color .5s ease-in}
 .sl-wipe.warp{-webkit-backdrop-filter:url(#sl-pull);backdrop-filter:url(#sl-pull)}
 .sl-wipe.cover{visibility:visible;background:#000}
-.sl-wipe.out{visibility:hidden;background:rgba(0,0,0,0);transition:background-color .4s ease-out,visibility 0s .42s}
+.sl-wipe.fade{visibility:visible;background:#000;transition:background-color .34s ease-in}
+.sl-seed{position:fixed;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;z-index:9994;pointer-events:none;background:radial-gradient(circle,#fff 0,#ffd9a8 22%,rgba(255,150,60,.5) 46%,rgba(255,140,50,0) 72%);animation:sl-seed 1s ease-in-out infinite alternate}
+.sl-seed.go{animation:none;opacity:0}
+@keyframes sl-seed{from{opacity:.25;transform:scale(.6)}to{opacity:1;transform:scale(1.15)}}
+.sl-wipe.out{visibility:hidden;background:rgba(0,0,0,0);transition:background-color .5s ease-out,visibility 0s .52s}
 .sl-wipe.present{visibility:visible;background:rgba(0,0,0,0);transition:background-color .34s ease-out .1s}
 html.sl-suck,html.sl-spit{background:#000;overflow:hidden}
 html.sl-suck body{transform-origin:var(--sx,50vw) var(--sy,50vh);animation:sl-suck 1.55s cubic-bezier(.55,0,.9,.45) forwards;pointer-events:none}
@@ -99,7 +103,7 @@ html.sl-spit body{transform-origin:var(--sx,50vw) var(--sy,50vh);animation:sl-sp
   .draw path,.draw line,.draw polyline,.draw ellipse{stroke-dashoffset:0}
   .note-hand,.rise{opacity:1;transform:none}
   .lines .ln>span{transform:none}
-  .sl-wipe,.sl-film,.sl-hole,.sl-gl{display:none!important}
+  .sl-wipe,.sl-film,.sl-hole,.sl-gl,.sl-seed{display:none!important}
 }
 
 /* ---------- opening moment: the logo's left button clicks and the page opens out from it ---------- */
