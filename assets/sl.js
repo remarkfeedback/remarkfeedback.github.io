@@ -131,28 +131,58 @@
   // Browsers that cannot bend the picture of the page (Safari, so every iPhone, and Firefox): the page comes apart instead.
   // Each piece on screen is stretched towards the hole, drawn in and swallowed, the nearest first.
   let anims = [];
-  const shred = () => {
-    if (!document.body.animate) return;
-    const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, far = Math.hypot(cx, cy), out = [];
-    const walk = el => {
-      if (out.length > 110) return;
-      for (const c of el.children) {
-        if (c === wipe || c === hole || c === film || /^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT)$/.test(c.tagName)) continue;
-        const r = c.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
-        if (c.children.length && (r.width > W * .72 || r.height > H * .34)) walk(c); else out.push([c, r]);
+  // the pieces of the page that are on screen; on the way out, loose text is cut into words so it streams in word by word
+  const pieces = split => {
+    const W = innerWidth, H = innerHeight, out = [], skip = /^(SCRIPT|STYLE|LINK|TEMPLATE|NOSCRIPT|BR)$/;
+    const words = el => {
+      for (const n of [...el.childNodes]) {
+        if (n.nodeType !== 3 || !/\S/.test(n.nodeValue) || n.nodeValue.length > 420) continue;
+        const f = document.createDocumentFragment();
+        n.nodeValue.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; } const sp = document.createElement('span'); sp.style.cssText = 'display:inline-block;white-space:pre'; sp.textContent = w; f.appendChild(sp); });
+        el.replaceChild(f, n);
       }
     };
-    walk(document.body);
-    out.forEach(([el, r]) => {
-      const x = r.left + r.width / 2, y = r.top + r.height / 2, dx = cx - x, dy = cy - y, d = Math.hypot(dx, dy), q = Math.min(1, d / far);
-      const a = Math.atan2(dy, dx) * 180 / Math.PI, turn = 70 + 110 * (1 - q), f = (px, py, rot, sx, sy) => 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) rotate(' + (a + rot).toFixed(1) + 'deg) scale(' + sx + ',' + sy + ') rotate(' + (-a).toFixed(1) + 'deg)';
+    const walk = el => {
+      if (out.length > 260) return;
+      if (split && out.length < 200) words(el);
+      for (const c of el.children) {
+        if (c === wipe || c === hole || c === film || skip.test(c.tagName)) continue;
+        const r = c.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
+        const wordy = split && !c.children.length && !/^(A|BUTTON|INPUT|TEXTAREA|SELECT|IMG|VIDEO|CANVAS|svg)$/i.test(c.tagName) && /\S\s+\S/.test(c.textContent) && c.textContent.length < 420;
+        if (wordy || (c.children.length && (r.width > W * .72 || r.height > H * .34))) walk(c); else out.push([c, r]);
+      }
+    };
+    walk(document.body); return out;
+  };
+  // Browsers that cannot bend the picture of the page (Safari, so every iPhone, and Firefox): the page comes apart instead.
+  // dir 1: each piece is stretched towards the hole, wound round it and swallowed, the nearest first.
+  // dir -1: the pieces of the new page are thrown back out of the middle and land in their places.
+  const shred = dir => {
+    if (!document.body.animate) return;
+    const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, far = Math.hypot(cx, cy);
+    pieces(dir > 0).forEach(([el, r]) => {
+      const x = r.left + r.width / 2, y = r.top + r.height / 2, ox = x - cx, oy = y - cy, d = Math.hypot(ox, oy), q = Math.min(1, d / far);
+      const a = Math.atan2(-oy, -ox) * 180 / Math.PI, wind = (95 + 120 * (1 - q)) * Math.PI / 180;
+      // where the piece is after it has fallen the fraction t of the way: closer in, and carried round the hole
+      const at = (t, sx, sy) => { const k = 1 - t, th = wind * t * t, c = Math.cos(th), sn = Math.sin(th), px = cx + (ox * c - oy * sn) * k - x, py = cy + (ox * sn + oy * c) * k - y;
+        return 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) rotate(' + (a + th * 180 / Math.PI).toFixed(1) + 'deg) scale(' + sx + ',' + sy + ') rotate(' + (-a).toFixed(1) + 'deg)'; };
       if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
-      try { anims.push(el.animate([
-        { transform: f(0, 0, 0, 1, 1), opacity: 1, easing: 'cubic-bezier(.5,0,.85,.4)' },
-        { offset: .5, transform: f(dx * .22, dy * .22, turn * .12, 1.45, .62), opacity: 1, easing: 'cubic-bezier(.6,0,.9,.5)' },
-        { offset: .9, transform: f(dx * .93, dy * .93, turn * .8, .5, .1), opacity: .9 },
-        { transform: f(dx, dy, turn, .02, .02), opacity: 0 }
-      ], { duration: 640 + 260 * q, delay: 40 + 620 * Math.pow(q, 1.25), fill: 'forwards' })); } catch (_) {}
+      const fall = [
+        { transform: at(0, 1, 1), opacity: 1, easing: 'cubic-bezier(.5,0,.9,.55)' },
+        { offset: .42, transform: at(.16, 1.5, .7), opacity: 1, easing: 'linear' },
+        { offset: .72, transform: at(.58, 1.9, .34), opacity: 1, easing: 'linear' },
+        { offset: .92, transform: at(.93, .8, .1), opacity: .9, easing: 'linear' },
+        { transform: at(1, .02, .02), opacity: 0 }
+      ];
+      try {
+        if (dir > 0) anims.push(el.animate(fall, { duration: 700 + 260 * q, delay: 140 + 640 * Math.pow(q, 1.15), fill: 'forwards' }));
+        else anims.push(el.animate([
+          { transform: at(1, .02, .02), opacity: 0, easing: 'cubic-bezier(.15,.6,.3,1)' },
+          { offset: .35, transform: at(.6, 1.7, .4), opacity: 1, easing: 'cubic-bezier(.2,.6,.3,1)' },
+          { offset: .75, transform: at(.12, 1.25, .85), opacity: 1, easing: 'ease-out' },
+          { transform: at(0, 1, 1), opacity: 1 }
+        ], { duration: 620 + 260 * q, delay: 60 + 380 * Math.pow(q, 1.1), fill: 'backwards' }));
+      } catch (_) {}
     });
   };
   // bars that are fixed to the screen stay where they are while the page shrinks (browsers that cannot bend it)
@@ -168,7 +198,7 @@
   const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   let born = 0;
   const holeAt = ct => {
-    const p = (13 + ct * 30) / 77, age = Math.min(1, (performance.now() - born) / 420), open = 1 - Math.pow(1 - age, 3);   // the film starts 13 pictures in; the dark opens from a point
+    const p = (13 + ct * 30) / 77, age = Math.min(1, (performance.now() - born) / 1050), open = 1 - Math.pow(1 - age, 2.1);   // the film starts 13 pictures in; the hole starts as a point and swells
     const D = 52 + 1100 * Math.pow(1 - sm(0, .26, p), 3) - 7 * sm(.2, .8, p) + 1107 * Math.pow(sm(.76, .97, p), 3);
     const dispW = small ? Math.max(innerWidth, innerHeight * 9 / 16) : Math.max(innerWidth, innerHeight * 16 / 9);          // how wide the film is drawn (it covers the screen)
     const sa = 2.598 * Math.sqrt(Math.max(0, 1 - 1 / D)) / D, far = 3 * Math.hypot(innerWidth, innerHeight);
@@ -176,8 +206,9 @@
     hole.style.width = hole.style.height = (p < .985 ? 2 * r * open : 0) + 'px';
     film.style.transform = 'scale(' + (.04 + .96 * open).toFixed(4) + ')';      // the whole hole, light and all, grows out of a point in the page
     // space is only seen where the page has already gone: it spreads out from the hole
-    const S = Math.hypot(innerWidth, innerHeight), grow = Math.min(1, (performance.now() - born) / 1250);
-    const a = Math.min(S, r * 2.4 * open + S * .6 * Math.pow(grow, 1.6)), b = Math.min(S * 1.3, a + .22 * S * (.35 + grow));
+    const S = Math.hypot(innerWidth, innerHeight), grow = Math.min(1, (performance.now() - born) / 1500);
+    const half = Math.min(innerWidth, innerHeight) / 2, lim = half + (S * 1.3 - half) * sm(.8, 1, open);          // while the film is still small its own edges must never show
+    const b = Math.min(lim, r * 2.4 * open + S * .6 * Math.pow(grow, 1.6) + .22 * S * (.35 + grow)), a = Math.max(0, Math.min(b - .12 * half, r * 2.4 * open + S * .6 * Math.pow(grow, 1.6)));
     film.style.webkitMaskImage = film.style.maskImage = 'radial-gradient(circle at 50% 50%,#000 ' + a.toFixed(1) + 'px,transparent ' + b.toFixed(1) + 'px)';
   };
   const track = () => { if (!film.classList.contains('on')) return; holeAt(film.currentTime || 0); requestAnimationFrame(track); };
@@ -187,8 +218,9 @@
 
   // the next page is presented: it comes back out of the middle and settles
   if (arriving) addEventListener('DOMContentLoaded', () => {
+    hole.classList.add('burst'); setTimeout(() => hole.classList.remove('burst'), 1000);
     if (warpOK) { mkPull(); setTimeout(() => { wipe.className = 'sl-wipe present'; pull(-1, 780, () => { wipe.className = 'sl-wipe'; }); }, 60); return; }
-    requestAnimationFrame(() => requestAnimationFrame(() => { centre(); root.classList.add('sl-spit'); wipe.className = 'sl-wipe out'; setTimeout(() => root.classList.remove('sl-spit'), 800); }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { centre(); shred(-1); root.classList.add('sl-spit'); wipe.className = 'sl-wipe out'; setTimeout(() => root.classList.remove('sl-spit'), 900); }));
   });
   addEventListener('pageshow', e => { if (!e.persisted) return; wipe.className = 'sl-wipe'; film.classList.remove('on', 'lit'); hole.classList.remove('on'); try { film.pause(); } catch (_) {}
     anims.forEach(a => { try { a.cancel(); } catch (_) {} }); anims = []; root.classList.remove('sl-suck', 'sl-spit'); pinned.forEach(([el, st]) => st == null ? el.removeAttribute('style') : el.setAttribute('style', st)); pinned = []; });
@@ -203,7 +235,7 @@
     try { film.currentTime = 0; } catch (_) {}
     born = performance.now(); holeAt(0); film.classList.add('on'); const p = film.play(); if (p && p.catch) p.catch(() => {});
     hole.classList.add('on'); requestAnimationFrame(() => { film.classList.add('lit'); track(); });
-    if (warpOK) pull(1, 1450); else { shred(); centre(); pin(); root.classList.add('sl-suck'); }      // the page starts to give way the moment the dark opens
+    if (warpOK) pull(1, 1550); else { shred(1); centre(); pin(); root.classList.add('sl-suck'); }      // the page starts to give way the moment the dark opens
     setTimeout(() => { if (!playing) leave(); }, 1050);             // the film would not start: do not leave a black screen waiting
     setTimeout(leave, 3500);
   };
