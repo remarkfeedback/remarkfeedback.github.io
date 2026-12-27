@@ -76,13 +76,14 @@
   // Page change: a short film of a black hole plays over the page you are leaving. The page twists and goes dark,
   // rings of light fill the screen, turn edge-on round a dark sphere, shrink to a small ring and go out; then the
   // next page comes up out of the black. All of it happens before the next page is shown.
-  const wipe = document.createElement('div'), film = document.createElement('video'), root = document.documentElement;
+  const wipe = document.createElement('div'), film = document.createElement('video'), hole = document.createElement('i'), root = document.documentElement;
+  hole.className = 'sl-hole'; hole.setAttribute('aria-hidden', 'true');
   wipe.className = 'sl-wipe'; wipe.setAttribute('aria-hidden', 'true');
   film.className = 'sl-film'; film.muted = true; film.playsInline = true; film.setAttribute('muted', ''); film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true'); film.preload = 'none'; film.disableRemotePlayback = true;
   const arriving = !reduce && sessionStorage.getItem('sl-wipe') === '1';
   sessionStorage.removeItem('sl-wipe');
   if (arriving) wipe.classList.add('cover');
-  root.append(wipe, film);
+  root.append(wipe, hole, film);
 
   // The page itself is pulled into the hole. In Chrome and its relatives the picture of the page is bent, stretched
   // and wound in towards the middle, the way things fall into a black hole; other browsers shrink the page into it.
@@ -135,9 +136,18 @@
   });
   const centre = () => { root.style.setProperty('--sx', innerWidth / 2 + 'px'); root.style.setProperty('--sy', scrollY + innerHeight / 2 + 'px'); };
 
-  const saver = navigator.connection && navigator.connection.saveData;
+  const saver = navigator.connection && navigator.connection.saveData; let small = false;
+  // the black middle of the hole, drawn solid so the page disappears into it; its size follows the film's camera
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const holeAt = p => {
+    const D = 420 - 394 * (1 - Math.pow(1 - sm(0, .22, p), 2.2)) - 5 * sm(.2, .78, p) + 520 * Math.pow(sm(.80, 1, p), 2.4);
+    const frameH = small ? 1.6 * Math.min(innerWidth, innerHeight) : Math.max(innerHeight, innerWidth * 9 / 16);
+    const r = Math.tan(Math.asin(Math.min(.99, 2.598 / D))) / Math.tan(22 * Math.PI / 180) * (640 / 720) * frameH * .9;
+    hole.style.width = hole.style.height = (p > .015 && p < .985 ? 2 * r : 0) + 'px';
+  };
+  const track = () => { if (!film.classList.contains('on')) return; holeAt(film.duration ? film.currentTime / film.duration : 0); requestAnimationFrame(track); };
   if (!reduce && !saver) addEventListener('load', () => setTimeout(() => {
-    film.preload = 'auto'; film.src = '/assets/home/vortex' + (Math.min(innerWidth, innerHeight) < 600 ? '-m' : '') + '.mp4?v=2'; film.load(); if (warpOK) mkPull();
+    film.preload = 'auto'; small = Math.min(innerWidth, innerHeight) < 600; film.classList.toggle('sq', small); film.src = '/assets/home/cosmos' + (small ? '-m' : '') + '.mp4'; film.load(); if (warpOK) mkPull();
   }, 400));
 
   // the next page is presented: it comes back out of the middle and settles
@@ -145,7 +155,7 @@
     if (warpOK) { mkPull(); setTimeout(() => { wipe.className = 'sl-wipe present'; pull(-1, 780, () => { wipe.className = 'sl-wipe'; }); }, 60); return; }
     requestAnimationFrame(() => requestAnimationFrame(() => { centre(); root.classList.add('sl-spit'); wipe.className = 'sl-wipe out'; setTimeout(() => root.classList.remove('sl-spit'), 800); }));
   });
-  addEventListener('pageshow', e => { if (!e.persisted) return; wipe.className = 'sl-wipe'; film.classList.remove('on'); try { film.pause(); } catch (_) {}
+  addEventListener('pageshow', e => { if (!e.persisted) return; wipe.className = 'sl-wipe'; film.classList.remove('on'); hole.classList.remove('on'); try { film.pause(); } catch (_) {}
     root.classList.remove('sl-suck', 'sl-spit'); pinned.forEach(([el, st]) => st == null ? el.removeAttribute('style') : el.setAttribute('style', st)); pinned = []; });
 
   SL.go = href => {
@@ -157,9 +167,10 @@
     film.addEventListener('ended', leave, { once: true });
     try { film.currentTime = 0; } catch (_) {}
     film.classList.add('on'); const p = film.play(); if (p && p.catch) p.catch(() => {});
-    if (warpOK) pull(1, 980); else { centre(); pin(); root.classList.add('sl-suck'); }
+    hole.classList.add('on'); requestAnimationFrame(track);
+    setTimeout(() => { if (gone) return; if (warpOK) pull(1, 1150); else { centre(); pin(); root.classList.add('sl-suck'); } }, 260);
     setTimeout(() => { if (!playing) leave(); }, 1050);             // the film would not start: do not leave a black screen waiting
-    setTimeout(leave, 2600);
+    setTimeout(leave, 2900);
   };
 
   // ---------- opening moment, once per visit: the mouse's left button clicks and the site opens out from the click ----------
