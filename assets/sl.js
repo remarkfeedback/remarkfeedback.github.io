@@ -202,10 +202,10 @@
   const cv = document.createElement('canvas'); cv.className = 'sl-gl'; cv.setAttribute('aria-hidden', 'true'); root.append(cv);
   let gl = null, glOK = 0, U = {}, tPage = null, tFilm = null;
   const FS = `precision highp float;
-uniform sampler2D uPage,uFilm; uniform vec2 uRes,uDisp; uniform float uHas,uOpen,uR,uZ,uK,uTw,uBl,uA,uB,uGain,uDim,uS;
+uniform sampler2D uPage,uFilm; uniform vec2 uRes,uDisp,uC; uniform float uHas,uOpen,uR,uZ,uK,uTw,uBl,uA,uB,uGain,uDim,uS;
 vec2 rot(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x-s*v.y,s*v.x+c*v.y);}
 void main(){
-  vec2 p=gl_FragCoord.xy-.5*uRes; p.y=-p.y; float rho=length(p); vec2 dir=rho>0.?p/rho:vec2(0.);
+  vec2 p=gl_FragCoord.xy-.5*uRes; p.y=-p.y; p-=uC; float rho=length(p); vec2 dir=rho>0.?p/rho:vec2(0.);
   vec2 q=p/uOpen, fuv=q/uDisp+.5; vec3 F=vec3(0.);
   if(fuv.x>0.&&fuv.x<1.&&fuv.y>0.&&fuv.y<1.) F=texture2D(uFilm,fuv).rgb*uGain;
   float fm=1.-smoothstep(uA,uB,length(q)), ro=uR*uOpen, live=step(.5,ro), shadow=live*(1.-smoothstep(ro*.95,ro*.99+.01,rho));
@@ -213,7 +213,7 @@ void main(){
     // the page as a sheet pinched at the hole: uZ is how far it has spread (0 a point, 1 the whole screen), uK how hard
     // it is still pinched (1 flat), uTw how far it is still wound round
     vec3 P=vec3(0.); float cov=0., Sz=uS*uZ, th=uTw*exp(-rho/(.7*Sz)), t0=rho/Sz;
-    for(int i=0;i<5;i++){ float t=t0/(1.+uBl*float(i)); float s=uS*(t<1.?pow(t,uK):t); vec2 uv=rot(dir,-th)*s/uRes+.5;
+    for(int i=0;i<5;i++){ float t=t0/(1.+uBl*float(i)); float s=uS*(t<1.?pow(t,uK):t); vec2 uv=(rot(dir,-th)*s+uC)/uRes+.5;
       if(uv.x>=0.&&uv.x<=1.&&uv.y>=0.&&uv.y<=1.){P+=texture2D(uPage,uv).rgb;cov+=1.;} }
     P/=5.; cov/=5.;
     P*=1.-(1.-uK)*1.5*smoothstep(.5,1.05,t0);                    // the rim of the sheet falls away into the dark while it is still pinched
@@ -236,7 +236,7 @@ void main(){
       if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw 0; gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      'uPage uFilm uRes uDisp uHas uOpen uR uZ uK uTw uBl uA uB uGain uDim uS'.split(' ').forEach(n => U[n] = gl.getUniformLocation(pr, n));
+      'uPage uFilm uRes uDisp uC uHas uOpen uR uZ uK uTw uBl uA uB uGain uDim uS'.split(' ').forEach(n => U[n] = gl.getUniformLocation(pr, n));
       const tex = unit => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -330,12 +330,22 @@ void main(){
   if (!reduce && !arriving && !seen && /^\/(remark\/|themely\/|tools\/|grandope\/|doorman\/)?(index\.html)?$/.test(location.pathname)) {
     let done; SL.introDone = new Promise(r => done = r);
     const seed = document.createElement('i'); seed.className = 'sl-seed'; seed.setAttribute('aria-hidden', 'true');
-    wipe.classList.add('cover'); root.append(seed);
+    // whose site this is, shown from the first moment: the Survive Labs mouse and name under the hole
+    const brand = document.createElement('div'); brand.className = 'sl-brand'; brand.setAttribute('aria-hidden', 'true');
+    brand.innerHTML = '<img src="/assets/logo/mouse.webp" alt="" width="535" height="775"><b></b>';
+    wipe.classList.add('cover'); root.append(seed, brand); requestAnimationFrame(() => requestAnimationFrame(() => brand.classList.add('on')));
+    const unbrand = () => { if (!brand.isConnected) return; brand.classList.add('go'); setTimeout(() => brand.remove(), 420); };
+    // The hole comes in from the left and crosses to the middle as the site loads. While the film is still arriving the
+    // speck creeps along with how much of it has come; once it starts, the hole grows as it travels the rest of the way.
+    const X0 = () => -.36 * innerWidth, Y0 = () => .045 * innerHeight;
+    const creep = () => { if (started || over) return; let pr = 0; try { if (film.buffered.length && film.duration) pr = Math.min(1, film.buffered.end(film.buffered.length - 1) / film.duration); } catch (_) {}
+      seed.style.marginLeft = (-7 + X0() - .07 * innerWidth * (1 - pr)) + 'px'; seed.style.marginTop = (-7 + Y0()) + 'px'; requestAnimationFrame(creep); };
     small = innerHeight > innerWidth; film.preload = 'auto'; film.src = '/assets/home/singularity' + (small ? '-p' : '') + '.mp4?v=3'; film.load();
     let over = false, started = false, shown = false, ready = 0, pic = false, outAt = 0, told = false, pageC = null;
     const tell = () => { if (!told) { told = true; done(); } };
-    const off = () => { over = true; seed.remove(); film.classList.remove('feed'); try { film.pause(); } catch (_) {} cv.classList.add('bye'); setTimeout(() => cv.classList.remove('on', 'bye'), 320); };
-    const plain = () => { if (over) return; off(); if (!shown) { shown = true; wipe.className = 'sl-wipe out'; tell(); } };          // no film: the site fades up
+    creep();
+    const off = () => { over = true; seed.remove(); unbrand(); film.classList.remove('feed'); try { film.pause(); } catch (_) {} cv.classList.add('bye'); setTimeout(() => cv.classList.remove('on', 'bye'), 320); };
+    const plain = () => { if (over) return; off(); if (!shown) { shown = true; wipe.className = 'sl-wipe out'; tell(); } unbrand(); };          // no film: the site fades up
     const show = () => {                     // the page is let out of the hole
       if (shown) return; shown = true; tell();
       if (warpOK) { mkPull(); wipe.className = 'sl-wipe present'; pull(-1, 1150, () => { wipe.className = 'sl-wipe'; }); }
@@ -363,9 +373,11 @@ void main(){
         const b = Math.min(lim, r * 2.4 * open + S * 1.2 * Math.pow(grow, 1.6) + .44 * S * (.35 + grow)), a = Math.max(0, Math.min(b - .12 * half, r * 2.4 * open + S * 1.2 * Math.pow(grow, 1.6)));
         // With a picture of the page in hand, the page comes out of the hole as a pinch run backwards: a twisted point that
         // spreads, unwinds and flattens while the hole closes. Without one, the live page un-bends (Chrome) or its pieces are thrown out.
-        if (pic) { if (!outAt && ct >= .95) { outAt = ct; shown = true; wipe.className = 'sl-wipe'; } } else if (ct >= 1.3) show();
+        if (pic) { if (!outAt && ct >= .95) { outAt = ct; shown = true; wipe.className = 'sl-wipe'; unbrand(); } } else if (ct >= 1.3) { show(); unbrand(); }
         const e = pic && outAt ? 1 - Math.min(1, (ct - outAt) / (1.95 - outAt)) : 1;
+        const ride = Math.pow(1 - Math.min(1, t / 900), 2.4);                     // how far the hole still has to travel
         try {
+          gl.uniform2f(U.uC, X0() * ride * d, Y0() * ride * d);
           if (film.readyState >= 2) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tFilm); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, film); }
           gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform2f(U.uDisp, dispW * d, dispH * d); gl.uniform1f(U.uHas, pic && outAt ? 1 : 0); gl.uniform1f(U.uOpen, open); gl.uniform1f(U.uR, r * d);
           gl.uniform1f(U.uZ, 1 - .975 * Math.pow(e, 1.25)); gl.uniform1f(U.uK, 1 - .58 * Math.pow(e, .9)); gl.uniform1f(U.uTw, 2.4 * Math.pow(e, 1.4)); gl.uniform1f(U.uBl, .016 * e); gl.uniform1f(U.uA, a * d); gl.uniform1f(U.uB, b * d);

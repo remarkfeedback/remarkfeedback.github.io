@@ -63,6 +63,11 @@ a{color:inherit}
 .sl-wipe.fade{visibility:visible;background:#000;transition:background-color .34s ease-in}
 .sl-seed{position:fixed;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;z-index:9994;pointer-events:none;background:radial-gradient(circle,#fff 0,#ffd9a8 22%,rgba(255,150,60,.5) 46%,rgba(255,140,50,0) 72%);animation:sl-seed 1s ease-in-out infinite alternate}
 .sl-seed.go{animation:none;opacity:0}
+.sl-brand{position:fixed;left:50%;bottom:15vh;transform:translateX(-50%);z-index:9995;display:flex;align-items:center;gap:14px;pointer-events:none;opacity:0}
+.sl-brand img{display:block;height:44px;width:auto}
+.sl-brand b{display:block;width:158px;aspect-ratio:937/138;background:url(/assets/logo/word-white.webp) center/contain no-repeat}
+.sl-brand.on{opacity:1;transition:opacity .5s ease-out}
+.sl-brand.go{opacity:0;transition:opacity .35s ease-in}
 @keyframes sl-seed{from{opacity:.25;transform:scale(.6)}to{opacity:1;transform:scale(1.15)}}
 .sl-wipe.out{visibility:hidden;background:rgba(0,0,0,0);transition:background-color .5s ease-out,visibility 0s .52s}
 .sl-wipe.present{visibility:visible;background:rgba(0,0,0,0);transition:background-color .34s ease-out .1s}
@@ -104,7 +109,7 @@ html.sl-spit body{transform-origin:var(--sx,50vw) var(--sy,50vh);animation:sl-sp
   .draw path,.draw line,.draw polyline,.draw ellipse{stroke-dashoffset:0}
   .note-hand,.rise{opacity:1;transform:none}
   .lines .ln>span{transform:none}
-  .sl-wipe,.sl-film,.sl-hole,.sl-gl,.sl-seed{display:none!important}
+  .sl-wipe,.sl-film,.sl-hole,.sl-gl,.sl-seed,.sl-brand{display:none!important}
 }
 
 /* ---------- opening moment: the logo's left button clicks and the page opens out from it ---------- */
