@@ -340,7 +340,7 @@ void main(){
     const X0 = () => -.36 * innerWidth, Y0 = () => .045 * innerHeight;
     const creep = () => { if (started || over) return; let pr = 0; try { if (film.buffered.length && film.duration) pr = Math.min(1, film.buffered.end(film.buffered.length - 1) / film.duration); } catch (_) {}
       seed.style.marginLeft = (-7 + X0() - .07 * innerWidth * (1 - pr)) + 'px'; seed.style.marginTop = (-7 + Y0()) + 'px'; requestAnimationFrame(creep); };
-    small = innerHeight > innerWidth; film.preload = 'auto'; film.src = '/assets/home/singularity' + (small ? '-p' : '') + '.mp4?v=3'; film.load();
+    small = innerHeight > innerWidth; film.preload = 'auto'; film.src = '/assets/home/singularity' + (small ? '-p' : '') + '.mp4?v=4'; film.load();
     let over = false, started = false, shown = false, ready = 0, pic = false, outAt = 0, told = false, pageC = null;
     const tell = () => { if (!told) { told = true; done(); } };
     creep();
