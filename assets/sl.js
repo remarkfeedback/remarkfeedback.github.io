@@ -139,16 +139,23 @@
   const saver = navigator.connection && navigator.connection.saveData; let small = false;
   // the black middle of the hole, drawn solid so the page disappears into it; its size follows the film's camera
   const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const holeAt = p => {
+  let born = 0;
+  const holeAt = ct => {
+    const p = (13 + ct * 30) / 77, age = Math.min(1, (performance.now() - born) / 420), open = 1 - Math.pow(1 - age, 3);   // the film starts 13 pictures in; the dark opens from a point
     const D = 52 + 1100 * Math.pow(1 - sm(0, .26, p), 3) - 7 * sm(.2, .8, p) + 1107 * Math.pow(sm(.76, .97, p), 3);
     const frameH = small ? 1.65 * Math.min(innerWidth, innerHeight) : Math.max(innerHeight, innerWidth * 9 / 16);
     const sa = 2.598 * Math.sqrt(Math.max(0, 1 - 1 / D)) / D, far = 3 * Math.hypot(innerWidth, innerHeight);
     const r = sa >= .98 ? far : Math.min(far, Math.tan(Math.asin(sa)) / Math.tan(10 * Math.PI / 180) * (640 / 720) * frameH * .985);
-    hole.style.width = hole.style.height = (p > .012 && p < .985 ? 2 * r : 0) + 'px';
+    hole.style.width = hole.style.height = (p < .985 ? 2 * r * open : 0) + 'px';
+    film.style.transform = (small ? 'translate(-50%,-50%) ' : '') + 'scale(' + (.04 + .96 * open).toFixed(4) + ')';      // the whole hole, light and all, grows out of a point in the page
+    // space is only seen where the page has already gone: it spreads out from the hole
+    const S = small ? frameH : Math.hypot(innerWidth, innerHeight), grow = Math.min(1, (performance.now() - born) / 1250);
+    const a = Math.min(small ? .29 * S : S, r * 2.4 * open + S * .6 * Math.pow(grow, 1.6)), b = Math.min(small ? .5 * S : S * 1.3, a + .22 * S * (.35 + grow));
+    film.style.webkitMaskImage = film.style.maskImage = 'radial-gradient(circle at 50% 50%,#000 ' + a.toFixed(1) + 'px,transparent ' + b.toFixed(1) + 'px)';
   };
-  const track = () => { if (!film.classList.contains('on')) return; holeAt(film.duration ? film.currentTime / film.duration : 0); requestAnimationFrame(track); };
+  const track = () => { if (!film.classList.contains('on')) return; holeAt(film.currentTime || 0); requestAnimationFrame(track); };
   if (!reduce && !saver) addEventListener('load', () => setTimeout(() => {
-    film.preload = 'auto'; small = Math.min(innerWidth, innerHeight) < 600; film.classList.toggle('sq', small); film.src = '/assets/home/singularity' + (small ? '-m' : '') + '.mp4'; film.load(); if (warpOK) mkPull();
+    film.preload = 'auto'; small = Math.min(innerWidth, innerHeight) < 600; film.classList.toggle('sq', small); film.src = '/assets/home/singularity' + (small ? '-m' : '') + '.mp4?v=2'; film.load(); if (warpOK) mkPull();
   }, 400));
 
   // the next page is presented: it comes back out of the middle and settles
@@ -156,7 +163,7 @@
     if (warpOK) { mkPull(); setTimeout(() => { wipe.className = 'sl-wipe present'; pull(-1, 780, () => { wipe.className = 'sl-wipe'; }); }, 60); return; }
     requestAnimationFrame(() => requestAnimationFrame(() => { centre(); root.classList.add('sl-spit'); wipe.className = 'sl-wipe out'; setTimeout(() => root.classList.remove('sl-spit'), 800); }));
   });
-  addEventListener('pageshow', e => { if (!e.persisted) return; wipe.className = 'sl-wipe'; film.classList.remove('on'); hole.classList.remove('on'); try { film.pause(); } catch (_) {}
+  addEventListener('pageshow', e => { if (!e.persisted) return; wipe.className = 'sl-wipe'; film.classList.remove('on', 'lit'); hole.classList.remove('on'); try { film.pause(); } catch (_) {}
     root.classList.remove('sl-suck', 'sl-spit'); pinned.forEach(([el, st]) => st == null ? el.removeAttribute('style') : el.setAttribute('style', st)); pinned = []; });
 
   SL.go = href => {
@@ -167,9 +174,9 @@
     let playing = false; film.addEventListener('playing', () => { playing = true; }, { once: true });
     film.addEventListener('ended', leave, { once: true });
     try { film.currentTime = 0; } catch (_) {}
-    film.classList.add('on'); const p = film.play(); if (p && p.catch) p.catch(() => {});
-    hole.classList.add('on'); requestAnimationFrame(track);
-    setTimeout(() => { if (gone) return; if (warpOK) pull(1, 1150); else { centre(); pin(); root.classList.add('sl-suck'); } }, 520);
+    born = performance.now(); holeAt(0); film.classList.add('on'); const p = film.play(); if (p && p.catch) p.catch(() => {});
+    hole.classList.add('on'); requestAnimationFrame(() => { film.classList.add('lit'); track(); });
+    if (warpOK) pull(1, 1450); else { centre(); pin(); root.classList.add('sl-suck'); }      // the page starts to give way the moment the dark opens
     setTimeout(() => { if (!playing) leave(); }, 1050);             // the film would not start: do not leave a black screen waiting
     setTimeout(leave, 3500);
   };
