@@ -56,6 +56,10 @@ a{color:inherit}
 .sl-wipe{position:fixed;inset:0;z-index:79;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:#050506}
 /* a soft white light comes up from below as the page goes black, and sinks away as the next one appears */
 .sl-wipe::before,.expander::before{content:"";position:absolute;inset:0;background:radial-gradient(85% 62% at 50% 106%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.62) 22%,rgba(255,255,255,.24) 48%,rgba(255,255,255,.06) 72%,rgba(255,255,255,0) 88%);transform:translateY(60%)}
+.sl-wipe b{display:none;position:absolute;left:50%;top:50%;width:calc(var(--s,0px)*.158);height:calc(var(--s,0px)*.158);margin:calc(var(--s,0px)*-.079) 0 0 calc(var(--s,0px)*-.079);border-radius:50%;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 calc(var(--s,0px)*.006) calc(var(--s,0px)*.0015) rgba(255,255,255,.55),0 0 calc(var(--s,0px)*.05) calc(var(--s,0px)*.012) rgba(0,0,0,.9)}
+.sl-wipe.lens{visibility:visible;opacity:1;background:none;-webkit-backdrop-filter:url(#sl-lens);backdrop-filter:url(#sl-lens)}
+.sl-wipe.lens::before{display:none}
+.sl-wipe.lens b{display:block}
 .sl-wipe.in{visibility:visible;opacity:1;transition:opacity .36s cubic-bezier(.4,0,.4,1)}
 .sl-wipe.in::before{transform:none;transition:transform .46s cubic-bezier(.2,.7,.3,1)}
 .sl-wipe.cover{visibility:visible;opacity:1}
