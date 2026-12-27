@@ -84,63 +84,81 @@
   if (arriving) wipe.classList.add('cover');
   root.append(wipe, film);
 
-  // In Chrome and its relatives the page itself is twisted as the rings arrive (other browsers go straight to the rings)
+  // The page itself is pulled into the hole. In Chrome and its relatives the picture of the page is bent, stretched
+  // and wound in towards the middle, the way things fall into a black hole; other browsers shrink the page into it.
   const chromium = !!(window.chrome || (navigator.userAgentData && navigator.userAgentData.brands.some(x => /Chromium/.test(x.brand))));
-  const twistOK = !reduce && chromium && window.CSS && CSS.supports('backdrop-filter', 'blur(1px)');
-  let tw = null; const STAGES = 6;
-  const mkTwist = () => {
-    if (tw) return tw;
-    // a picture of a small turn about the middle: red is how far to look sideways, green how far up or down
+  const warpOK = !reduce && chromium && window.CSS && CSS.supports('backdrop-filter', 'blur(1px)');
+  let pl = null; const STAGES = 8;
+  const mkPull = () => {
+    if (pl) return pl;
+    // one small step of the fall, as a picture: red is how far to look sideways, green how far up or down
     const N = 384, c = document.createElement('canvas'); c.width = c.height = N;
     const cx = c.getContext('2d'), im = cx.createImageData(N, N), d = im.data, f = new Float32Array(N * N * 2); let mx = 0;
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
       const dx = i + .5 - N / 2, dy = j + .5 - N / 2, r = Math.hypot(dx, dy);
-      let w = Math.min(1, Math.max(0, 1 - r / (N / 2))); w = w * w * (3 - 2 * w);
-      const al = .56 * w, ca = Math.cos(al) - 1, sa = Math.sin(al), k = (j * N + i) * 2;
-      f[k] = ca * dx - sa * dy; f[k + 1] = sa * dx + ca * dy; mx = Math.max(mx, Math.abs(f[k]), Math.abs(f[k + 1]));
+      const fr = .30 * (1 + 1.5 * Math.exp(-r / (.11 * N))), ft = .34 * (.25 + Math.exp(-r / (.2 * N))), k = (j * N + i) * 2;
+      f[k] = fr * dx - ft * dy; f[k + 1] = fr * dy + ft * dx; mx = Math.max(mx, Math.abs(f[k]), Math.abs(f[k + 1]));
     }
     for (let k = 0; k < N * N; k++) { d[k * 4] = Math.round(128 + 127 * f[k * 2] / mx); d[k * 4 + 1] = Math.round(128 + 127 * f[k * 2 + 1] / mx); d[k * 4 + 2] = 128; d[k * 4 + 3] = 255; }
     cx.putImageData(im, 0, 0);
     const ns = 'http://www.w3.org/2000/svg', el = (n, at) => { const e = document.createElementNS(ns, n); for (const k in at) e.setAttribute(k, at[k]); return e; };
     const svg = el('svg', { width: 0, height: 0, style: 'position:absolute' });
-    const fl = el('filter', { id: 'sl-twist', filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB', x: 0, y: 0 });
+    const fl = el('filter', { id: 'sl-pull', filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB', x: 0, y: 0 });
     const img = el('feImage', { href: c.toDataURL(), preserveAspectRatio: 'none', result: 'i' });
     const mg = el('feMerge', { result: 'm' }); mg.append(el('feMergeNode', { in: 'n' }), el('feMergeNode', { in: 'i' }));
     const dms = []; for (let k = 0; k < STAGES; k++) dms.push(el('feDisplacementMap', { in: k ? 's' + (k - 1) : 'SourceGraphic', in2: 'm', xChannelSelector: 'R', yChannelSelector: 'G', scale: 0, result: 's' + k }));
-    const soft = el('feGaussianBlur', { in: 's' + (STAGES - 1), stdDeviation: 0 });
-    fl.append(el('feFlood', { 'flood-color': 'rgb(128,128,128)', result: 'n' }), img, mg, ...dms, soft); svg.appendChild(fl); wipe.appendChild(svg);
-    return tw = { fl, img, dms, soft, k: 2 * mx / N };
+    const soft = el('feGaussianBlur', { in: 's' + (STAGES - 1), stdDeviation: 0, result: 'sb' });
+    // whatever falls outside the page is black, not a hole through to the page underneath
+    const fin = el('feMerge', {}); fin.append(el('feMergeNode', { in: 'k' }), el('feMergeNode', { in: 'sb' }));
+    fl.append(el('feFlood', { 'flood-color': 'rgb(128,128,128)', result: 'n' }), el('feFlood', { 'flood-color': '#000', result: 'k' }), img, mg, ...dms, soft, fin); svg.appendChild(fl); wipe.appendChild(svg);
+    return pl = { fl, img, dms, soft, k: 2 * mx / N };
   };
-  const twist = () => {
-    const T = mkTwist(), W = innerWidth, H = innerHeight, D = Math.hypot(W, H), dur = 700; let t0 = 0;
-    T.fl.setAttribute('width', W); T.fl.setAttribute('height', H); wipe.classList.add('tw');
+  // dir 1: the page falls in. dir -1: the page comes back out.
+  const pull = (dir, dur, done) => {
+    const T = mkPull(), W = innerWidth, H = innerHeight, S = Math.hypot(W, H) * 1.02; let t0 = 0;
+    T.fl.setAttribute('width', W); T.fl.setAttribute('height', H);
+    T.img.setAttribute('x', W / 2 - S / 2); T.img.setAttribute('y', H / 2 - S / 2); T.img.setAttribute('width', S); T.img.setAttribute('height', S);
+    const set = e => { T.dms.forEach(dm => dm.setAttribute('scale', T.k * S * e)); T.soft.setAttribute('stdDeviation', 2.2 * Math.min(1, e * 1.6)); };
+    set(dir > 0 ? 0 : 1); wipe.classList.add('warp');
     const step = now => {
-      if (!t0) t0 = now; const p = Math.min(1, (now - t0) / dur), e = p * p * (3 - 2 * p), S = D * (1.1 + 1.3 * p);
-      T.img.setAttribute('x', W / 2 - S / 2); T.img.setAttribute('y', H / 2 - S / 2); T.img.setAttribute('width', S); T.img.setAttribute('height', S);
-      T.dms.forEach(dm => dm.setAttribute('scale', T.k * S * e)); T.soft.setAttribute('stdDeviation', 1.8 * e);
-      if (p < 1) requestAnimationFrame(step); else wipe.classList.remove('tw');
+      if (!t0) t0 = now; const p = Math.min(1, (now - t0) / dur);
+      set(dir > 0 ? Math.pow(p, 2.3) : Math.pow(1 - p, 2.6));
+      if (p < 1) requestAnimationFrame(step); else { if (dir < 0) wipe.classList.remove('warp'); if (done) done(); }
     };
     requestAnimationFrame(step);
   };
+  // bars that are fixed to the screen stay where they are while the page shrinks (browsers that cannot bend it)
+  let pinned = [];
+  const pin = () => document.querySelectorAll('.sl-nav,.m-cta').forEach(el => {
+    if (getComputedStyle(el).position !== 'fixed') return; const r = el.getBoundingClientRect(); pinned.push([el, el.getAttribute('style')]);
+    el.style.cssText += ';position:absolute;top:' + (scrollY + r.top) + 'px;left:' + r.left + 'px;width:' + r.width + 'px;right:auto;bottom:auto';
+  });
+  const centre = () => { root.style.setProperty('--sx', innerWidth / 2 + 'px'); root.style.setProperty('--sy', scrollY + innerHeight / 2 + 'px'); };
+
   const saver = navigator.connection && navigator.connection.saveData;
   if (!reduce && !saver) addEventListener('load', () => setTimeout(() => {
-    film.preload = 'auto'; film.src = '/assets/home/vortex' + (Math.min(innerWidth, innerHeight) < 600 ? '-m' : '') + '.mp4'; film.load(); if (twistOK) mkTwist();
+    film.preload = 'auto'; film.src = '/assets/home/vortex' + (Math.min(innerWidth, innerHeight) < 600 ? '-m' : '') + '.mp4?v=2'; film.load(); if (warpOK) mkPull();
   }, 400));
 
-  if (arriving) addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'sl-wipe out'; })));
-  addEventListener('pageshow', e => { if (e.persisted) { wipe.className = 'sl-wipe'; film.classList.remove('on'); try { film.pause(); } catch (_) {} } });
+  // the next page is presented: it comes back out of the middle and settles
+  if (arriving) addEventListener('DOMContentLoaded', () => {
+    if (warpOK) { mkPull(); setTimeout(() => { wipe.className = 'sl-wipe present'; pull(-1, 780, () => { wipe.className = 'sl-wipe'; }); }, 60); return; }
+    requestAnimationFrame(() => requestAnimationFrame(() => { centre(); root.classList.add('sl-spit'); wipe.className = 'sl-wipe out'; setTimeout(() => root.classList.remove('sl-spit'), 800); }));
+  });
+  addEventListener('pageshow', e => { if (!e.persisted) return; wipe.className = 'sl-wipe'; film.classList.remove('on'); try { film.pause(); } catch (_) {}
+    root.classList.remove('sl-suck', 'sl-spit'); pinned.forEach(([el, st]) => st == null ? el.removeAttribute('style') : el.setAttribute('style', st)); pinned = []; });
 
   SL.go = href => {
     try { sessionStorage.setItem('sl-wipe', '1'); } catch (_) {}
     let gone = false; const leave = () => { if (gone) return; gone = true; location.href = href; };
     wipe.className = 'sl-wipe dim';
-    if (!film.src) { setTimeout(leave, 560); return; }             // no film (data saver, or it has not loaded): a plain fade
+    if (!film.src) { wipe.classList.add('quick'); setTimeout(leave, 560); return; }             // no film (data saver, or it has not loaded): a plain fade
     let playing = false; film.addEventListener('playing', () => { playing = true; }, { once: true });
     film.addEventListener('ended', leave, { once: true });
     try { film.currentTime = 0; } catch (_) {}
     film.classList.add('on'); const p = film.play(); if (p && p.catch) p.catch(() => {});
-    if (twistOK) twist();
-    setTimeout(() => { if (!playing) leave(); }, 650);             // the film would not start: do not leave a black screen waiting
+    if (warpOK) pull(1, 980); else { centre(); pin(); root.classList.add('sl-suck'); }
+    setTimeout(() => { if (!playing) leave(); }, 1050);             // the film would not start: do not leave a black screen waiting
     setTimeout(leave, 2600);
   };
 
