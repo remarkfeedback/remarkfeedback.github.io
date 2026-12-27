@@ -98,6 +98,21 @@
 .expander.go{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0}
 .expander::before{transition:transform .5s cubic-bezier(.2,.7,.3,1)}.expander.go::before{transform:none}
 .expander .xl{position:relative}.expander.go .xl{transform:scale(1.4);opacity:0}
+/* where the jobs go: a ray-traced black hole, and a short list of what we take on */
+.ox{position:relative;background:#000;color:#fff;overflow:hidden;min-height:min(100vh,860px);display:grid;align-items:center}
+.ox-s{position:absolute;inset:0 -6% 0 40%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.ox-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#000}
+.ox-in{position:relative;z-index:1;width:100%;max-width:1360px;margin:0 auto;padding:110px clamp(20px,4vw,56px)}
+.h2026 .ox h2{font-size:clamp(34px,4.4vw,66px);font-weight:600;letter-spacing:-.045em;line-height:1.02;margin:0;color:#fff}
+.ox-l{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#B4BCCB;margin:18px 0 0;max-width:30em}
+.ox-list{margin-top:clamp(28px,4vw,52px);max-width:540px;border-top:1px solid rgba(255,255,255,.2)}
+.ox-r{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;transition:padding .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.ox-r .j{font-size:clamp(19px,1.7vw,24px);font-weight:500;letter-spacing:-.02em;line-height:1.25}
+.ox-r .p{flex:none;display:flex;align-items:center;gap:8px;font-size:15px;color:#C6CDDA;transition:color .3s}.ox-r .p i{width:18px;height:18px;display:block}.ox-r .p i img,.ox-r .p i svg{width:100%;height:100%;display:block;border-radius:4px;object-fit:contain}
+@media (hover:hover){.ox-r:hover{padding-left:14px;border-bottom-color:#fff}.ox-r:hover .p{color:#fff}}
+.ox-r:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ox-g{position:fixed;z-index:60;margin:0;pointer-events:none;white-space:nowrap;color:#fff;transform-origin:50% 50%;will-change:transform,opacity}
+@media (max-width:900px){.ox{display:block;min-height:0}.ox-list{max-width:none}.ox-s{position:relative;inset:auto;height:72vw;max-height:520px;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 80%,transparent)}.ox-v{width:150%;left:-25%}.ox-in{padding:6px 20px 84px}.ox-r{flex-direction:column;align-items:flex-start;gap:6px;padding:16px 0}}
 /* flagship */
 .fx{position:relative;overflow:hidden;background:#0B0C0F;color:#fff;min-height:min(100vh,900px);display:grid;align-items:center}
 .fx-s{position:absolute;inset:0;width:100%;height:100%}.fx-sm{display:none}
@@ -274,44 +289,17 @@
   </div>
 </section>
 
-<section class="fx" id="doorman" data-dark>
-  <svg class="fx-s" viewBox="0 0 2500 1400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><image href="/assets/home/letters.webp" width="2500" height="1400"/><g transform="matrix(0.8588 -0.045 0.045 0.8588 1401.0271 219.7564)"><path d="M384 592 C499 573 697 577 690 618 C683 659 412 662 349 628 C332 595 429 579 523 579" pathLength="1" style="--i:0"/><path d="M203 757 C328 738 542 742 534 783 C527 824 234 827 166 793 C147 760 252 744 354 744" pathLength="1" style="--i:1"/></g></svg><svg class="fx-s fx-sm" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="/assets/home/letters-m.webp" width="1200" height="900"/><g transform="matrix(0.719 -0.0377 0.0377 0.719 134.5698 34.2382)"><path d="M384 592 C499 573 697 577 690 618 C683 659 412 662 349 628 C332 595 429 579 523 579" pathLength="1" style="--i:0"/><path d="M203 757 C328 738 542 742 534 783 C527 824 234 827 166 793 C147 760 252 744 354 744" pathLength="1" style="--i:1"/></g></svg>
-  <div class="fx-in"><div class="fx-copy">
-      <p class="fx-brand"><img src="/doorman/mark.png?v=2" alt="" width="38" height="38">Doorman</p>
-      <h2>Would you have spotted them?</h2>
-      <p class="fx-lede">Paste in a text, email or advert you&rsquo;re not sure about. Doorman points out the tricks in it and tells you what to do next. It works on your own device, so nothing you paste is sent to us.</p>
-      <form class="dc" id="dc" action="https://doorman.org.uk/check">
-        <label class="sr" for="dc-t">Paste a message or link to check</label>
-        <textarea id="dc-t" placeholder="Paste a text, email or link here" spellcheck="false"></textarea>
-        <div class="dc-row"><button class="b-pri" type="submit" id="dc-go">Check it</button><button class="dc-eg" type="button" data-sample="Royal Mail: we tried to deliver your parcel but no one was in. Pay the £1.45 fee within 24 hours to arrange redelivery: https://royalmail-redelivery.top/pay">Try a fake delivery text</button></div>
-      </form>
-      <div id="dc-out" aria-live="polite"></div>
-      <p class="fx-note">Free, with no account. Pro is £24.99 a year if you want it checking pages as you browse. The letters and flyers here are made up.</p>
-  </div></div>
-</section>
-
-<section class="rx" id="remark" data-dark>
-  <div class="rx-in">
-    <div class="rx-app" id="rx">
-      <div class="rx-paper">
-        <p class="rx-t">How does Shakespeare present ambition in Macbeth?</p>
-        <p class="rx-m">Jordan Smith, Year 10 (a made-up student)</p>
-        <p><span data-s="0">Shakespeare presents ambition as dangerous from the start.</span> <span data-s="1">When Macbeth hears the witches, he immediately thinks about murder.</span> <span data-s="2">By the end, his ambition has left him with nothing.</span></p>
-      </div>
-      <div class="rx-rail">
-        <p class="rx-top"><i></i>Remark</p>
-        <button type="button" data-t="0" data-k="WWW" data-short="You open with a clear point." data-c="a clear opening point.">WWW: clear opening point<small>English</small></button>
-        <button type="button" data-t="1" data-k="EBI" data-short="Add a short quotation as evidence." data-c="add a short quotation to prove this.">EBI: add a quotation as evidence<small>English</small></button>
-        <button type="button" data-t="2" data-k="WWW" data-short="You link your ideas to the ending." data-c="good link to the end of the play.">WWW: good link to the ending<small>English</small></button>
-        <button type="button" class="rx-reset" hidden>Start again</button>
-      </div>
-    </div>
-    <div class="rx-copy">
-      <p class="fx-brand"><svg viewBox="0 0 18 18" width="38" height="38" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg>Remark</p>
-      <h2>Mark an essay in three clicks.</h2>
-      <p class="fx-lede">Remark is a comment bank that sits inside Google Docs. Click a comment and it drops into the student&rsquo;s work, highlighted and addressed to them by name. Try it on this essay.</p>
-      <div class="fx-ctas"><a class="b-pri" href="/remark/">See Remark</a></div>
-      <p class="fx-note" id="rx-st" aria-live="polite">Click a comment to add it. Free to use. Pro is £19 for 12 months.</p>
+<section class="ox" id="jobs" data-dark>
+  <div class="ox-s"><video class="ox-v" id="ox-v" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <div class="ox-in">
+    <h2>Where the jobs go.</h2>
+    <p class="ox-l">Hand one over and it’s off your list. Here are a few.</p>
+    <div class="ox-list" role="list">
+      <a class="ox-r" role="listitem" href="/doorman/"><span class="j">Checking a message you don’t trust</span><span class="p"><i><img src="/doorman/mark.png?v=2" alt=""></i>Doorman</span></a>
+      <a class="ox-r" role="listitem" href="/remark/"><span class="j">Marking a class set of essays</span><span class="p"><i><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></i>Remark</span></a>
+      <a class="ox-r" role="listitem" href="/themely/"><span class="j">Sorting interviews into themes</span><span class="p"><i><img src="/themely/mark.svg" alt=""></i>Themely</span></a>
+      <a class="ox-r" role="listitem" href="/grandope/"><span class="j">Getting a new business ready to open</span><span class="p"><i><img src="/grandope/mark.png?v=8" alt=""></i>Grandope</span></a>
+      <a class="ox-r" role="listitem" href="/landlords/"><span class="j">Keeping rental paperwork in date</span><span class="p"><i><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></i>Landlord tools</span></a>
     </div>
   </div>
 </section>
@@ -386,7 +374,24 @@
     setTimeout(function(){paper.appendChild(box);st.textContent='Marked, with a summary box at the end. It works the same way in Google Docs.'},500)})});
   reset.addEventListener('click',function(){paper.innerHTML=orig;used=[];bs.forEach(function(b){b.disabled=false});reset.hidden=true;st.textContent=first});
 })();
-(function(){var f=document.getElementById('doorman');if(!('IntersectionObserver'in window)){f.classList.add('seen');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('seen');o.disconnect()}},{threshold:.35});o.observe(f)})();
+// the black hole: loads when it is nearly on screen, plays only while seen; a job you pick is pulled in
+(function(){var sec=document.getElementById('jobs');if(!sec)return;var v=document.getElementById('ox-v'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,sm=innerWidth<901?'-m':'';
+  v.poster='/assets/home/hole'+sm+'.webp';
+  if(!still&&'IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();v.src='/assets/home/hole'+sm+'.mp4'}},{rootMargin:'700px'}).observe(sec);
+    new IntersectionObserver(function(e){if(!v.src)return;if(e[0].isIntersecting){var q=v.play();if(q)q.catch(function(){})}else v.pause()},{threshold:.05}).observe(sec)}
+  function centre(){var r=v.getBoundingClientRect(),k=Math.max(r.width/1600,r.height/1000);return[r.left+r.width/2+(.505-.5)*1600*k,r.top+r.height/2+(.535-.5)*1000*k]}
+  function pull(a){var j=a.querySelector('.j'),r=j.getBoundingClientRect(),c=centre(),g=document.createElement('p');g.className='ox-g';g.textContent=j.textContent;
+    var cs=getComputedStyle(j);g.style.cssText='left:'+r.left+'px;top:'+r.top+'px;font:'+cs.font+';letter-spacing:'+cs.letterSpacing;document.body.appendChild(g);
+    var w=g.getBoundingClientRect(),dx=c[0]-(w.left+w.width/2),dy=c[1]-(w.top+w.height/2);
+    var an=g.animate([{transform:'none',opacity:1,filter:'blur(0)'},{transform:'translate('+dx*.55+'px,'+(dy*.55-40)+'px) rotate(-14deg) scale(.62,.5)',opacity:.9,offset:.55,filter:'blur(.5px)'},{transform:'translate('+dx+'px,'+dy+'px) rotate(50deg) scale(.02,.01)',opacity:0,filter:'blur(3px)'}],{duration:820,easing:'cubic-bezier(.55,0,.9,.4)'});
+    an.onfinish=function(){g.remove()};return an}
+  [].forEach.call(sec.querySelectorAll('.ox-r'),function(a){var busy=0;
+    a.addEventListener('mouseenter',function(){if(still||busy||!g_ok())return;busy=1;j_dim(a,1);pull(a).finished.then(function(){busy=0;j_dim(a,0)},function(){busy=0})});
+    a.addEventListener('click',function(e){if(still||!g_ok()||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();j_dim(a,1);pull(a);try{sessionStorage.setItem('sl-wipe','1')}catch(_){}setTimeout(function(){location.href=a.href},640)})});
+  function g_ok(){return !!document.body.animate}
+  function j_dim(a,on){a.querySelector('.j').style.transition='opacity .25s';a.querySelector('.j').style.opacity=on?.25:1}
+  addEventListener('pageshow',function(e){if(e.persisted)[].forEach.call(sec.querySelectorAll('.j'),function(j){j.style.opacity=1})});
+})();
 (function(){
   var deck=document.getElementById('deck');if(!deck)return;
   var cards=[].slice.call(deck.querySelectorAll('.card')),N=cards.length,active=-1,lastType='mouse',pd=null;
