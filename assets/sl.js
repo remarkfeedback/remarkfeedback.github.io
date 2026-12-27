@@ -142,7 +142,7 @@
   const holeAt = p => {
     const D = 420 - 394 * (1 - Math.pow(1 - sm(0, .22, p), 2.2)) - 5 * sm(.2, .78, p) + 520 * Math.pow(sm(.80, 1, p), 2.4);
     const frameH = small ? 1.6 * Math.min(innerWidth, innerHeight) : Math.max(innerHeight, innerWidth * 9 / 16);
-    const r = Math.tan(Math.asin(Math.min(.99, 2.598 / D))) / Math.tan(22 * Math.PI / 180) * (640 / 720) * frameH * .9;
+    const r = Math.tan(Math.asin(Math.min(.99, 2.598 / D))) / Math.tan(22 * Math.PI / 180) * (640 / 720) * frameH * .99;
     hole.style.width = hole.style.height = (p > .015 && p < .985 ? 2 * r : 0) + 'px';
   };
   const track = () => { if (!film.classList.contains('on')) return; holeAt(film.duration ? film.currentTime / film.duration : 0); requestAnimationFrame(track); };
