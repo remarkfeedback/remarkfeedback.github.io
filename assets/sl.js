@@ -73,64 +73,59 @@
   });
 
   // ---------- page transition: the page fades to black and the next one comes up out of it; the bar stays put ----------
-  const wipe = document.createElement('div'), ball = document.createElement('b');
-  wipe.className = 'sl-wipe'; wipe.setAttribute('aria-hidden', 'true'); wipe.appendChild(ball);
+  // Page change: the page twists into rings of light round a point, the rings turn edge-on with a dark sphere at
+  // their middle, and on the next page the whole thing shrinks to a small ring and is gone.
+  const wipe = document.createElement('div'), root = document.documentElement;
+  wipe.className = 'sl-wipe'; wipe.setAttribute('aria-hidden', 'true');
+  wipe.innerHTML = '<div class="vx"><div class="vd"><i></i></div><b></b><div class="vd n"><i></i></div></div>';
   const arriving = !reduce && sessionStorage.getItem('sl-wipe') === '1';
   sessionStorage.removeItem('sl-wipe');
-  if (arriving) wipe.classList.add('cover');
-  document.documentElement.appendChild(wipe);
+  const sizeIt = () => wipe.style.setProperty('--d', Math.round(Math.hypot(innerWidth, innerHeight) * 1.6) + 'px');
+  if (arriving) { sizeIt(); wipe.classList.add('vx-cover'); }
+  root.appendChild(wipe);
 
-  // Where the browser can bend what is behind a layer (Chrome and its relatives), a page change is a black hole:
-  // a dark sphere opens in the middle, the page itself bends round it the way light does, the sphere swallows the
-  // screen, and the next page comes back out as it closes. Everywhere else it is the soft fade.
+  // In Chrome and its relatives the page itself is twisted as the rings arrive (other browsers go straight to the rings)
   const chromium = !!(window.chrome || (navigator.userAgentData && navigator.userAgentData.brands.some(x => /Chromium/.test(x.brand))));
-  const lensOK = !reduce && chromium && window.CSS && CSS.supports('backdrop-filter', 'blur(1px)');
-  let lens = null;
-  const mkLens = () => {
-    if (lens) return lens;
-    // the bend, as a picture: red is how far to look sideways, green how far up or down; grey means not at all
+  const twistOK = !reduce && chromium && window.CSS && CSS.supports('backdrop-filter', 'blur(1px)');
+  let tw = null; const STAGES = 6;
+  const mkTwist = () => {
+    if (tw) return tw;
+    // a picture of a small turn about the middle: red is how far to look sideways, green how far up or down
     const N = 384, c = document.createElement('canvas'); c.width = c.height = N;
-    const cx = c.getContext('2d'), im = cx.createImageData(N, N), d = im.data, E = N / 8, MAX = 1.6 * E;
+    const cx = c.getContext('2d'), im = cx.createImageData(N, N), d = im.data, f = new Float32Array(N * N * 2); let mx = 0;
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const dx = i + .5 - N / 2, dy = j + .5 - N / 2, r = Math.hypot(dx, dy) || 1;
-      let w = Math.min(1, Math.max(0, (N / 2 - r) / (N * .16))); w = w * w * (3 - 2 * w);
-      const m = Math.min(E * E / r, MAX) * w / MAX, k = (j * N + i) * 4;
-      d[k] = Math.round(128 - 127 * m * dx / r); d[k + 1] = Math.round(128 - 127 * m * dy / r); d[k + 2] = 128; d[k + 3] = 255;
+      const dx = i + .5 - N / 2, dy = j + .5 - N / 2, r = Math.hypot(dx, dy);
+      let w = Math.min(1, Math.max(0, 1 - r / (N / 2))); w = w * w * (3 - 2 * w);
+      const al = .56 * w, ca = Math.cos(al) - 1, sa = Math.sin(al), k = (j * N + i) * 2;
+      f[k] = ca * dx - sa * dy; f[k + 1] = sa * dx + ca * dy; mx = Math.max(mx, Math.abs(f[k]), Math.abs(f[k + 1]));
     }
+    for (let k = 0; k < N * N; k++) { d[k * 4] = Math.round(128 + 127 * f[k * 2] / mx); d[k * 4 + 1] = Math.round(128 + 127 * f[k * 2 + 1] / mx); d[k * 4 + 2] = 128; d[k * 4 + 3] = 255; }
     cx.putImageData(im, 0, 0);
     const ns = 'http://www.w3.org/2000/svg', el = (n, at) => { const e = document.createElementNS(ns, n); for (const k in at) e.setAttribute(k, at[k]); return e; };
     const svg = el('svg', { width: 0, height: 0, style: 'position:absolute' });
-    const f = el('filter', { id: 'sl-lens', filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB', x: 0, y: 0 });
+    const fl = el('filter', { id: 'sl-twist', filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB', x: 0, y: 0 });
     const img = el('feImage', { href: c.toDataURL(), preserveAspectRatio: 'none', result: 'i' });
     const mg = el('feMerge', { result: 'm' }); mg.append(el('feMergeNode', { in: 'n' }), el('feMergeNode', { in: 'i' }));
-    // three gentle bends in a row instead of one hard one: the steps in the picture would otherwise show as jagged edges
-    const dms = ['SourceGraphic', 'a', 'b'].map((src, k) => el('feDisplacementMap', { in: src, in2: 'm', xChannelSelector: 'R', yChannelSelector: 'G', scale: 0, result: 'abc'[k] }));
-    const soft = el('feGaussianBlur', { in: 'c', stdDeviation: 0 });
-    f.append(el('feFlood', { 'flood-color': 'rgb(128,128,128)', result: 'n' }), img, mg, ...dms, soft); svg.appendChild(f); wipe.appendChild(svg);
-    return lens = { f, img, dms, soft };
+    const dms = []; for (let k = 0; k < STAGES; k++) dms.push(el('feDisplacementMap', { in: k ? 's' + (k - 1) : 'SourceGraphic', in2: 'm', xChannelSelector: 'R', yChannelSelector: 'G', scale: 0, result: 's' + k }));
+    const soft = el('feGaussianBlur', { in: 's' + (STAGES - 1), stdDeviation: 0 });
+    fl.append(el('feFlood', { 'flood-color': 'rgb(128,128,128)', result: 'n' }), img, mg, ...dms, soft); svg.appendChild(fl); wipe.appendChild(svg);
+    return tw = { fl, img, dms, soft, k: 2 * mx / N };
   };
-  // S is the width of the bend on screen; the sphere and the strength of the bend follow from it
-  const setLens = S => {
-    const W = innerWidth, H = innerHeight, L = mkLens();
-    L.f.setAttribute('width', W); L.f.setAttribute('height', H);
-    L.img.setAttribute('x', W / 2 - S / 2); L.img.setAttribute('y', H / 2 - S / 2); L.img.setAttribute('width', S); L.img.setAttribute('height', S);
-    L.dms.forEach(d => d.setAttribute('scale', .4 * S / 3)); L.soft.setAttribute('stdDeviation', Math.min(2.2, S / 2600)); wipe.style.setProperty('--s', S + 'px');
-  };
-  const runLens = (dir, done) => {
-    const W = innerWidth, H = innerHeight, small = Math.min(W, H) * .1 * 8, big = Math.hypot(W, H) * .92 * 8, T = dir > 0 ? 1050 : 950; let t0 = 0;
-    const size = p => p < .42 ? small * (1 - Math.pow(1 - p / .42, 3)) : small + (big - small) * Math.pow((p - .42) / .58, 3.2);
-    wipe.className = 'sl-wipe lens';
+  const twist = () => {
+    const T = mkTwist(), W = innerWidth, H = innerHeight, D = Math.hypot(W, H), dur = 560; let t0 = 0;
+    T.fl.setAttribute('width', W); T.fl.setAttribute('height', H); wipe.classList.add('tw');
     const step = now => {
-      if (!t0) t0 = now; const p = Math.min(1, (now - t0) / T); setLens(Math.max(1, size(dir > 0 ? p : 1 - p)));
-      if (p < 1) requestAnimationFrame(step); else done();
+      if (!t0) t0 = now; const p = Math.min(1, (now - t0) / dur), e = p * p * (3 - 2 * p), S = D * (1.1 + 1.3 * p);
+      T.img.setAttribute('x', W / 2 - S / 2); T.img.setAttribute('y', H / 2 - S / 2); T.img.setAttribute('width', S); T.img.setAttribute('height', S);
+      T.dms.forEach(dm => dm.setAttribute('scale', T.k * S * e)); T.soft.setAttribute('stdDeviation', 1.8 * e);
+      if (p < 1) requestAnimationFrame(step); else wipe.classList.remove('tw');
     };
-    setLens(dir > 0 ? 1 : big); requestAnimationFrame(step);
+    requestAnimationFrame(step);
   };
-  if (lensOK) addEventListener('load', () => setTimeout(mkLens, 400));
+  if (!reduce) addEventListener('load', () => setTimeout(() => { new Image().src = '/assets/home/vortex.webp'; if (twistOK) mkTwist(); }, 500));
 
   if (arriving) addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (lensOK) { runLens(-1, () => { wipe.className = 'sl-wipe'; }); return; }
-    wipe.classList.remove('cover'); wipe.classList.add('out');
+    wipe.className = 'sl-wipe vx-out'; setTimeout(() => { wipe.className = 'sl-wipe'; }, 1000);
   })));
   addEventListener('pageshow', e => { if (e.persisted) wipe.className = 'sl-wipe'; });
 
@@ -177,8 +172,7 @@
     if (url.pathname === location.pathname && url.hash) return; // same-page anchor
     e.preventDefault();
     sessionStorage.setItem('sl-wipe', '1');
-    if (lensOK) { runLens(1, () => { wipe.className = 'sl-wipe cover'; location.href = url.href; }); return; }
-    wipe.className = 'sl-wipe in';
-    setTimeout(() => { location.href = url.href; }, 430);
+    sizeIt(); wipe.className = 'sl-wipe vx-in'; if (twistOK) twist();
+    setTimeout(() => { location.href = url.href; }, 1160);
   });
 })();
