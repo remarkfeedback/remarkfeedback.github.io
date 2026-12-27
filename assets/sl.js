@@ -208,18 +208,18 @@ void main(){
   vec2 p=gl_FragCoord.xy-.5*uRes; p.y=-p.y; float rho=length(p); vec2 dir=rho>0.?p/rho:vec2(0.);
   vec2 q=p/uOpen, fuv=q/uDisp+.5; vec3 F=vec3(0.);
   if(fuv.x>0.&&fuv.x<1.&&fuv.y>0.&&fuv.y<1.) F=texture2D(uFilm,fuv).rgb*uGain;
-  float fm=1.-smoothstep(uA,uB,length(q)), ro=uR*uOpen, shadow=1.-smoothstep(ro*.95,ro*.99,rho);
+  float fm=1.-smoothstep(uA,uB,length(q)), ro=uR*uOpen, live=step(.5,ro), shadow=live*(1.-smoothstep(ro*.95,ro*.99+.01,rho));
   if(uHas>.5){
     vec3 P=vec3(0.); float cov=0., th=uTw*exp(-rho/(.32*uS));
     for(int i=0;i<5;i++){ float s=rho+uL*(1.+.03*float(i)); vec2 uv=rot(dir,-th)*s/uRes+.5;
       if(uv.x>=0.&&uv.x<=1.&&uv.y>=0.&&uv.y<=1.){P+=texture2D(uPage,uv).rgb;cov+=1.;} }
     P/=5.; cov/=5.;
-    P*=1.-.75*smoothstep(ro*2.8,ro,rho)*min(1.,uOpen*1.4); P*=(1.-uDim)*(1.-shadow);
+    P*=1.-.75*live*(1.-smoothstep(ro,ro*2.8+.01,rho))*min(1.,uOpen*1.4); P*=(1.-uDim)*(1.-shadow);
     float fd=1.-smoothstep(ro*2.2+uL*.9,ro*3.4+uL*1.3,rho); vec3 Fl=clamp(F*max(fd,1.-cov),0.,1.);
     gl_FragColor=vec4(1.-(1.-P)*(1.-Fl),1.);
   } else {
     vec3 Fl=clamp(F*fm,0.,1.);
-    float dark=.8*exp(-rho/(2.4*max(ro,1.)))*min(1.,uOpen*1.6);
+    float dark=.8*live*exp(-rho/(2.4*max(ro,1.)))*min(1.,uOpen*1.6);
     gl_FragColor=vec4(Fl,max(max(shadow,uDim),max(dark,max(Fl.r,max(Fl.g,Fl.b)))));
   }
 }`;
@@ -245,6 +245,80 @@ void main(){
   };
 
 
+  // everything the page's own look needs, gathered once the page has loaded, so a picture of it can be taken at a click
+  let cssPack = null;
+  const packCSS = async () => {
+    if (cssPack !== null || chromium) return; cssPack = '';
+    const data = async u => { try { const b = await (await fetch(u)).blob(); if (b.size > 700000) return ''; return await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => res(''); fr.readAsDataURL(b); }); } catch (_) { return ''; } };
+    let out = '';
+    for (const sh of [...document.styleSheets]) {
+      let rules; try { rules = sh.cssRules; } catch (_) { continue; }
+      let txt = ''; for (const r of rules) if (r.type !== 3) txt += r.cssText + '\n';
+      const urls = [...new Set([...txt.matchAll(/url\((["']?)([^"')]+)\1\)/g)].map(m => m[2]).filter(u => !/^(data:|#)/.test(u)))];
+      for (const u of urls) { let abs = ''; try { abs = new URL(u, sh.href || location.href).href; } catch (_) {} txt = txt.split(u).join((abs.indexOf(location.origin) === 0 && await data(abs)) || 'data:,'); }
+      out += txt;
+    }
+    cssPack = out + '*{animation:none!important;transition:none!important}';
+  };
+  // a picture of what is on screen right now, or nothing if it cannot be made quickly and properly
+  const snap = () => new Promise(done => {
+    if (!cssPack) return done(null);
+    const to = setTimeout(() => done(null), 900), fin = c => { clearTimeout(to); done(c); };
+    try {
+      const W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
+      const src = [...document.body.querySelectorAll('*')], body = document.body.cloneNode(true), dst = [...body.querySelectorAll('*')];
+      if (src.length !== dst.length) return fin(null);
+      // things caught part-way through moving are drawn as they will end up, so the picture matches the page it gives way to;
+      // only what moves for ever (a pulse, a loop) is drawn as it is now
+      const moving = new Map(); try { document.getAnimations().forEach(a => { const ef = a.effect, g = ef && ef.target; if (!g || !ef.getComputedTiming) return;
+        if (a.transitionProperty !== undefined) return;                      // a change of state: its end is already in the page's classes
+        const tm = ef.getComputedTiming(), kf = ef.getKeyframes ? ef.getKeyframes() : [];
+        if (tm.iterations === Infinity || !kf.length || !/forwards|both/.test(tm.fill)) { if (tm.iterations === Infinity) moving.set(g, null); return; }
+        const last = kf[kf.length - 1], o = moving.get(g) || {}; for (const k in last) if (!/^(offset|computedOffset|easing|composite)$/.test(k)) o[k] = last[k]; moving.set(g, o); }); } catch (_) {}
+      const shot = (el, w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); c.getContext('2d').drawImage(el, 0, 0, c.width, c.height); return c.toDataURL(el.tagName === 'VIDEO' ? 'image/jpeg' : 'image/webp', .84); };
+      const kill = [];
+      for (let i = 0; i < src.length; i++) {
+        const el = src[i], c = dst[i], tag = el.tagName;
+        if (/^(SCRIPT|NOSCRIPT|IFRAME|LINK|TEMPLATE|OBJECT|EMBED|SOURCE|TRACK)$/.test(tag)) { kill.push(c); continue; }
+        if (tag !== 'IMG' && tag !== 'VIDEO' && tag !== 'CANVAS' && !moving.has(el)) continue;
+        const r = el.getBoundingClientRect(), vis = r.bottom > -60 && r.top < H + 60 && r.width > 0 && r.height > 0;
+        if (tag === 'IMG') {
+          let ok = false; if (vis && el.complete && el.naturalWidth) try { const w = Math.min(el.naturalWidth, r.width * d * 1.2); c.setAttribute('src', shot(el, w, w * el.naturalHeight / el.naturalWidth)); ok = true; } catch (_) {}
+          if (!ok) c.removeAttribute('src'); c.removeAttribute('srcset'); c.removeAttribute('loading'); c.style.width = el.offsetWidth + 'px'; c.style.height = el.offsetHeight + 'px';
+        } else if (tag === 'VIDEO' || tag === 'CANVAS') {
+          const n = document.createElement('img'); for (const a of el.attributes) if (!/^(src|poster|controls|autoplay|loop|muted|playsinline|preload|width|height)$/.test(a.name)) n.setAttribute(a.name, a.value);
+          const nw = tag === 'VIDEO' ? el.videoWidth : el.width, nh = tag === 'VIDEO' ? el.videoHeight : el.height;
+          if (vis && nw && nh && (tag === 'CANVAS' || el.readyState >= 2)) try { const w = Math.min(nw, r.width * d * 1.2, 1000); n.setAttribute('src', shot(el, w, w * nh / nw)); } catch (_) {}
+          const cs = getComputedStyle(el); n.style.width = el.offsetWidth + 'px'; n.style.height = el.offsetHeight + 'px'; n.style.objectFit = cs.objectFit; n.style.display = cs.display === 'inline' ? 'inline-block' : cs.display; n.style.position = cs.position;
+          if (cs.position === 'absolute' || cs.position === 'fixed') { n.style.left = cs.left; n.style.top = cs.top; }
+          c.replaceWith(n);
+        }
+        if (moving.has(el) && vis) { const o = moving.get(el); if (o) { for (const k in o) try { c.style[k] = o[k]; } catch (_) {} } else { const cs = getComputedStyle(el); c.style.opacity = cs.opacity; c.style.transform = cs.transform; } }
+      }
+      // what lies wholly below the screen is left out, which keeps the picture small without moving anything on screen
+      const prune = (a, b, depth) => { const ak = [...a.children], bk = [...b.children]; if (ak.length !== bk.length) return;
+        ak.forEach((x, i) => { const r = x.getBoundingClientRect(), pos = getComputedStyle(x).position; if (pos === 'fixed') return;
+          if (r.top > H + 80 && r.height > 0) kill.push(bk[i]); else if (depth < 3 && r.bottom > H + 80 && x.children.length && bk[i].isConnected !== undefined) prune(x, bk[i], depth + 1); }); };
+      prune(document.body, body, 0);
+      kill.forEach(k => { try { k.remove(); } catch (_) {} });
+      const wrap = document.createElement('div'), st = document.createElement('style'), scr = document.createElement('div');
+      wrap.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml'); st.textContent = cssPack;
+      const bg = getComputedStyle(document.body).backgroundColor, bg2 = getComputedStyle(root).backgroundColor;
+      wrap.style.cssText = 'position:relative;width:' + W + 'px;height:' + H + 'px;overflow:hidden;background:' + (/rgba\(0, 0, 0, 0\)|transparent/.test(bg) ? (/rgba\(0, 0, 0, 0\)|transparent/.test(bg2) ? '#fff' : bg2) : bg);
+      scr.style.cssText = 'position:absolute;left:' + (-scrollX) + 'px;top:' + (-scrollY) + 'px;width:' + root.clientWidth + 'px';
+      scr.appendChild(body); wrap.append(st, scr);
+      const xml = new XMLSerializer().serializeToString(wrap);
+      const img = new Image(); img.onerror = () => fin(null);
+      img.onload = () => requestAnimationFrame(() => { try {
+        const c = document.createElement('canvas'); c.width = Math.round(W * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height);
+        const t = document.createElement('canvas'); t.width = t.height = 24; const tx = t.getContext('2d'); tx.drawImage(c, 0, 0, 24, 24); const px = tx.getImageData(0, 0, 24, 24).data;   // throws if the browser will not let the picture be read
+        let lo = 255, hi = 0; for (let i = 0; i < px.length; i += 4) { const v = (px[i] + px[i + 1] + px[i + 2]) / 3; lo = Math.min(lo, v); hi = Math.max(hi, v); }
+        fin(hi - lo > 10 ? c : null);                     // a blank picture is no picture
+      } catch (_) { fin(null); } });
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><foreignObject x="0" y="0" width="' + W + '" height="' + H + '">' + xml + '</foreignObject></svg>');
+    } catch (_) { fin(null); }
+  });
+
   // ---------- opening moment, once per visit ----------
   // The site opens out of a black hole. On black, a speck of light swells into the hole and brightens; then the hole
   // closes, and as it closes the page is let out of it. The hole is drawn on a canvas, so it needs no help from the
@@ -255,11 +329,12 @@ void main(){
     const seed = document.createElement('i'); seed.className = 'sl-seed'; seed.setAttribute('aria-hidden', 'true');
     wipe.classList.add('cover'); root.append(seed);
     small = innerHeight > innerWidth; film.preload = 'auto'; film.src = '/assets/home/singularity' + (small ? '-p' : '') + '.mp4?v=3'; film.load();
-    let over = false, started = false, shown = false, ready = 0;
-    const off = () => { over = true; seed.remove(); cv.classList.remove('on'); film.classList.remove('feed'); try { film.pause(); } catch (_) {} };
-    const plain = () => { if (over) return; off(); if (!shown) { shown = true; wipe.className = 'sl-wipe out'; done(); } };          // no film: the site fades up
+    let over = false, started = false, shown = false, ready = 0, asked = false, pic = false, outAt = 0, told = false;
+    const tell = () => { if (!told) { told = true; done(); } };
+    const off = () => { over = true; seed.remove(); film.classList.remove('feed'); try { film.pause(); } catch (_) {} cv.classList.add('bye'); setTimeout(() => cv.classList.remove('on', 'bye'), 320); };
+    const plain = () => { if (over) return; off(); if (!shown) { shown = true; wipe.className = 'sl-wipe out'; tell(); } };          // no film: the site fades up
     const show = () => {                     // the page is let out of the hole
-      if (shown) return; shown = true; done();
+      if (shown) return; shown = true; tell();
       if (warpOK) { mkPull(); wipe.className = 'sl-wipe present'; pull(-1, 1150, () => { wipe.className = 'sl-wipe'; }); }
       else { centre(); shred(-1); root.classList.add('sl-spit'); wipe.className = 'sl-wipe out'; setTimeout(() => root.classList.remove('sl-spit'), 1100); }
     };
@@ -282,12 +357,18 @@ void main(){
         const r = p < .985 ? Math.tan(Math.asin(Math.min(.9, sa))) / Math.tan(10 * Math.PI / 180) * dispW / 2 * .985 : 0;
         const grow = Math.min(1, t / 1300), half = Math.min(W, H) / 2, lim = half + (S * 2.6 - half) * sm(.8, 1, open);
         const b = Math.min(lim, r * 2.4 * open + S * 1.2 * Math.pow(grow, 1.6) + .44 * S * (.35 + grow)), a = Math.max(0, Math.min(b - .12 * half, r * 2.4 * open + S * 1.2 * Math.pow(grow, 1.6)));
-        if (ct >= 1.36) show();
+        // Safari and Firefox: a picture of the page is taken while the hole is still growing, and the page then comes out of
+        // the hole as the pinch run backwards. If no picture can be had, its pieces are thrown out instead.
+        if (ct >= .25) tell();
+        if (!chromium && !asked && ct >= .55 && ct < 1.25 && cssPack) { asked = true;
+          requestAnimationFrame(() => requestAnimationFrame(() => snap().then(c => { if (over || outAt || !c) return; try { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tPage); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); pic = true; } catch (_) {} }))); }
+        if (!outAt && ct >= 1.3 && (pic || chromium || ct >= 1.55)) { outAt = ct; if (pic) { shown = true; wipe.className = 'sl-wipe'; } else show(); }
+        const e = pic && outAt ? 1 - Math.min(1, (ct - outAt) / (2.1 - outAt)) : 1;
         try {
           if (film.readyState >= 2) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tFilm); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, film); }
-          gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform2f(U.uDisp, dispW * d, dispH * d); gl.uniform1f(U.uHas, 0); gl.uniform1f(U.uOpen, open); gl.uniform1f(U.uR, r * d);
-          gl.uniform1f(U.uL, 0); gl.uniform1f(U.uTw, 0); gl.uniform1f(U.uA, a * d); gl.uniform1f(U.uB, b * d);
-          gl.uniform1f(U.uGain, .45 + .7 * sm(0, 1, age)); gl.uniform1f(U.uDim, 1 - sm(1.36, 1.95, ct)); gl.uniform1f(U.uS, S * d);
+          gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform2f(U.uDisp, dispW * d, dispH * d); gl.uniform1f(U.uHas, pic && outAt ? 1 : 0); gl.uniform1f(U.uOpen, open); gl.uniform1f(U.uR, r * d);
+          gl.uniform1f(U.uL, S * d * 1.06 * Math.pow(e, 2.2)); gl.uniform1f(U.uTw, 1.5 * Math.pow(e, 1.5)); gl.uniform1f(U.uA, a * d); gl.uniform1f(U.uB, b * d);
+          gl.uniform1f(U.uGain, .45 + .7 * sm(0, 1, age)); gl.uniform1f(U.uDim, pic && outAt ? 0 : 1 - sm(1.36, 1.95, ct)); gl.uniform1f(U.uS, S * d);
           gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         } catch (_) { plain(); return; }
         requestAnimationFrame(draw);
@@ -295,6 +376,7 @@ void main(){
       requestAnimationFrame(draw);
     };
     const go = () => { if (++ready === 2) start(); };
+    addEventListener('DOMContentLoaded', () => packCSS());
     if (film.readyState >= 3) go(); else film.addEventListener('canplaythrough', go, { once: true });
     if (document.readyState !== 'loading') go(); else addEventListener('DOMContentLoaded', go, { once: true });
     setTimeout(() => { if (!started) plain(); }, 4000);                      // a slow connection does not sit on a black screen

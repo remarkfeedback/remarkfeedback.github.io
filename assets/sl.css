@@ -81,6 +81,7 @@ html.sl-spit body{transform-origin:var(--sx,50vw) var(--sy,50vh);animation:sl-sp
 .sl-film.feed{display:block;inset:auto;left:0;top:0;width:4px;height:4px;opacity:.012;mix-blend-mode:normal;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important;z-index:9989}
 .sl-gl{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:9993;pointer-events:none}
 .sl-gl.on{display:block}
+.sl-gl.bye{opacity:0;transition:opacity .3s ease-out}
 .sl-film.on{display:block;opacity:0}
 .sl-film.on.lit{opacity:1;transition:opacity .45s ease-out}
 .expander::before{content:"";position:absolute;inset:0;background:radial-gradient(85% 62% at 50% 106%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.62) 22%,rgba(255,255,255,.24) 48%,rgba(255,255,255,.06) 72%,rgba(255,255,255,0) 88%);transform:translateY(60%)}
