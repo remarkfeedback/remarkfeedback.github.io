@@ -148,7 +148,7 @@
   };
   const track = () => { if (!film.classList.contains('on')) return; holeAt(film.duration ? film.currentTime / film.duration : 0); requestAnimationFrame(track); };
   if (!reduce && !saver) addEventListener('load', () => setTimeout(() => {
-    film.preload = 'auto'; small = Math.min(innerWidth, innerHeight) < 600; film.classList.toggle('sq', small); film.src = '/assets/home/gargantua' + (small ? '-m' : '') + '.mp4'; film.load(); if (warpOK) mkPull();
+    film.preload = 'auto'; small = Math.min(innerWidth, innerHeight) < 600; film.classList.toggle('sq', small); film.src = '/assets/home/gargantua' + (small ? '-m' : '') + '.mp4?v=2'; film.load(); if (warpOK) mkPull();
   }, 400));
 
   // the next page is presented: it comes back out of the middle and settles
