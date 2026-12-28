@@ -20,8 +20,8 @@
 <meta name="twitter:image" content="https://survivelabs.co.uk/assets/og/remark.jpg?v=2">
 <link rel="icon" href="/favicon.png?v=7">
 
-<link rel="stylesheet" href="/assets/sl.css?v=20261228h"><link rel="stylesheet" href="/assets/nav.css?v=18">
-<script src="/assets/sl.js?v=20261228g"></script>
+<link rel="stylesheet" href="/assets/sl.css?v=20261228j"><link rel="stylesheet" href="/assets/nav.css?v=19">
+<script src="/assets/sl.js?v=20261228j"></script>
 <script src="/assets/try.js" defer></script>
 <style>
 /* Remark's own feel: a teacher's desk at night. Charcoal paper, faint exercise-book lines, an orange marking pen. */
@@ -243,13 +243,49 @@ body{background:var(--charcoal);color:var(--chalk)}
     <h1 class="lines" data-in><span class="ln"><span>Written feedback</span></span><span class="ln"><span style="--d:.12s">in <span style="white-space:nowrap"><span class="hl" data-in style="--d:1.2s">one click.</span><svg class="draw itick" data-in viewBox="0 0 100 80" aria-hidden="true" style="--d:1.6s;--dur:.8s;--draw-w:9"><path d="M10 44 L 36 70 L 92 8"/></svg></span></span></span></h1>
     <div class="tickmark" aria-hidden="true"><span class="note-hand" data-in style="--d:2.2s">great effort, Jordan</span></div>
     <p class="lede dim rise" data-in style="--d:.5s">Remark helps UK teachers mark essays in Google Docs faster. Click a ready-written comment and it drops into the student's work, highlighted and addressed to them by name.</p>
-    <div class="ctas rise" data-in style="--d:.65s"><a class="btn pen" href="https://workspace.google.com/marketplace/app/remark_comment_bank_marking_codes/563107659330" target="_blank" rel="noopener">Add Remark to Google Docs</a><a class="btn line chalk" href="#how">See how it works</a></div>
+    <div class="ctas rise" data-in style="--d:.65s"><a class="btn pen" href="https://workspace.google.com/marketplace/app/remark_comment_bank_marking_codes/563107659330" target="_blank" rel="noopener">Add Remark to Google Docs</a><a class="btn line chalk" href="#try">Try it here first</a></div>
     <p class="small dim rise" data-in style="--d:.8s">Free to use. Pro is £19 for 12 months, no auto-renewal.</p>
     <div class="facts rise" data-in style="--d:.95s">
       <div><b>Write it once, click it forever</b><span>The same comment on 30 essays is 30 clicks, not 30 rewrites.</span></div>
       <div><b>Works where you already mark</b><span>It sits inside Google Docs. No new website, no new logins.</span></div>
       <div><b>Free to start</b><span>No card and no time limit. Upgrade only if it saves you time.</span></div>
     </div>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <div class="wrap">
+    <h2>Try it on your own words.</h2>
+    <p class="lede">Use our essay or paste in your own. Select a few words, or just tap one, then click a comment. The student's name goes in for you.</p>
+    <div class="tryapp" data-try="remark">
+      <div class="doc">
+        <label class="who">Student's first name <input data-name value="Jordan" maxlength="20" autocomplete="off"></label>
+        <div data-paper contenteditable="true" spellcheck="false" aria-label="Essay you can edit and mark">Shakespeare presents ambition as dangerous from the start. When Macbeth hears the witches, he immediately thinks about murder, which shows how quickly ambition takes hold. Lady macbeth calls on spirits to unsex her this shows she wants power so much she will give up her feminitity. By the end, Macbeth says life is "a tale told by an idiot", and his ambition has left him with nothing.</div>
+        <div class="key" data-key hidden></div>
+        <p class="status" data-status aria-live="polite">Select some words, then click a comment.</p>
+      </div>
+      <div class="rail">
+        <div class="top"><i></i>Remark</div>
+        <div class="seg" role="group" aria-label="What to add"><button type="button" class="on" data-mode="comment" data-keep>Comments</button><button type="button" data-mode="code" data-keep>Marking codes</button></div>
+        <div class="list" data-list="comment">
+          <button type="button" class="pick" data-keep data-type="www" data-short="You back up your points with evidence." data-comment="a strong point, backed up with evidence.">WWW: strong point, backed up with evidence<small>English</small></button>
+          <button type="button" class="pick" data-keep data-type="ebi" data-short="Explain how your evidence proves your point." data-comment="explain how this quotation proves your point.">EBI: explain how your evidence proves your point<small>English</small></button>
+          <button type="button" class="pick" data-keep data-type="ebi" data-short="Look closely at the writer's language." data-comment="zoom in on one word here. What does it suggest?">EBI: zoom in on the language<small>English</small></button>
+          <button type="button" class="pick" data-keep data-type="www" data-short="You track ideas across the whole text." data-comment="good link to the end of the play.">WWW: good link across the text<small>English</small></button>
+        </div>
+        <div class="list codes" data-list="code" hidden>
+          <button type="button" class="pick" data-keep data-code="Sp" data-meaning="Check your spelling">Sp</button>
+          <button type="button" class="pick" data-keep data-code="C" data-meaning="Capital letter needed">C</button>
+          <button type="button" class="pick" data-keep data-code="P" data-meaning="Punctuation missing">P</button>
+          <button type="button" class="pick" data-keep data-code="//" data-meaning="Start a new paragraph">//</button>
+          <button type="button" class="pick" data-keep data-code="Ev" data-meaning="Add evidence">Ev</button>
+          <button type="button" class="pick" data-keep data-code="?" data-meaning="Meaning unclear">?</button>
+        </div>
+        <div class="foot"><button type="button" class="btn-s" data-summary>Add a summary</button><button type="button" class="btn-s ghost" data-reset>Start again</button></div>
+      </div>
+    </div>
+    <p class="safe"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/></svg>Nothing you type here leaves your browser.</p>
+    <p style="text-align:center;margin-top:26px"><a class="btn pen" href="https://workspace.google.com/marketplace/app/remark_comment_bank_marking_codes/563107659330" target="_blank" rel="noopener">Add Remark to Google Docs</a></p>
   </div>
 </section>
 
@@ -296,42 +332,6 @@ body{background:var(--charcoal);color:var(--chalk)}
   </div>
 </section>
 
-<section class="try" id="try">
-  <div class="wrap">
-    <h2>Try it on your own words.</h2>
-    <p class="lede">Use our essay or paste in your own. Select a few words, or just tap one, then click a comment. The student's name goes in for you.</p>
-    <div class="tryapp" data-try="remark">
-      <div class="doc">
-        <label class="who">Student's first name <input data-name value="Jordan" maxlength="20" autocomplete="off"></label>
-        <div data-paper contenteditable="true" spellcheck="false" aria-label="Essay you can edit and mark">Shakespeare presents ambition as dangerous from the start. When Macbeth hears the witches, he immediately thinks about murder, which shows how quickly ambition takes hold. Lady macbeth calls on spirits to unsex her this shows she wants power so much she will give up her feminitity. By the end, Macbeth says life is "a tale told by an idiot", and his ambition has left him with nothing.</div>
-        <div class="key" data-key hidden></div>
-        <p class="status" data-status aria-live="polite">Select some words, then click a comment.</p>
-      </div>
-      <div class="rail">
-        <div class="top"><i></i>Remark</div>
-        <div class="seg" role="group" aria-label="What to add"><button type="button" class="on" data-mode="comment" data-keep>Comments</button><button type="button" data-mode="code" data-keep>Marking codes</button></div>
-        <div class="list" data-list="comment">
-          <button type="button" class="pick" data-keep data-type="www" data-short="You back up your points with evidence." data-comment="a strong point, backed up with evidence.">WWW: strong point, backed up with evidence<small>English</small></button>
-          <button type="button" class="pick" data-keep data-type="ebi" data-short="Explain how your evidence proves your point." data-comment="explain how this quotation proves your point.">EBI: explain how your evidence proves your point<small>English</small></button>
-          <button type="button" class="pick" data-keep data-type="ebi" data-short="Look closely at the writer's language." data-comment="zoom in on one word here. What does it suggest?">EBI: zoom in on the language<small>English</small></button>
-          <button type="button" class="pick" data-keep data-type="www" data-short="You track ideas across the whole text." data-comment="good link to the end of the play.">WWW: good link across the text<small>English</small></button>
-        </div>
-        <div class="list codes" data-list="code" hidden>
-          <button type="button" class="pick" data-keep data-code="Sp" data-meaning="Check your spelling">Sp</button>
-          <button type="button" class="pick" data-keep data-code="C" data-meaning="Capital letter needed">C</button>
-          <button type="button" class="pick" data-keep data-code="P" data-meaning="Punctuation missing">P</button>
-          <button type="button" class="pick" data-keep data-code="//" data-meaning="Start a new paragraph">//</button>
-          <button type="button" class="pick" data-keep data-code="Ev" data-meaning="Add evidence">Ev</button>
-          <button type="button" class="pick" data-keep data-code="?" data-meaning="Meaning unclear">?</button>
-        </div>
-        <div class="foot"><button type="button" class="btn-s" data-summary>Add a summary</button><button type="button" class="btn-s ghost" data-reset>Start again</button></div>
-      </div>
-    </div>
-    <p class="safe"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/></svg>Nothing you type here leaves your browser.</p>
-    <p style="text-align:center;margin-top:26px"><a class="btn pen" href="https://workspace.google.com/marketplace/app/remark_comment_bank_marking_codes/563107659330" target="_blank" rel="noopener">Add Remark to Google Docs</a></p>
-  </div>
-</section>
-
 <section class="why" id="features">
   <div class="wrap">
     <h2 class="lines" data-in><span class="ln"><span>Why teachers</span></span><span class="ln"><span style="--d:.1s">use Remark</span></span></h2>
@@ -369,9 +369,9 @@ body{background:var(--charcoal);color:var(--chalk)}
       <div class="tier best rise" data-in style="--d:.1s">
         <span class="tnote note-hand" data-in style="--d:1.6s" aria-hidden="true">one payment, no renewal</span>
         <h3>Pro</h3><p class="amt"><span class="ringed">£19<span class="ring" aria-hidden="true"><svg class="draw" data-in viewBox="0 0 220 150" style="--d:.9s;--dur:1s"><path d="M165 18 C 126 4, 50 8, 22 40 C 0 66, 10 116, 60 134 C 110 150, 187 140, 211 100 C 225 74, 209 30, 165 16 C 148 12, 132 12, 118 16"/></svg></span></span><small> / 12 months</small></p><ul><li>Everything in Free</li><li>GCSE English, History, Science and Humanities banks</li><li>Re-teach report</li><li>Unlimited custom comments and bank sharing</li></ul></div>
-      <div class="tier rise" data-in style="--d:.2s"><h3>Whole school</h3><p class="amt">£99<small> / 12 months</small></p><ul><li>Pro for every teacher on your school's email domain</li><li>One payment, no per-seat admin</li></ul></div>
+      <div class="tier rise" data-in style="--d:.2s"><h3>Whole school</h3><p class="amt">£99<small> / 12 months</small></p><ul><li>Pro for every teacher on your school's email domain</li><li>One payment, no per-seat admin</li></ul><p style="margin:18px 0 0"><a href="/remark/schools/" style="color:inherit;font-weight:600">How the school licence works &rarr;</a></p></div>
     </div>
-    <p class="fine"><b>How to buy:</b> <a href="#get" style="color:inherit">add Remark to Google Docs</a> for free, then open the Pro tab inside it. Buying for a school? <a href="/contact/?topic=Remark" style="color:inherit">Contact us</a>.</p>
+    <p class="fine"><b>How to buy:</b> <a href="#get" style="color:inherit">add Remark to Google Docs</a> for free, then open the Pro tab inside it. Buying for a school? <a href="/remark/schools/" style="color:inherit">See the school licence</a>.</p>
     <p class="fine">Licences last 12 months and do not renew automatically. Payments are handled securely by Stripe.</p>
   </div>
 </section>
@@ -395,9 +395,9 @@ body{background:var(--charcoal);color:var(--chalk)}
     <div class="top">
       <div><p class="big">Questions about Remark?</p><a href="/contact/?topic=Remark">Contact us</a></div>
       <div><h4>What we make</h4><a href="/studio/">SLS, our studio</a><a href="/doorman/">Doorman</a><a href="/remark/">Remark</a><a href="/themely/">Themely</a><a href="/landlords/">Landlord tools</a><a href="/tools/">Seller tools</a><a href="/privacy-sweep/">Privasweep</a></div>
-      <div><h4>Remark</h4><a href="/remark/#pricing">Pricing</a><a href="/remark/support.html">Support</a><a href="/remark/privacy.html">Privacy</a><a href="/remark/terms.html">Terms</a></div>
-      <div><h4>Themely</h4><a href="/themely/">For Google Docs</a><a href="/themely/sheets/">For Google Sheets</a><a href="/themely/#pricing">Pricing</a><a href="/themely/#help">Help</a><a href="/themely/privacy.html">Privacy</a><a href="/themely/terms.html">Terms</a></div>
-      <div><h4>Survive Labs</h4><a href="/">Home</a><a href="/#about">About us</a><a href="/guides/">Guides</a><a href="/reviews/">Reviews</a><a href="/contact/?topic=Remark">Contact</a></div>
+      <div><h4>Help</h4><a href="/contact/?topic=Remark">Contact us</a><a href="/remark/support.html">Remark support</a><a href="/themely/#help">Themely help</a><a href="/guides/">Guides</a><a href="/reviews/">Reviews</a></div>
+      <div><h4>For organisations</h4><a href="/studio/#join">Studio enquiries</a><a href="/remark/schools/">Remark for schools</a><a href="/themely/universities/">Themely for universities</a></div>
+      <div><h4>Survive Labs</h4><a href="/">Home</a><a href="/#about">About us</a><a href="/privacy-notice/">Privacy notice</a><a href="/remark/terms.html">Remark terms</a><a href="/themely/terms.html">Themely terms</a></div>
     </div>
     <div class="base"><span>© 2026 Survive Labs, Lytchett House, 13 Freeland Park, Wareham Road, Poole, Dorset BH16 6FA, United Kingdom</span><span>Remark is an independent add-on and is not affiliated with Google. Google Docs™ is a trademark of Google LLC.</span></div>
   </div>

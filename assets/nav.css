@@ -58,3 +58,5 @@ h1 span,h2 span,h1 em,h2 em,h1 b,h2 b{font-weight:inherit!important}
 .sl-foot .big,.brandline,.rule .big,.nm,.lg{font-weight:300!important;font-stretch:100%!important;letter-spacing:-.02em!important}
 .amt,.amt2,.price,.ringed,.ff-now b,.px-i h3{font-weight:400!important}
 summary{font-weight:450!important}
+
+.sl-g:last-of-type .sl-drop{left:auto;right:0}

@@ -95,14 +95,14 @@
   if (!reduce && !arriving && !seen && /^\/(remark\/|themely\/|tools\/|studio\/|doorman\/)?(index\.html)?$/.test(location.pathname)) {
     let done; SL.introDone = new Promise(r => done = r);
     const box = document.createElement('div'); box.className = 'sl-open'; box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<video muted playsinline preload="auto"></video><div class="sl-brand"><img src="/assets/logo/mark.webp" alt="" width="704" height="760"><b></b></div>';
+    box.innerHTML = '<video muted playsinline preload="auto"></video><div class="sl-brand"><img src="/assets/logo/mark.webp" alt="" width="704" height="760"><b></b></div><p class="sl-tag">Where software meets creativity.</p><span class="sl-skip">Skip</span>';
     root.append(box);
-    const v = box.firstChild, brand = box.lastChild; v.muted = true; v.playsInline = true; v.disableRemotePlayback = true;
+    const v = box.firstChild, brand = box.querySelector('.sl-brand'); v.muted = true; v.playsInline = true; v.disableRemotePlayback = true;
     v.src = '/assets/home/horizon' + (innerHeight > innerWidth ? '-p' : '') + '.mp4?v=3';
     let over = false, started = false;
     const name = () => { brand.classList.add('on'); box.classList.add('named'); };
     const finish = () => { if (over) return; over = true; done(); box.classList.add('bye'); setTimeout(() => { try { v.pause(); } catch (_) {} box.remove(); }, 950); };
-    v.addEventListener('playing', () => { if (started || over) return; started = true; box.classList.add('lit'); setTimeout(name, 2400); setTimeout(finish, 4800); }, { once: true });
+    v.addEventListener('playing', () => { if (started || over) return; started = true; box.classList.add('lit'); setTimeout(name, 250); setTimeout(finish, 3900); }, { once: true });
     const p = v.play(); if (p && p.catch) p.catch(() => {});
     setTimeout(() => { if (started || over) return; started = true; name(); setTimeout(finish, 1600); }, 2800);
     box.addEventListener('pointerdown', finish); addEventListener('keydown', finish, { once: true });
