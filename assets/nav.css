@@ -50,3 +50,7 @@
 @media (prefers-reduced-transparency:reduce){.sl-nav::before,.sl-menu::before{background:#0B0C0F}}
 @media (prefers-reduced-motion:reduce){.sl-lens{transition:none}}
 @media print{.sl-nav{display:none}}
+
+/* Headings everywhere: thin and clean, to match the lettering in the logo */
+h1,h2,.sx h1,.sx h2,.sx .hero h1,.ff h1,.hx .deck-title{font-weight:300!important;font-stretch:100%!important;letter-spacing:-.022em!important}
+h3,.sx h3{font-weight:400!important;font-stretch:100%!important}
