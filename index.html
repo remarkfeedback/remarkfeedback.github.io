@@ -52,6 +52,13 @@
 .hx h1 .nb{white-space:nowrap}
 .hx-lede{max-width:56ch;margin:22px auto 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#A9B1C2}
 .deck-wrap{margin-top:0;text-align:center}
+/* creative direction: the about layout mirrored, with a button */
+.st .ab-in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.st-go{margin:28px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.st-btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;background:#fff;color:#08090B;font-weight:600;font-size:15.5px;text-decoration:none;border-radius:3px;transition:transform .2s,background .2s}
+.st-btn:hover{background:#E4E6EB;transform:translateY(-1px)}
+.st-go span{font-size:14px;color:#8d94a3}
+@media (max-width:820px){.st .ab-in{grid-template-columns:minmax(0,1fr)}.st .ab-ph{order:-1}}
 /* about us */
 .ab{background:#08090B;padding:clamp(70px,9vw,130px) 0 clamp(40px,5vw,70px)}
 .ab-in{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,76px);align-items:center}
@@ -308,6 +315,23 @@
       </a>
     </div>
     <p class="gt-hint"><span class="hp-fine">Hover a tile to see inside. Click to open it.</span><span class="hp-touch">Tap a tile to see inside. Tap again to open it.</span></p>
+  </div>
+</section>
+
+<section class="ab st" id="studio" data-dark>
+  <div class="ab-in">
+    <div class="ab-tx">
+      <p class="ab-k">Creative direction</p>
+      <h2>Not sure how your business should look? We&rsquo;ll direct it.</h2>
+      <p class="ab-l">As well as making our own products, we take on creative direction for other businesses. You tell us what you do and who it&rsquo;s for. We work out how it should look and sound, show you, and refine it with you until it&rsquo;s right.</p>
+      <dl class="ab-b">
+        <div><dt>Brand</dt><dd>Logo, colours and lettering, and a clear guide to using them.</dd></div>
+        <div><dt>Website</dt><dd>What goes on each page, how it looks and what it says. We can build it, or hand the design to whoever does.</dd></div>
+        <div><dt>Everything that follows</dt><dd>Social profiles and documents made to match, so it all reads as one business.</dd></div>
+      </dl>
+      <p class="st-go"><a class="st-btn" href="/contact/">Tell us about your project</a><span>There&rsquo;s no fixed price list. We quote before any work starts.</span></p>
+    </div>
+    <figure class="ab-ph"><img src="/assets/home/studio.webp?v=1" alt="A hand sketching the layout of an app in pencil on paper." width="1400" height="933" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 
