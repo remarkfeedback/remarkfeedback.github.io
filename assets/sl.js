@@ -92,7 +92,7 @@
   // thing fades away and the site is there. It is an ordinary film filling the screen, so it plays the same in every
   // browser. A tap or a key skips it. If the film will not come or will not play, the name is shown on black instead.
   let seen = true; try { seen = sessionStorage.getItem('sl-intro') === '1'; sessionStorage.setItem('sl-intro', '1'); } catch (e) {}
-  if (!reduce && !arriving && !seen && /^\/(remark\/|themely\/|tools\/|grandope\/|doorman\/)?(index\.html)?$/.test(location.pathname)) {
+  if (!reduce && !arriving && !seen && /^\/(remark\/|themely\/|tools\/|studio\/|doorman\/)?(index\.html)?$/.test(location.pathname)) {
     let done; SL.introDone = new Promise(r => done = r);
     const box = document.createElement('div'); box.className = 'sl-open'; box.setAttribute('aria-hidden', 'true');
     box.innerHTML = '<video muted playsinline preload="auto"></video><div class="sl-brand"><img src="/assets/logo/mark.webp" alt="" width="704" height="760"><b></b></div>';
