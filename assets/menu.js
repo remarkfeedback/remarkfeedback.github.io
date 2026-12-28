@@ -10,7 +10,7 @@
   const groups = [
     ['Online safety', [['/doorman/', 'Scam and privacy checker'], ['/privacy-sweep/', 'Paused for now']]],
     ['Education', [['/remark/', 'Feedback comments for Google Docs'], ['/themely/', 'Interviews sorted into themes']]],
-    ['Business', [['/grandope/', 'Everything a new business needs to open'], ['/landlords/', 'Dates and paperwork for landlords in England'], ['/tools/', 'Profit calculator and tracker for resellers']]]
+    ['Business', [['/grandope/', 'Branding and websites, for new and existing businesses'], ['/landlords/', 'Dates and paperwork for landlords in England'], ['/tools/', 'Profit calculator and tracker for resellers']]]
   ];
   const byHref = {}; prods.forEach(p => { byHref[p[1]] = p; });
   const curA = nav.querySelector('a.pl[aria-current="page"]');
