@@ -52,6 +52,21 @@
 .hx h1 .nb{white-space:nowrap}
 .hx-lede{max-width:56ch;margin:22px auto 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#A9B1C2}
 .deck-wrap{margin-top:0;text-align:center}
+/* about us */
+.ab{background:#08090B;padding:clamp(70px,9vw,130px) 0 clamp(40px,5vw,70px)}
+.ab-in{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,76px);align-items:center}
+.ab-ph{margin:0;position:relative;border:1px solid rgba(255,255,255,.13);border-radius:5px;overflow:hidden;box-shadow:0 40px 80px -40px #000}
+.ab-ph img{display:block;width:100%;height:auto;filter:saturate(.72) contrast(1.05) brightness(.92)}
+.ab-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(255,255,255,.06),transparent 40%),linear-gradient(to top,rgba(8,9,11,.5),transparent 45%);pointer-events:none}
+.ab-k{margin:0 0 18px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.ab h2{margin:0;font-size:clamp(28px,3.1vw,44px);line-height:1.12;color:#fff;text-wrap:balance}
+.ab-l{margin:22px 0 0;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:#B4BAC7;font-weight:300}
+.ab-b{margin:30px 0 0;display:grid;gap:0}
+.ab-b>div{border-top:1px solid rgba(255,255,255,.16);padding:16px 0 17px}
+.ab-b dt{font-size:16px;font-weight:500;color:#fff}
+.ab-b dd{margin:5px 0 0;font-size:15px;line-height:1.5;color:#A9AFBC;font-weight:300}
+@media (max-width:820px){.ab-in{grid-template-columns:minmax(0,1fr);padding:0 20px}}
+
 /* tiles: black glass, one per product. Plain name on the glass; pointing at one lifts it a little and shows the product behind the glass */
 .gt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1180px;margin:0 auto;padding:0 24px;text-align:left}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(210px,19vw,270px);padding:22px 24px 22px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;border-radius:5px;
@@ -296,44 +311,18 @@
   </div>
 </section>
 
-<section class="fx" id="doorman" data-dark>
-  <svg class="fx-s" viewBox="0 0 2500 1400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><image href="/assets/home/letters.webp" width="2500" height="1400"/><g transform="matrix(0.8588 -0.045 0.045 0.8588 1401.0271 219.7564)"><path d="M384 592 C499 573 697 577 690 618 C683 659 412 662 349 628 C332 595 429 579 523 579" pathLength="1" style="--i:0"/><path d="M203 757 C328 738 542 742 534 783 C527 824 234 827 166 793 C147 760 252 744 354 744" pathLength="1" style="--i:1"/></g></svg><svg class="fx-s fx-sm" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="/assets/home/letters-m.webp" width="1200" height="900"/><g transform="matrix(0.719 -0.0377 0.0377 0.719 134.5698 34.2382)"><path d="M384 592 C499 573 697 577 690 618 C683 659 412 662 349 628 C332 595 429 579 523 579" pathLength="1" style="--i:0"/><path d="M203 757 C328 738 542 742 534 783 C527 824 234 827 166 793 C147 760 252 744 354 744" pathLength="1" style="--i:1"/></g></svg>
-  <div class="fx-in"><div class="fx-copy">
-      <p class="fx-brand"><img src="/doorman/mark.png?v=2" alt="" width="38" height="38">Doorman</p>
-      <h2>Would you have spotted them?</h2>
-      <p class="fx-lede">Paste in a text, email or advert you&rsquo;re not sure about. Doorman points out the tricks in it and tells you what to do next. It works on your own device, so nothing you paste is sent to us.</p>
-      <form class="dc" id="dc" action="https://doorman.org.uk/check">
-        <label class="sr" for="dc-t">Paste a message or link to check</label>
-        <textarea id="dc-t" placeholder="Paste a text, email or link here" spellcheck="false"></textarea>
-        <div class="dc-row"><button class="b-pri" type="submit" id="dc-go">Check it</button><button class="dc-eg" type="button" data-sample="Royal Mail: we tried to deliver your parcel but no one was in. Pay the £1.45 fee within 24 hours to arrange redelivery: https://royalmail-redelivery.top/pay">Try a fake delivery text</button></div>
-      </form>
-      <div id="dc-out" aria-live="polite"></div>
-      <p class="fx-note">Free, with no account. Pro is £24.99 a year if you want it checking pages as you browse. The letters and flyers here are made up.</p>
-  </div></div>
-</section>
-
-<section class="rx" id="remark" data-dark>
-  <div class="rx-in">
-    <div class="rx-app" id="rx">
-      <div class="rx-paper">
-        <p class="rx-t">How does Shakespeare present ambition in Macbeth?</p>
-        <p class="rx-m">Jordan Smith, Year 10 (a made-up student)</p>
-        <p><span data-s="0">Shakespeare presents ambition as dangerous from the start.</span> <span data-s="1">When Macbeth hears the witches, he immediately thinks about murder.</span> <span data-s="2">By the end, his ambition has left him with nothing.</span></p>
-      </div>
-      <div class="rx-rail">
-        <p class="rx-top"><i></i>Remark</p>
-        <button type="button" data-t="0" data-k="WWW" data-short="You open with a clear point." data-c="a clear opening point.">WWW: clear opening point<small>English</small></button>
-        <button type="button" data-t="1" data-k="EBI" data-short="Add a short quotation as evidence." data-c="add a short quotation to prove this.">EBI: add a quotation as evidence<small>English</small></button>
-        <button type="button" data-t="2" data-k="WWW" data-short="You link your ideas to the ending." data-c="good link to the end of the play.">WWW: good link to the ending<small>English</small></button>
-        <button type="button" class="rx-reset" hidden>Start again</button>
-      </div>
-    </div>
-    <div class="rx-copy">
-      <p class="fx-brand"><svg viewBox="0 0 18 18" width="38" height="38" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg>Remark</p>
-      <h2>Mark an essay in three clicks.</h2>
-      <p class="fx-lede">Remark is a comment bank that sits inside Google Docs. Click a comment and it drops into the student&rsquo;s work, highlighted and addressed to them by name. Try it on this essay.</p>
-      <div class="fx-ctas"><a class="b-pri" href="/remark/">See Remark</a></div>
-      <p class="fx-note" id="rx-st" aria-live="polite">Click a comment to add it. Free to use. Pro is £19 for 12 months.</p>
+<section class="ab" id="about" data-dark>
+  <div class="ab-in">
+    <figure class="ab-ph"><img src="/assets/home/about.webp?v=1" alt="A desk at night: a sketchbook of app layouts under a lamp, a keyboard, and code on a screen behind." width="1400" height="933" loading="lazy" decoding="async"></figure>
+    <div class="ab-tx">
+      <p class="ab-k">About us</p>
+      <h2>We make software the way other people make things by hand.</h2>
+      <p class="ab-l">Survive Labs is an independent UK software company. Every product starts with one specific problem, such as a text you don&rsquo;t trust, a class set of essays, or a business that isn&rsquo;t open yet, and we build only what solves it.</p>
+      <dl class="ab-b">
+        <div><dt>Design is part of the engineering</dt><dd>How a tool looks and feels decides whether people can use it, so we give it the same attention as the code.</dd></div>
+        <div><dt>One job, done properly</dt><dd>Each product does one thing for one kind of person, and says plainly what that is.</dd></div>
+        <div><dt>You stay in control</dt><dd>Where we can, the work happens on your own device or in your own account, and you see the price before you pay.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -408,7 +397,7 @@
     setTimeout(function(){paper.appendChild(box);st.textContent='Marked, with a summary box at the end. It works the same way in Google Docs.'},500)})});
   reset.addEventListener('click',function(){paper.innerHTML=orig;used=[];bs.forEach(function(b){b.disabled=false});reset.hidden=true;st.textContent=first});
 })();
-(function(){var f=document.getElementById('doorman');if(!('IntersectionObserver'in window)){f.classList.add('seen');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('seen');o.disconnect()}},{threshold:.35});o.observe(f)})();
+(function(){var f=document.getElementById('doorman');if(!f)return;if(!('IntersectionObserver'in window)){f.classList.add('seen');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('seen');o.disconnect()}},{threshold:.35});o.observe(f)})();
 (function(){
   var box=document.getElementById('tiles');if(!box)return;
   var tiles=[].slice.call(box.querySelectorAll('.tile')),fine=window.matchMedia('(hover:hover) and (pointer:fine)'),still=window.matchMedia('(prefers-reduced-motion: reduce)').matches,lastType='mouse',was=false;
