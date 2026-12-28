@@ -54,3 +54,7 @@
 /* Headings everywhere: thin and clean, to match the lettering in the logo */
 h1,h2,.sx h1,.sx h2,.sx .hero h1,.ff h1,.hx .deck-title{font-weight:300!important;font-stretch:100%!important;letter-spacing:-.022em!important}
 h3,.sx h3{font-weight:400!important;font-stretch:100%!important}
+h1 span,h2 span,h1 em,h2 em,h1 b,h2 b{font-weight:inherit!important}
+.sl-foot .big,.brandline,.rule .big,.nm,.lg{font-weight:300!important;font-stretch:100%!important;letter-spacing:-.02em!important}
+.amt,.amt2,.price,.ringed,.ff-now b,.px-i h3{font-weight:400!important}
+summary{font-weight:450!important}
