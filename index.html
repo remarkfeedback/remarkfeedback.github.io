@@ -52,6 +52,41 @@
 .hx h1 .nb{white-space:nowrap}
 .hx-lede{max-width:56ch;margin:22px auto 0;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#A9B1C2}
 .deck-wrap{margin-top:0;text-align:center}
+/* tiles: black glass, one per product. Plain name on the glass; pointing at one lifts it a little and shows the product behind the glass */
+.gt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1180px;margin:0 auto;padding:0 24px;text-align:left}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(210px,19vw,270px);padding:22px 24px 22px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;border-radius:5px;
+  background:linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.022) 42%,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.04),0 18px 40px -22px rgba(0,0,0,.9);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .45s,min-height .45s cubic-bezier(.2,.7,.2,1);opacity:0;translate:0 18px}
+.gt.in .tile{opacity:1;translate:0 0;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .45s,min-height .45s cubic-bezier(.2,.7,.2,1),opacity .7s calc(var(--i)*70ms),translate .8s cubic-bezier(.2,.7,.2,1) calc(var(--i)*70ms)}
+.tile.wide{grid-column:span 2}
+.tile .snap{position:absolute;inset:0 0 53% 0;z-index:-2;background-size:cover;background-position:0 0;-webkit-mask:linear-gradient(#000 40%,transparent 96%);mask:linear-gradient(#000 40%,transparent 96%);opacity:0;transform:scale(1.06);transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1);filter:saturate(.9)}
+.tile .glass{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(420px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.16),rgba(255,255,255,0) 60%),
+  linear-gradient(to top,rgba(4,5,7,.9) 0,rgba(4,5,7,.6) 40%,rgba(4,5,7,.1) 75%,rgba(4,5,7,0))}
+.tile::before{content:"";position:absolute;left:0;top:0;height:2px;width:44px;background:var(--c);opacity:.9;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.t-top{position:absolute;left:24px;right:22px;top:20px;display:flex;justify-content:space-between;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.t-no{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.34)}
+.t-name{display:block;font-size:clamp(26px,2.5vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.t-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.t-more>.t-what{min-height:0;overflow:hidden}
+.t-what{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.84);max-width:46ch}
+.t-cost{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:13.5px;color:rgba(255,255,255,.62);overflow:hidden;max-height:0;transition:max-height .45s}
+.t-cost b{font-weight:600;color:#fff;white-space:nowrap}.t-cost i{font-style:normal;display:inline-block;transition:transform .3s}
+.tile.on{transform:scale(1.035);z-index:2;border-color:rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 60px -24px rgba(0,0,0,1),0 0 0 1px rgba(255,255,255,.05)}
+.tile.on .snap{opacity:1;transform:none}.t-top{transition:opacity .3s}.tile.on .t-top{opacity:0}
+.tile.on::before{width:100%}
+.tile.on .t-more{grid-template-rows:1fr;opacity:1;margin-top:10px}
+.tile.on .t-cost{max-height:40px;margin-top:12px}
+.tile.on .t-cost i{transform:translateX(4px)}
+.tile.off{opacity:.55}.gt.in .tile.off{opacity:.55}.tile.off.on{opacity:1}
+.tile:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.gt-hint{margin:22px 0 0;text-align:center;color:#8d94a3;font-size:14px}
+@media (max-width:900px){.gt{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 2}}
+@media (max-width:620px){.gt{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 16px}.tile,.tile.wide{grid-column:auto;min-height:132px;padding:18px 18px 18px}.t-top{left:18px;right:18px;top:16px}.tile.on{transform:scale(1.02);min-height:330px}.tile .snap{inset:0 0 46% 0}.t-name{font-size:27px}}
+@media (prefers-reduced-motion:reduce){.tile,.tile .snap,.t-more,.t-cost{transition:none!important}.tile{opacity:1;translate:none}.tile.on{transform:none}}
+
 .hx .deck-title{font-size:clamp(32px,4vw,58px);font-weight:600;font-stretch:120%;letter-spacing:-.045em;line-height:1.04;color:#fff;margin:0 0 clamp(20px,3vw,44px);padding:0 20px}
 /* deck: every card is the real thing from that product's world */
 .deck{--w:clamp(190px,19.2vw,340px);--h:calc(var(--w)*1.4286);--b:calc(var(--h)*.36);position:relative;height:calc(var(--h) + var(--b) + 64px);margin:0 auto;touch-action:pan-y}
@@ -213,64 +248,51 @@
   <div class="hx-bg" aria-hidden="true"></div>
   <div class="deck-wrap" id="products">
     <h2 class="deck-title">Everything we make</h2>
-    <noscript><style>.deck.pre .flip{transform:none!important}.deck.pre .card{transform:none!important}</style></noscript>
-    <div class="deck pre" id="deck" role="list">
-      <a class="card" role="listitem" href="/privacy-sweep/" style="--c:#FFE600;--i:0;--img:url(/assets/home/cards/privasweep.webp?v=8)" data-name="Privasweep" data-for="For anyone online" data-what="Finds where your home address and personal details appear online, and helps you get them taken down." data-cost="Paused for a short while. Back soon." data-bg="#121A3A">
-        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/privasweep.webp?v=8" width="720" height="1029" alt="" loading="lazy">
-          <span class="pip"><img src="/privacy-sweep/logo.svg" alt=""></span>
-          <span class="art"><img src="/privacy-sweep/logo.svg" alt=""></span>
-          <span class="nm">Privasweep</span><span class="au">For anyone online</span><span class="ds">Finds where your home address and personal details appear online, and helps you get them taken down.</span><span class="ct"><span>Free check. Full report £9.99.</span><b>Open Privasweep</b></span>
-        </span><span class="back"></span></span>
+    <div class="gt" id="tiles" role="list">
+      <a class="tile wide" role="listitem" href="/grandope/" style="--c:#FF3B4E;--i:0">
+        <span class="snap" style="background-image:url(/assets/home/snap/grandope.webp?v=1)" aria-hidden="true"></span><span class="glass" aria-hidden="true"></span>
+        <span class="t-top"><span class="t-who">For new businesses</span><span class="t-no" aria-hidden="true">01</span></span>
+        <span class="t-name">Grandope</span>
+        <span class="t-more"><span class="t-what">Fill in one form and we make your logo, website, social kit, paperwork and a launch plan.</span><span class="t-cost"><span>Coming soon. Join the early list.</span><b>Open <i aria-hidden="true">&rarr;</i></b></span></span>
       </a>
-      <a class="card" role="listitem" href="/tools/" style="--c:#FFD84D;--i:1;--img:url(/assets/home/cards/tools.webp?v=8)" data-name="Seller tools" data-for="For online resellers" data-what="A price and profit calculator for Vinted, eBay, Depop and Etsy, plus a tracker for purchases and expenses." data-cost="Free tools. Tracker £12." data-bg="#2A220A">
-        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/tools.webp?v=8" width="720" height="1029" alt="" loading="lazy">
-          <span class="pip"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="art"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#FFE14D"/><path d="M5 12.5l4.2-4.2M10.2 4.8a2.6 2.6 0 103 3l-1.6-.3-.6-1.1z" fill="none" stroke="#0E1525" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="nm">Seller tools</span><span class="au">For online resellers</span><span class="ds">A price and profit calculator for Vinted, eBay, Depop and Etsy, plus a tracker for purchases and expenses.</span><span class="ct"><span>Free tools. Tracker £12.</span><b>Open Seller tools</b></span>
-        </span><span class="back"></span></span>
+      <a class="tile " role="listitem" href="/doorman/" style="--c:#9B6BFF;--i:1">
+        <span class="snap" style="background-image:url(/assets/home/snap/doorman.webp?v=1)" aria-hidden="true"></span><span class="glass" aria-hidden="true"></span>
+        <span class="t-top"><span class="t-who">For anyone online</span><span class="t-no" aria-hidden="true">02</span></span>
+        <span class="t-name">Doorman</span>
+        <span class="t-more"><span class="t-what">Spots the warning signs of scam texts, fake websites and marketplace tricks, checked on your own device.</span><span class="t-cost"><span>Free. Pro £24.99 a year.</span><b>Open <i aria-hidden="true">&rarr;</i></b></span></span>
       </a>
-      <a class="card" role="listitem" href="/landlords/" style="--c:#5FD3A2;--i:2;--img:url(/assets/home/cards/landlords.webp?v=8)" data-name="Landlord tools" data-for="For landlords in England" data-what="A written statement builder, a safety-check date tracker and every key date, from the Renters' Rights Act on." data-cost="Free, no sign-up." data-bg="#0C2A20">
-        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/landlords.webp?v=8" width="720" height="1029" alt="" loading="lazy">
-          <span class="pip"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></span>
-          <span class="art"><svg viewBox="0 0 18 18"><rect width="18" height="18" rx="5" fill="#123D2F"/><path d="M4.5 9.2L9 5.3l4.5 3.9V13H4.5z" fill="#8FE0BB"/></svg></span>
-          <span class="nm">Landlord tools</span><span class="au">For landlords in England</span><span class="ds">A written statement builder, a safety-check date tracker and every key date, from the Renters' Rights Act on.</span><span class="ct"><span>Free, no sign-up.</span><b>Open Landlord tools</b></span>
-        </span><span class="back"></span></span>
+      <a class="tile " role="listitem" href="/remark/" style="--c:#FF6A1F;--i:2">
+        <span class="snap" style="background-image:url(/assets/home/snap/remark.webp?v=1)" aria-hidden="true"></span><span class="glass" aria-hidden="true"></span>
+        <span class="t-top"><span class="t-who">For teachers</span><span class="t-no" aria-hidden="true">03</span></span>
+        <span class="t-name">Remark</span>
+        <span class="t-more"><span class="t-what">A comment bank for Google Docs. Click a comment and it goes into the student's work, highlighted, with their name.</span><span class="t-cost"><span>Free. Pro £19 for 12 months.</span><b>Open <i aria-hidden="true">&rarr;</i></b></span></span>
       </a>
-      <a class="card" role="listitem" href="/themely/" style="--c:#2BD4A0;--i:3;--img:url(/assets/home/cards/themely.webp?v=8)" data-name="Themely" data-for="For students and researchers" data-what="Code your interviews, group codes into themes and get your findings ready to write up, inside Google Docs." data-cost="Free to try. £9 for a dissertation." data-bg="#0A2620">
-        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/themely.webp?v=8" width="720" height="1029" alt="" loading="lazy">
-          <span class="pip"><img src="/themely/mark.svg" alt=""></span>
-          <span class="art"><img src="/themely/mark.svg" alt=""></span>
-          <span class="nm">Themely</span><span class="au">For students and researchers</span><span class="ds">Code your interviews, group codes into themes and get your findings ready to write up, inside Google Docs.</span><span class="ct"><span>Free to try. £9 for a dissertation.</span><b>Open Themely</b></span>
-        </span><span class="back"></span></span>
+      <a class="tile " role="listitem" href="/themely/" style="--c:#2BD4A0;--i:3">
+        <span class="snap" style="background-image:url(/assets/home/snap/themely.webp?v=1)" aria-hidden="true"></span><span class="glass" aria-hidden="true"></span>
+        <span class="t-top"><span class="t-who">For students and researchers</span><span class="t-no" aria-hidden="true">04</span></span>
+        <span class="t-name">Themely</span>
+        <span class="t-more"><span class="t-what">Code your interviews, group codes into themes and get your findings ready to write up, inside Google Docs.</span><span class="t-cost"><span>Free to try. £9 for a dissertation.</span><b>Open <i aria-hidden="true">&rarr;</i></b></span></span>
       </a>
-      <a class="card" role="listitem" href="/remark/" style="--c:#FF6A1F;--i:4;--img:url(/assets/home/cards/remark.webp?v=8)" data-name="Remark" data-for="For teachers" data-what="A comment bank for Google Docs. Click a comment and it goes into the student's work, highlighted, with their name." data-cost="Free. Pro £19 for 12 months." data-bg="#2A1408">
-        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/remark.webp?v=8" width="720" height="1029" alt="" loading="lazy">
-          <span class="pip"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></span>
-          <span class="art"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6A1F" opacity=".22"/><circle cx="9" cy="9" r="4.8" fill="#FF6A1F"/></svg></span>
-          <span class="nm">Remark</span><span class="au">For teachers</span><span class="ds">A comment bank for Google Docs. Click a comment and it goes into the student's work, highlighted, with their name.</span><span class="ct"><span>Free. Pro £19 for 12 months.</span><b>Open Remark</b></span>
-        </span><span class="back"></span></span>
+      <a class="tile " role="listitem" href="/landlords/" style="--c:#5FD3A2;--i:4">
+        <span class="snap" style="background-image:url(/assets/home/snap/landlords.webp?v=1)" aria-hidden="true"></span><span class="glass" aria-hidden="true"></span>
+        <span class="t-top"><span class="t-who">For landlords in England</span><span class="t-no" aria-hidden="true">05</span></span>
+        <span class="t-name">Landlord tools</span>
+        <span class="t-more"><span class="t-what">A written statement builder, a safety-check date tracker and every key date, from the Renters' Rights Act on.</span><span class="t-cost"><span>Free, no sign-up.</span><b>Open <i aria-hidden="true">&rarr;</i></b></span></span>
       </a>
-      <a class="card" role="listitem" href="/doorman/" style="--c:#9B6BFF;--i:5;--img:url(/assets/home/cards/doorman.webp?v=8)" data-name="Doorman" data-for="For anyone online" data-what="Spots the warning signs of scam texts, fake websites and marketplace tricks, checked on your own device." data-cost="Free. Pro £24.99 a year." data-bg="#1E1236">
-        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/doorman.webp?v=8" width="720" height="1029" alt="" loading="lazy">
-          <span class="pip"><img src="/doorman/mark.png?v=2" alt=""></span>
-          <span class="art"><img src="/doorman/mark.png?v=2" alt=""></span>
-          <span class="nm">Doorman</span><span class="au">For anyone online</span><span class="ds">Spots the warning signs of scam texts, fake websites and marketplace tricks, checked on your own device.</span><span class="ct"><span>Free. Pro £24.99 a year.</span><b>Open Doorman</b></span>
-        </span><span class="back"></span></span>
+      <a class="tile " role="listitem" href="/tools/" style="--c:#FFD84D;--i:5">
+        <span class="snap" style="background-image:url(/assets/home/snap/tools.webp?v=1)" aria-hidden="true"></span><span class="glass" aria-hidden="true"></span>
+        <span class="t-top"><span class="t-who">For online resellers</span><span class="t-no" aria-hidden="true">06</span></span>
+        <span class="t-name">Seller tools</span>
+        <span class="t-more"><span class="t-what">A price and profit calculator for Vinted, eBay, Depop and Etsy, plus a tracker for purchases and expenses.</span><span class="t-cost"><span>Free tools. Tracker £12.</span><b>Open <i aria-hidden="true">&rarr;</i></b></span></span>
       </a>
-      <a class="card" role="listitem" href="/grandope/" style="--c:#FF3B4E;--i:6;--img:url(/assets/home/cards/grandope.webp?v=8)" data-name="Grandope" data-for="For new businesses" data-what="Starting a business? Fill in one form and we make your logo, website, social kit, paperwork and a launch plan." data-cost="Coming soon. Join the early list." data-bg="#2A0D12">
-        <span class="flip"><span class="face"><img class="ci" src="/assets/home/cards/grandope.webp?v=8" width="720" height="1029" alt="" loading="lazy">
-          <span class="pip"><img src="/grandope/mark.png?v=8" alt=""></span>
-          <span class="art"><img src="/grandope/mark.png?v=8" alt=""></span>
-          <span class="nm">Grandope</span><span class="au">For new businesses</span><span class="ds">Starting a business? Fill in one form and we make your logo, website, social kit, paperwork and a launch plan.</span><span class="ct"><span>Coming soon. Join the early list.</span><b>Open Grandope</b></span>
-        </span><span class="back"></span></span>
+      <a class="tile wide off" role="listitem" href="/privacy-sweep/" style="--c:#FFE600;--i:6">
+        <span class="snap" style="background-image:url(/assets/home/snap/privasweep.webp?v=1)" aria-hidden="true"></span><span class="glass" aria-hidden="true"></span>
+        <span class="t-top"><span class="t-who">For anyone online</span><span class="t-no" aria-hidden="true">07</span></span>
+        <span class="t-name">Privasweep</span>
+        <span class="t-more"><span class="t-what">Finds where your home address and personal details appear online, and helps you get them taken down.</span><span class="t-cost"><span>Paused for a short while.</span><b>Open <i aria-hidden="true">&rarr;</i></b></span></span>
       </a>
     </div>
-
-    <div class="info" id="info" aria-live="polite">
-      <div class="info-in" id="info-in">
-        <p class="hint"><span class="hp-fine">Hover a card to see what it does. Click to open it.</span><span class="hp-touch">Swipe through the cards. Tap one to open it.</span></p>
-      </div>
-    </div>
+    <p class="gt-hint"><span class="hp-fine">Hover a tile to see inside. Click to open it.</span><span class="hp-touch">Tap a tile to see inside. Tap again to open it.</span></p>
   </div>
 </section>
 
@@ -388,67 +410,20 @@
 })();
 (function(){var f=document.getElementById('doorman');if(!('IntersectionObserver'in window)){f.classList.add('seen');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('seen');o.disconnect()}},{threshold:.35});o.observe(f)})();
 (function(){
-  var deck=document.getElementById('deck');if(!deck)return;
-  var cards=[].slice.call(deck.querySelectorAll('.card')),N=cards.length,active=-1,lastType='mouse',pd=null;
-  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var small=window.matchMedia('(max-width:720px)');
-  var fine=window.matchMedia('(hover:hover) and (pointer:fine)');
-  var info=document.getElementById('info-in');
-  cards.forEach(function(c){c.style.setProperty('--bgc',c.dataset.bg)});
-  var home=N-1;
-  function layout(){var sm=small.matches,m=(N-1)/2;cards.forEach(function(c,i){var a,y=0,k=1,z=i+1,o=1;
-    if(sm){var act=active<0?home:active,d=((i-act)%N+N)%N;if(d>3)d-=N;a=d*11;z=20-Math.abs(d)*2+(d<0?1:0);o=Math.abs(d)>2?0:1;k=d?.94:1}
-    else{a=(i-m)*9.4;if(active>=0){if(i===active){y=26;k=1.09;z=40;a*=.8}else a+=(i<active?-1:1)*3.2/Math.abs(i-active)}}
-    var st=c.style;st.setProperty('--a',a.toFixed(2)+'deg');st.setProperty('--y',y+'px');st.setProperty('--s',k);st.setProperty('--z',z);st.setProperty('--o',o);c.classList.toggle('on',sm?i===(active<0?home:active):i===active)})}
-  function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
-  var shown=-1;
-  function fill(i){var c=cards[i],d=c.dataset;
-    info.innerHTML='<div class="ii"><span class="il">'+c.querySelector('.pip').innerHTML+'</span><b>'+esc(d.name)+'</b></div><p class="iw">'+esc(d.what)+'</p><div class="im"><span>'+esc(d.cost)+'</span><a class="ibtn" href="'+c.getAttribute('href')+'">Open '+esc(d.name)+'</a></div>';
-    info.querySelector('.ibtn').addEventListener('click',function(e){e.preventDefault();expand(cards[i])})}
-  function show(i){active=i;layout();cards.forEach(function(c,j){if(j!==i){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
-    if(i>=0&&small.matches&&!still){var sc=cards[i];sc.classList.remove('sheen');void sc.offsetWidth;sc.classList.add('sheen')}
-    if(i===shown||i<0)return;shown=i;
-    if(still){fill(i);return}info.classList.add('swap');setTimeout(function(){fill(i);info.classList.remove('swap')},140)}
-  function expand(c){var href=c.getAttribute('href');if(still){location.href=href;return}
-    if(c.classList.contains('lift'))return;c.classList.add('lift');deck.classList.add('lifting');setTimeout(function(){open(c,href)},330)}
-  function open(c,href){
-    if(window.SL&&SL.go){SL.go(href);return}
-    var r=c.querySelector('.face').getBoundingClientRect(),ex=document.createElement('div');ex.className='expander';
-    ex.style.left=r.left+'px';ex.style.top=r.top+'px';ex.style.width=r.width+'px';ex.style.height=r.height+'px';
-    ex.innerHTML='<span class="xl">'+c.querySelector('.pip').innerHTML+'</span>';document.body.appendChild(ex);
-    ex.getBoundingClientRect();ex.classList.add('go');try{sessionStorage.setItem('sl-wipe','1')}catch(e){}setTimeout(function(){location.href=href},500)}
-  window.addEventListener('pageshow',function(){[].slice.call(document.querySelectorAll('.expander')).forEach(function(x){x.remove()});deck.classList.remove('lifting');cards.forEach(function(c){c.classList.remove('lift')})});
-  cards.forEach(function(c,i){
-    c.addEventListener('pointerdown',function(e){lastType=e.pointerType;pd={i:i,was:active===i,t:Date.now()}});
-    c.addEventListener('mouseenter',function(){if(fine.matches&&!small.matches)show(i)});
-    c.addEventListener('mousemove',function(e){if(!fine.matches||still)return;var r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)),t=c.style;t.setProperty('--ry',((x-.5)*16).toFixed(1)+'deg');t.setProperty('--rx',((.5-y)*12).toFixed(1)+'deg');t.setProperty('--lx',(x*100).toFixed(0)+'%');t.setProperty('--ly',(y*100).toFixed(0)+'%')});
-    c.addEventListener('mouseleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
-    c.addEventListener('focus',function(){show(i)});
-    c.addEventListener('dragstart',function(e){e.preventDefault()});
-    c.addEventListener('click',function(e){e.preventDefault();if(swiped){swiped=false;return}
-      if(small.matches){if(i===active)expand(c);else show(i);return}
-      var p=(pd&&pd.i===i&&Date.now()-pd.t<1500)?pd:null;pd=null;
-      if(!p||(fine.matches&&lastType==='mouse')){expand(c);return}
-      if(p.was)expand(c);else show(i)});
+  var box=document.getElementById('tiles');if(!box)return;
+  var tiles=[].slice.call(box.querySelectorAll('.tile')),fine=window.matchMedia('(hover:hover) and (pointer:fine)'),still=window.matchMedia('(prefers-reduced-motion: reduce)').matches,lastType='mouse',was=false;
+  function show(t){tiles.forEach(function(x){x.classList.toggle('on',x===t)})}
+  tiles.forEach(function(t){
+    t.addEventListener('pointerdown',function(e){lastType=e.pointerType;was=t.classList.contains('on')});
+    t.addEventListener('mouseenter',function(){if(fine.matches)show(t)});
+    t.addEventListener('mouseleave',function(){if(fine.matches)t.classList.remove('on')});
+    t.addEventListener('mousemove',function(e){if(!fine.matches||still)return;var r=t.getBoundingClientRect();t.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');t.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
+    t.addEventListener('focus',function(){show(t)});
+    // by touch: the first tap shows what is inside, the second opens it
+    t.addEventListener('click',function(e){if(e.detail===0||(fine.matches&&lastType==='mouse'))return;if(!was){e.preventDefault();show(t);was=true}});
   });
-  deck.addEventListener('mouseleave',function(){if(fine.matches&&!small.matches){active=-1;layout()}});
-  // phones: swipe the hand of cards
-  var sx=null,sy=0,swiped=false;
-  deck.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false},{passive:true});
-  deck.addEventListener('touchend',function(e){if(sx===null||!small.matches)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.2){swiped=true;setTimeout(function(){swiped=false},400);show((active+(dx<0?1:-1)+N)%N)}},{passive:true});
-  small.addEventListener&&small.addEventListener('change',layout);
-  layout();
-  function start(){if(small.matches&&active<0)show(home)}
-  small.addEventListener&&small.addEventListener('change',function(){if(!small.matches){active=-1;layout()}else start()});start();
-  function deal(){deck.classList.add('dealing');deck.classList.remove('pre');setTimeout(function(){deck.classList.remove('dealing')},1700)}
-  if(!still&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();deal()}},{threshold:.25});io.observe(deck)}
-  else deck.classList.remove('pre');
-  // phones that report their tilt without asking: the front card leans and the light moves as the phone does
-  if(!still&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function'){var b0=null,g0=null,tq=0;
-    window.addEventListener('deviceorientation',function(e){if(e.beta==null||e.gamma==null||!small.matches)return;if(b0===null){b0=e.beta;g0=e.gamma}if(tq)return;
-      tq=requestAnimationFrame(function(){tq=0;var c=cards[active<0?home:active];if(!c||c.classList.contains('lift'))return;
-        var dx=Math.max(-1,Math.min(1,(e.gamma-g0)/20)),dy=Math.max(-1,Math.min(1,(e.beta-b0)/20));b0+=(e.beta-b0)*.03;g0+=(e.gamma-g0)*.03;
-        var t=c.style;t.setProperty('--ry',(dx*13).toFixed(1)+'deg');t.setProperty('--rx',(-dy*10).toFixed(1)+'deg');t.setProperty('--lx',(50+dx*48).toFixed(0)+'%');t.setProperty('--ly',(40+dy*40).toFixed(0)+'%')})})}
+  document.addEventListener('pointerdown',function(e){if(!e.target.closest||!e.target.closest('.tile'))show(null)});
+  if('IntersectionObserver'in window&&!still){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();box.classList.add('in')}},{threshold:.12});io.observe(box)}else box.classList.add('in');
   var hx=document.querySelector('.hx'),bg=document.querySelector('.hx-bg');
   if(hx&&bg&&fine.matches&&!still){var tk=0;hx.addEventListener('mousemove',function(e){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var r=hx.getBoundingClientRect();bg.style.setProperty('--mx',(e.clientX-r.left)+'px');bg.style.setProperty('--my',(e.clientY-r.top)+'px')})})}
 })();
