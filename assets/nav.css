@@ -9,8 +9,8 @@
 .sl-menu::after{box-shadow:inset 1.2px 0 .6px rgba(255,255,255,.3),inset 0 -1.2px .6px rgba(255,255,255,.4)}
 .sl-nav nav a,.sl-menu-btn{text-shadow:0 0 6px rgba(0,0,0,.55),0 1px 1px rgba(0,0,0,.45)}.sl-logo span,.sl-logo img,.sl-nav .mk{filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
 .sl-nav .sl-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;padding-right:20px}
-.sl-logo img{width:32px;height:32px;margin-left:-5px}
-.sl-logo span{font-size:0;display:block;width:122px;height:18px;background:url(/assets/logo/word-white.webp) 0 50%/100% auto no-repeat}
+.sl-logo img{width:42px;height:42px;margin:-5px -7px -5px -10px}
+.sl-logo span{font-size:0;display:block;width:164px;height:18px;background:url(/assets/logo/word-white.webp?v=2) 0 50%/100% auto no-repeat}
 .sl-nav nav{display:flex;align-items:stretch}
 .sl-nav nav a{position:relative;display:flex;align-items:center;gap:9px;margin:0;padding:0 16px;color:#F4F5F8;font-size:14.5px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;transition:color .15s}
 .sl-nav nav{position:relative}
