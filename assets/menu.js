@@ -4,7 +4,29 @@
   if (!nav || nav.querySelector('.sl-menu-btn')) return;
   const sections = (nav.dataset.sections || '').split(';').filter(Boolean).map(x => x.split('|'));
   const prods = [...nav.querySelectorAll('a.pl')].map(a => [a.textContent.trim(), a.getAttribute('href'), a.querySelector('.mk')]);
+  const bar = nav.closest('.sl-nav');
   const cta = nav.querySelector('a.sl-contact');
+  // Products are grouped by who they are for; names only, no product logos in the bar.
+  const groups = [
+    ['Online safety', [['/doorman/', 'Scam and privacy checker'], ['/privacy-sweep/', 'Paused for now']]],
+    ['Education', [['/remark/', 'Feedback comments for Google Docs'], ['/themely/', 'Interviews sorted into themes']]],
+    ['Business', [['/grandope/', 'Everything a new business needs to open'], ['/landlords/', 'Dates and paperwork for landlords in England'], ['/tools/', 'Profit calculator and tracker for resellers']]]
+  ];
+  const byHref = {}; prods.forEach(p => { byHref[p[1]] = p; });
+  const curA = nav.querySelector('a.pl[aria-current="page"]');
+  const closeAll = () => nav.querySelectorAll('.sl-g.open').forEach(g => { g.classList.remove('open'); g.firstChild.setAttribute('aria-expanded', 'false'); });
+  groups.forEach(([label, items]) => {
+    const g = document.createElement('div'); g.className = 'sl-g';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-expanded', 'false');
+    const d = document.createElement('div'); d.className = 'sl-drop';
+    items.forEach(([h, what]) => { const p = byHref[h]; if (!p) return; const a = document.createElement('a'); a.href = h; const n = document.createElement('b'); n.textContent = p[0]; const w = document.createElement('small'); w.textContent = what; a.append(n, w); if (curA && curA.getAttribute('href') === h) { a.setAttribute('aria-current', 'page'); g.classList.add('cur'); } d.appendChild(a); });
+    if (!d.children.length) return;
+    b.addEventListener('click', e => { e.stopPropagation(); const o = !g.classList.contains('open'); closeAll(); g.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); });
+    g.append(b, d); nav.insertBefore(g, cta || null);
+  });
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  bar.classList.add('grouped');
   const links = [];
   const extra = [['Guides', '/guides/'], ['Home', '/']];
   const css = document.createElement('style');
@@ -30,7 +52,6 @@
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'sl-menu-btn'; btn.textContent = 'Menu';
   btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'sl-menu');
-  const bar = nav.closest('.sl-nav');
   let set = () => {};
   const panel = document.createElement('div');
   panel.className = 'sl-menu'; panel.id = 'sl-menu';
@@ -38,7 +59,7 @@
   const head = t => { const h = document.createElement('p'); h.className = 'sl-menu-h'; h.textContent = t; list.appendChild(h); };
   const add = (t, h, mk) => { const a = document.createElement('a'); a.href = h; if (mk) { const c = mk.cloneNode(true); c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')); c.querySelectorAll('[fill^="url"]').forEach(n => n.setAttribute('fill', '#5FC9C9')); a.appendChild(c); } a.appendChild(document.createTextNode(t)); a.addEventListener('click', () => set(false)); list.appendChild(a); };
   if (sections.length) { head('On this page'); sections.forEach(([t, h]) => add(t, h)); }
-  head('Survive Labs'); prods.forEach(([t, h, mk]) => add(t, h, mk));
+  groups.forEach(([label, items]) => { head(label); items.forEach(([h]) => { if (byHref[h]) add(byHref[h][0], h); }); }); head('Survive Labs');
   extra.forEach(([t, h]) => add(t, h));
   if (cta) add(cta.textContent.trim(), cta.getAttribute('href'));
   nav.appendChild(btn); bar.appendChild(panel);
@@ -49,14 +70,14 @@
 
   // A lit lozenge rests on the current product and slides to whichever one is pointed at.
   const lens = document.createElement('i'); lens.className = 'sl-lens'; lens.setAttribute('aria-hidden', 'true'); nav.prepend(lens);
-  const cur = nav.querySelector('a[aria-current="page"]');
+  const curG = nav.querySelector('.sl-g.cur > button'); const cur = curG || nav.querySelector('a.sl-contact[aria-current="page"]');
   const rest = a => {
     if (!a || !a.offsetWidth) { lens.style.opacity = 0; return; }
     if (lens.style.opacity !== '1') { lens.style.transition = 'opacity .2s'; }
-    lens.style.width = a.offsetWidth + 'px'; lens.style.transform = `translateX(${a.offsetLeft}px)`;
+    lens.style.width = a.offsetWidth + 'px'; lens.style.transform = `translateX(${a.getBoundingClientRect().left - nav.getBoundingClientRect().left}px)`;
     lens.offsetWidth; lens.style.transition = ''; lens.style.opacity = '1';
   };
-  nav.querySelectorAll('a').forEach(a => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') rest(a); }); });
+  nav.querySelectorAll('.sl-g > button, a.sl-contact').forEach(a => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') rest(a); }); });
   nav.addEventListener('pointerleave', () => rest(cur));
   // The light along the rim moves as the page scrolls.
   let tick = 0;
