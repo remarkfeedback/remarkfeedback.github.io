@@ -252,7 +252,10 @@
 <style>
 .ff-now a.ff-b{display:block;background:#fff;color:#08090B;font-weight:600;font-size:16px;line-height:1;padding:17px 20px;border-radius:3px;text-align:center;margin-bottom:10px;transition:background .2s}.ff-now a.ff-b:hover{background:#E4E6EB}
 .ff-now a.ff-b.ghost{background:rgba(8,9,11,.35);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}.ff-now a.ff-b.ghost:hover{background:rgba(255,255,255,.12)}
-@media (max-width:820px){.ff-now{display:block}.ff-now button{margin-top:2px}}
+.ff-sm{display:none}
+@media (max-width:820px){.ff-lg{display:none}.ff-sm{display:inline}.ff-l{margin-top:12px}.ff-in{gap:16px;padding-bottom:18px}
+.ff-now{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}.ff-now a.ff-b{margin:0;padding:15px 6px;font-size:14.5px}.ff-now button{grid-column:1/-1;justify-self:start;margin:0;padding:4px 0;font-size:14px}
+.ff video{height:76%}.ff::after{background:linear-gradient(#05070B99,#05070B00 18%),linear-gradient(#08090B00 44%,#08090B 76%)}}
 #products{scroll-margin-top:84px}.gj{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;gap:30px;text-align:left}
 .gg{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px 30px;align-items:start;border-top:1px solid rgba(255,255,255,.14);padding-top:24px}
 .gg-h h3{font-size:clamp(22px,2vw,28px);font-weight:300!important;letter-spacing:-.01em;line-height:1.1;margin:0;color:#fff}.gg-h p{color:#9aa1b0;font-size:14.5px;line-height:1.4;margin:8px 0 0}
@@ -277,7 +280,7 @@
   <video id="ff-v" muted loop playsinline preload="auto" poster="/assets/home/poster.webp?v=6" aria-hidden="true"></video>
   <div class="ff-in">
     <div><h1>Where software meets creativity.</h1>
-    <p class="ff-l">Survive Labs is a UK software company. Our tools check a dodgy text, mark a class set of essays or turn hours of interviews into findings. Our studio designs your brand and how your website should look.</p></div>
+    <p class="ff-l"><span class="ff-lg">Survive Labs is a UK software company. Our tools check a dodgy text, mark a class set of essays or turn hours of interviews into findings. Our studio designs your brand and how your website should look.</span><span class="ff-sm">UK software for spotting scams, marking and research, and a studio that designs your brand.</span></p></div>
     <div class="ff-now"><a class="ff-b" href="#products">Explore our software</a><a class="ff-b ghost" href="/studio/">Work with our studio</a><button id="ff-p" type="button">Pause film</button></div>
   </div>
 </section>
