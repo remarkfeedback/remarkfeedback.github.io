@@ -95,7 +95,7 @@
   if (!reduce && !arriving && !seen && /^\/(remark\/|themely\/|tools\/|grandope\/|doorman\/)?(index\.html)?$/.test(location.pathname)) {
     let done; SL.introDone = new Promise(r => done = r);
     const box = document.createElement('div'); box.className = 'sl-open'; box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<video muted playsinline preload="auto"></video><div class="sl-brand"><img src="/assets/logo/mouse.webp" alt="" width="535" height="775"><b></b></div>';
+    box.innerHTML = '<video muted playsinline preload="auto"></video><div class="sl-brand"><img src="/assets/logo/mouse.webp?v=2" alt="" width="535" height="775"><b></b></div>';
     root.append(box);
     const v = box.firstChild, brand = box.lastChild; v.muted = true; v.playsInline = true; v.disableRemotePlayback = true;
     v.src = '/assets/home/horizon' + (innerHeight > innerWidth ? '-p' : '') + '.mp4?v=3';
