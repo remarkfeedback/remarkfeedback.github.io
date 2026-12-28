@@ -72,7 +72,7 @@ a{color:inherit}
 .expander::before{content:"";position:absolute;inset:0;background:radial-gradient(85% 62% at 50% 106%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.62) 22%,rgba(255,255,255,.24) 48%,rgba(255,255,255,.06) 72%,rgba(255,255,255,0) 88%);transform:translateY(60%)}
 /* ---------- footer (every page) ---------- */
 .sl-foot{background:#0B0C0F;color:#C9CEDA;padding:80px 0 40px;font-size:15px}
-.sl-foot .top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sl-foot .top{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:32px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
 .sl-foot{font-family:Archivo,system-ui,sans-serif}
 .sl-foot .big{font:600 clamp(28px,3vw,40px)/1.06 Archivo,system-ui,sans-serif;font-stretch:116%;letter-spacing:-.04em;color:#fff;margin:0 0 18px}
 .sl-foot h4{color:#fff;font-size:14px;margin:0 0 14px;font-weight:650}

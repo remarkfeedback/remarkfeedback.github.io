@@ -44,3 +44,5 @@ footer a{color:var(--mut);margin-right:18px}
 h1,h2,.doc h1{font-weight:600;font-stretch:114%;letter-spacing:-.038em;color:#fff}
 .doc h2{font-stretch:106%;font-weight:650;letter-spacing:-.02em}
 .card{border-radius:12px}.btn.ghost{border-radius:10px}
+
+.wrap.doc{padding-left:22px;padding-right:22px}
