@@ -88,7 +88,7 @@
 
   // ---------- opening, once per visit ----------
   // The site opens on a black hole seen from close by: a still camera, the gas orbiting and glinting, like a live
-  // wallpaper. After two seconds the Survive Labs mark and name come up at the bottom; two seconds after that the whole
+  // wallpaper. After a couple of seconds the Survive Labs mark and name come up at the bottom; a couple of seconds after that the whole
   // thing fades away and the site is there. It is an ordinary film filling the screen, so it plays the same in every
   // browser. A tap or a key skips it. If the film will not come or will not play, the name is shown on black instead.
   let seen = true; try { seen = sessionStorage.getItem('sl-intro') === '1'; sessionStorage.setItem('sl-intro', '1'); } catch (e) {}
@@ -98,11 +98,11 @@
     box.innerHTML = '<video muted playsinline preload="auto"></video><div class="sl-brand"><img src="/assets/logo/mouse.webp" alt="" width="535" height="775"><b></b></div>';
     root.append(box);
     const v = box.firstChild, brand = box.lastChild; v.muted = true; v.playsInline = true; v.disableRemotePlayback = true;
-    v.src = '/assets/home/horizon' + (innerHeight > innerWidth ? '-p' : '') + '.mp4?v=1';
+    v.src = '/assets/home/horizon' + (innerHeight > innerWidth ? '-p' : '') + '.mp4?v=2';
     let over = false, started = false;
     const name = () => { brand.classList.add('on'); box.classList.add('named'); };
     const finish = () => { if (over) return; over = true; done(); box.classList.add('bye'); setTimeout(() => { try { v.pause(); } catch (_) {} box.remove(); }, 950); };
-    v.addEventListener('playing', () => { if (started || over) return; started = true; box.classList.add('lit'); setTimeout(name, 2000); setTimeout(finish, 4000); }, { once: true });
+    v.addEventListener('playing', () => { if (started || over) return; started = true; box.classList.add('lit'); setTimeout(name, 2400); setTimeout(finish, 4800); }, { once: true });
     const p = v.play(); if (p && p.catch) p.catch(() => {});
     setTimeout(() => { if (started || over) return; started = true; name(); setTimeout(finish, 1600); }, 2800);
     box.addEventListener('pointerdown', finish); addEventListener('keydown', finish, { once: true });
