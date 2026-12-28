@@ -98,7 +98,7 @@
     box.innerHTML = '<video muted playsinline preload="auto"></video><div class="sl-brand"><img src="/assets/logo/mouse.webp" alt="" width="535" height="775"><b></b></div>';
     root.append(box);
     const v = box.firstChild, brand = box.lastChild; v.muted = true; v.playsInline = true; v.disableRemotePlayback = true;
-    v.src = '/assets/home/horizon' + (innerHeight > innerWidth ? '-p' : '') + '.mp4?v=2';
+    v.src = '/assets/home/horizon' + (innerHeight > innerWidth ? '-p' : '') + '.mp4?v=3';
     let over = false, started = false;
     const name = () => { brand.classList.add('on'); box.classList.add('named'); };
     const finish = () => { if (over) return; over = true; done(); box.classList.add('bye'); setTimeout(() => { try { v.pause(); } catch (_) {} box.remove(); }, 950); };
